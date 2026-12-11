@@ -1,0 +1,10 @@
+{
+  "mode": "semantic",
+  "platform": "pc",
+  "game": "Kabus 22",
+  "binary_id": "K22.exe",
+  "verify_label": "Semantic C99 + Clang Verify",
+  "compiler": "clang -std=gnu99",
+  "target_compiler": "MSVC 7.1 (x86)",
+  "sdk_policy": "quarantined"
+}
