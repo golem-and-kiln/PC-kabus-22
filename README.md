@@ -44,9 +44,9 @@
 - `docs/` — Explorer's Guide (`GUIDE.md`), architecture notes, hardware atlases, and progress badges
 - `bridge/` — Auto-generated ABI glue connecting C99 units to a local recompiler (no manual editing needed)
 
-## PC Port & Golem Play
+## PC Port & Golem
 
-This initial publication contains the clean-room semantic C99 decompilation only; standalone Golem mods / wrapper enhancements for **Kabus 22** and **Golem Play** releases will be added separately.
+This initial publication contains the clean-room semantic C99 decompilation only; standalone Golem mods / wrapper enhancements for **Kabus 22** and **Golem** releases will be added separately.
 
 ## Legal & Clean-Room Notice
 
