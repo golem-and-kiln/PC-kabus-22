@@ -12,24 +12,13 @@
 
 ---
 
-**`kabus22pc`** splits the clean vanilla decompilation and the native PC port / mods into two unmistakable top-level folders for **Kabus 22** (PC):
-
-| Folder | Purpose |
-|---|---|
-| **[`Kiln Decomp/`](Kiln%20Decomp/)** | Clean-room vanilla semantic C99 decompilation (`src/`, `include/`, `config/`, `docs/`, `bridge/`) &mdash; kept strictly separate from PC port changes and mods so researchers can inspect or appraise the vanilla decomp directly. |
-| **[`Golem PC Port/`](Golem%20PC%20Port/)** | Native PC port source, HAL, patches, CMake build configuration, and siloed `mods/` built with **Kiln** for **Golem**. |
-
-Clean-room semantic C99 decompilation, recovered type definitions, symbol maps, and hardware documentation live under **`Kiln Decomp/`**, while the native PC port source and mods live under **`Golem PC Port/`**.
-
 > **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`Kiln Decomp/docs/GUIDE.md`)](Kiln%20Decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
 
 ## Kiln Decomp Progress
 
-- **C99 Source Units:** `121` clean files (`67,205` lines, `0` lint findings)
-- **Functions & Symbols:** `1,585` semantic C99 functions / `5,841` named symbols
-- **Recovered Types:** `975` structs / `7,418` named fields / `2,028` named globals
-
-## Subsystem Map (`Kiln Decomp/src/game/`)
+- 121 files totaling 67,205 lines of code
+- 1,585 functions with 5,841 symbols named
+- 975 structs, 7,418 fields, 2,028 globals
 
 | Folder | Files | Purpose |
 |---|---:|---|
@@ -44,10 +33,6 @@ Clean-room semantic C99 decompilation, recovered type definitions, symbol maps, 
 | [`Kiln Decomp/src/game/render/`](Kiln%20Decomp/src/game/render/) | 18 | Scene rendering, particle emitters, lighting, and draw queues |
 | [`Kiln Decomp/src/game/script/`](Kiln%20Decomp/src/game/script/) | 11 | Event scripts, stage triggers, and object state controllers |
 | [`Kiln Decomp/src/game/vfs/`](Kiln%20Decomp/src/game/vfs/) | 12 | Vfs subsystem routines and state |
-
-## Golem PC Port Contents (`Golem PC Port/`)
-
-Portable Edition scripts (utilities/*.ps1, utilities/*.cmd), engine architecture notes (utilities/docs/), and patcher setup for **Kabus 22** (Win32).
 
 ## Legal & Clean-Room Notice
 

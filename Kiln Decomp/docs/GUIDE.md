@@ -1,4 +1,4 @@
-# Kabus 22 â€” Explorer's Guide
+# Kabus 22 — Explorer's Guide
 
 A plain-English map of the **Kabus 22** semantic C99 codebase for researchers, modders, and contributors.
 
@@ -26,11 +26,11 @@ A plain-English map of the **Kabus 22** semantic C99 codebase for researchers, m
 
 ## Repository Layout Explained
 
-- **`src/game/`** â€” The readable C99 game code, organized by subsystem folder. Every file is standard C99 with named functions, structs, and fields.
-- **`include/`** â€” Header files (`*.h`) defining recovered game structs, constants, and function prototypes, mirroring `src/game/`.
-- **`config/symbol_addrs.txt`** â€” Master address-to-name map (`Symbol = 0xADDR;`) for every function and global variable. Ideal for importing into Ghidra or Binary Ninja.
-- **`bridge/`** â€” Auto-generated ABI glue (`semantic_bridge.c` / `.h`) that connects these C99 functions to a local static recompiler. You do **not** need to read or edit these files to understand the game.
-- **`docs/`** â€” Progress telemetry (`progress/`), hardware/memory documentation, and this guide.
+- **`src/game/`** — The readable C99 game code, organized by subsystem folder. Every file is standard C99 with named functions, structs, and fields.
+- **`include/`** — Header files (`*.h`) defining recovered game structs, constants, and function prototypes, mirroring `src/game/`.
+- **`config/symbol_addrs.txt`** — Master address-to-name map (`Symbol = 0xADDR;`) for every function and global variable. Ideal for importing into Ghidra or Binary Ninja.
+- **`bridge/`** — Auto-generated ABI glue (`semantic_bridge.c` / `.h`) that connects these C99 functions to a local static recompiler. You do **not** need to read or edit these files to understand the game.
+- **`docs/`** — Progress telemetry (`progress/`), hardware/memory documentation, and this guide.
 
 ## Browsing & Local Syntax Check
 
