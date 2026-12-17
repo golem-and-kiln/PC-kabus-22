@@ -1,57 +1,52 @@
 <div align="center">
-  <h1>Kabus 22 (PC) — Golem Project</h1>
+  <h1>Kabus 22 (PC) &mdash; Kiln Decomp &amp; Modded PC Port</h1>
   <p>
-    <img src="docs/progress/badge-progress.svg" alt="Progress Status" />
-    <img src="docs/progress/badge-named.svg" alt="Named Symbols" />
-    <img src="docs/progress/badge-structs.svg" alt="Structs" />
+    <img src="Kiln%20Decomp/docs/progress/badge-progress.svg" alt="Progress Status" />
+    <img src="Kiln%20Decomp/docs/progress/badge-named.svg" alt="Named Symbols" />
+    <img src="Kiln%20Decomp/docs/progress/badge-structs.svg" alt="Structs" />
   </p>
   <p>Vibe coded by <a href="https://github.com/sheeshfr"><b>SheeshFr</b></a></p>
 </div>
 
 ---
 
-**`kabus22-golem`** is the Golem repository for **Kabus 22** — Clean-room semantic C99 decompilation, recovered type definitions, symbol maps, and Acknex engine notes for **Kabus 22** (Win32).
+**`kabus22pc`** splits the clean vanilla decompilation and the native PC port / mods into two unmistakable top-level folders for **Kabus 22** (PC):
 
-> **Start Here:** New to this codebase? Read the plain-English **[Explorer's Guide (`docs/GUIDE.md`)](docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
+| Folder | Purpose |
+|---|---|
+| **[`Kiln Decomp/`](Kiln%20Decomp/)** | Clean-room vanilla semantic C99 decompilation (`src/`, `include/`, `config/`, `docs/`, `bridge/`) &mdash; kept strictly separate from PC port changes and mods so researchers can inspect or appraise the vanilla decomp directly. |
+| **[`Modded PC Port/`](Modded%20PC%20Port/)** | Native PC port source, HAL, patches, CMake build configuration, and siloed `mods/` built with **Kiln** for **Golem**. |
 
-## Current Progress
+Clean-room semantic C99 decompilation, recovered type definitions, symbol maps, and hardware documentation live under **`Kiln Decomp/`**, while the native PC port source and mods live under **`Modded PC Port/`**.
+
+> **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`Kiln Decomp/docs/GUIDE.md`)](Kiln%20Decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
+
+## Kiln Decomp Progress
 
 - **C99 Source Units:** `121` clean files (`67,205` lines, `0` lint findings)
-- **Functions & Symbols:** `1,585` semantic C99 functions / `5,820` named symbols
+- **Functions & Symbols:** `1,585` semantic C99 functions / `5,841` named symbols
 - **Recovered Types:** `975` structs / `7,418` named fields / `2,028` named globals
 
-## Subsystem Map (`src/game/`)
+## Subsystem Map (`Kiln Decomp/src/game/`)
 
 | Folder | Files | Purpose |
 |---|---:|---|
-| [`src/game/app/`](src/game/app/) | 7 | App subsystem routines and state |
-| [`src/game/audio/`](src/game/audio/) | 6 | Sound banks, DirectSound / PC audio mixer channels, voice streams, and music playback |
-| [`src/game/collision/`](src/game/collision/) | 11 | Collision subsystem routines and state |
-| [`src/game/core/`](src/game/core/) | 14 | Core engine tasks, draw slots, overlays, and mesh submission |
-| [`src/game/entity/`](src/game/entity/) | 14 | Entity subsystem routines and state |
-| [`src/game/math/`](src/game/math/) | 6 | Vector, matrix, interpolation, and 3D vector/matrix math helpers |
-| [`src/game/network/`](src/game/network/) | 3 | Network subsystem routines and state |
-| [`src/game/physics/`](src/game/physics/) | 19 | Physics subsystem routines and state |
-| [`src/game/render/`](src/game/render/) | 18 | Scene rendering, particle emitters, lighting, and draw queues |
-| [`src/game/script/`](src/game/script/) | 11 | Event scripts, stage triggers, and object state controllers |
-| [`src/game/vfs/`](src/game/vfs/) | 12 | Vfs subsystem routines and state |
+| [`Kiln Decomp/src/game/app/`](Kiln%20Decomp/src/game/app/) | 7 | Application entry point, windowing, and platform loop |
+| [`Kiln Decomp/src/game/audio/`](Kiln%20Decomp/src/game/audio/) | 6 | Sound banks, audio mixer channels, voice streams, and music playback |
+| [`Kiln Decomp/src/game/collision/`](Kiln%20Decomp/src/game/collision/) | 11 | Collision subsystem routines and state |
+| [`Kiln Decomp/src/game/core/`](Kiln%20Decomp/src/game/core/) | 14 | Core engine tasks, draw slots, overlays, and mesh submission |
+| [`Kiln Decomp/src/game/entity/`](Kiln%20Decomp/src/game/entity/) | 14 | Entity subsystem routines and state |
+| [`Kiln Decomp/src/game/math/`](Kiln%20Decomp/src/game/math/) | 6 | Vector, matrix, interpolation, and math helpers |
+| [`Kiln Decomp/src/game/network/`](Kiln%20Decomp/src/game/network/) | 3 | Network subsystem routines and state |
+| [`Kiln Decomp/src/game/physics/`](Kiln%20Decomp/src/game/physics/) | 19 | Physics subsystem routines and state |
+| [`Kiln Decomp/src/game/render/`](Kiln%20Decomp/src/game/render/) | 18 | Scene rendering, particle emitters, lighting, and draw queues |
+| [`Kiln Decomp/src/game/script/`](Kiln%20Decomp/src/game/script/) | 11 | Event scripts, stage triggers, and object state controllers |
+| [`Kiln Decomp/src/game/vfs/`](Kiln%20Decomp/src/game/vfs/) | 12 | Vfs subsystem routines and state |
 
-## Repository Structure
+## Modded PC Port Contents (`Modded PC Port/`)
 
-- `src/game/` — Clean-room semantic C99 source units organized by subsystem
-- `include/` — Game, engine, and subsystem header files
-- `config/` — Symbol tables (`symbol_addrs.txt`), function catalogs, and override manifests
-- `docs/` — Explorer's Guide (`GUIDE.md`), architecture notes, hardware atlases, and progress badges
-- `bridge/` — Auto-generated ABI glue connecting C99 units to a local recompiler (no manual editing needed)
-
-## PC Port & Golem
-
-This initial publication contains the clean-room semantic C99 decompilation only; standalone Golem mods / wrapper enhancements for **Kabus 22** and **Golem** releases will be added separately.
+Portable Edition scripts (utilities/*.ps1, utilities/*.cmd), engine architecture notes (utilities/docs/), and patcher setup for **Kabus 22** (Win32).
 
 ## Legal & Clean-Room Notice
 
-This is an unofficial clean-room project and is not affiliated with or endorsed by the original publisher or rights holders.
-
-This repository contains **no copyrighted game assets, retail binaries, raw disassembly, or proprietary SDK files**.
-
-Supply your own legally owned Windows copy of **Kabus 22** to run locally.
+This repository contains **no copyrighted game assets, retail ROMs/ISOs, retail binaries, raw disassembly, static recompilation output, or console SDK files**. Supply your own lawfully dumped copy locally to build or play.
