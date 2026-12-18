@@ -18,7 +18,7 @@
 
 ---
 
-> **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`Kiln Decomp/docs/GUIDE.md`)](Kiln%20Decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
+> **Start Here:** New to the decompilation? Read the **[Explorer's Guide (`kiln_decomp/docs/GUIDE.md`)](kiln_decomp/docs/GUIDE.md)** to jump straight to gameplay, combat, menu, audio, or save code.
 
 ## Kiln Decomp Progress
 
@@ -28,17 +28,17 @@
 
 | Folder | Files | Purpose |
 |---|---:|---|
-| [`Kiln Decomp/src/game/app/`](Kiln%20Decomp/src/game/app/) | 7 | Application entry point, windowing, and platform loop |
-| [`Kiln Decomp/src/game/audio/`](Kiln%20Decomp/src/game/audio/) | 6 | Sound banks, audio mixer channels, voice streams, and music playback |
-| [`Kiln Decomp/src/game/collision/`](Kiln%20Decomp/src/game/collision/) | 11 | Collision subsystem routines and state |
-| [`Kiln Decomp/src/game/core/`](Kiln%20Decomp/src/game/core/) | 14 | Core engine tasks, draw slots, overlays, and mesh submission |
-| [`Kiln Decomp/src/game/entity/`](Kiln%20Decomp/src/game/entity/) | 14 | Entity subsystem routines and state |
-| [`Kiln Decomp/src/game/math/`](Kiln%20Decomp/src/game/math/) | 6 | Vector, matrix, interpolation, and math helpers |
-| [`Kiln Decomp/src/game/network/`](Kiln%20Decomp/src/game/network/) | 3 | Network subsystem routines and state |
-| [`Kiln Decomp/src/game/physics/`](Kiln%20Decomp/src/game/physics/) | 19 | Physics subsystem routines and state |
-| [`Kiln Decomp/src/game/render/`](Kiln%20Decomp/src/game/render/) | 18 | Scene rendering, particle emitters, lighting, and draw queues |
-| [`Kiln Decomp/src/game/script/`](Kiln%20Decomp/src/game/script/) | 11 | Event scripts, stage triggers, and object state controllers |
-| [`Kiln Decomp/src/game/vfs/`](Kiln%20Decomp/src/game/vfs/) | 12 | Vfs subsystem routines and state |
+| [`kiln_decomp/src/game/app/`](kiln_decomp/src/game/app/) | 7 | Application entry point, windowing, and platform loop |
+| [`kiln_decomp/src/game/audio/`](kiln_decomp/src/game/audio/) | 6 | Sound banks, audio mixer channels, voice streams, and music playback |
+| [`kiln_decomp/src/game/collision/`](kiln_decomp/src/game/collision/) | 11 | Collision subsystem routines and state |
+| [`kiln_decomp/src/game/core/`](kiln_decomp/src/game/core/) | 14 | Core engine tasks, draw slots, overlays, and mesh submission |
+| [`kiln_decomp/src/game/entity/`](kiln_decomp/src/game/entity/) | 14 | Entity subsystem routines and state |
+| [`kiln_decomp/src/game/math/`](kiln_decomp/src/game/math/) | 6 | Vector, matrix, interpolation, and math helpers |
+| [`kiln_decomp/src/game/network/`](kiln_decomp/src/game/network/) | 3 | Network subsystem routines and state |
+| [`kiln_decomp/src/game/physics/`](kiln_decomp/src/game/physics/) | 19 | Physics subsystem routines and state |
+| [`kiln_decomp/src/game/render/`](kiln_decomp/src/game/render/) | 18 | Scene rendering, particle emitters, lighting, and draw queues |
+| [`kiln_decomp/src/game/script/`](kiln_decomp/src/game/script/) | 11 | Event scripts, stage triggers, and object state controllers |
+| [`kiln_decomp/src/game/vfs/`](kiln_decomp/src/game/vfs/) | 12 | Vfs subsystem routines and state |
 
 ## Legal & Clean-Room Notice
 
