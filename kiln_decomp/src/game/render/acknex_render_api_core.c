@@ -1,8 +1,7 @@
 /* Core Acknex render API: material/bmap lookup, vertex bounds access, GDI borders, and D3D init. */
 
 #include "render/acknex_render_api_core.h"
-
-#include <windows.h>
+#include "types/win32_compat.h"
 #include <string.h>
 
 #ifdef _WIN32
@@ -91,11 +90,11 @@ static s32 clamp_entity_anim_frame_index(const K22RenderEntityView *entity_view)
 /* Computes total serialized save buffer size across the registered material linked list. */
 s32 Acknex_GetTotalMaterialsBufferSize(void)
 {
-    MATERIAL *mat = (MATERIAL *)(uintptr_t)g_ren_state_52;
+    AcknexTypesMATERIAL *mat = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
     s32 total_bytes = 0;
 
     while (mat != NULL) {
-        mat = (MATERIAL *)mat->link.next;
+        mat = (AcknexTypesMATERIAL *)mat->link.next;
         total_bytes += K22_MATERIAL_SAVE_RECORD_SIZE;
     }
 
@@ -106,7 +105,7 @@ s32 Acknex_GetTotalMaterialsBufferSize(void)
 void *K22_THISCALL Acknex_ComputeMeshVertexAddress(K22MeshColliderProxy *self)
 {
     K22RenderEntityView *entity_view = self->lpVtbl->get_entity(self);
-    K22AnimModelData *model_data = entity_view->asset->model_data;
+    AcknexRenderApiK22AnimModelData *model_data = entity_view->asset->model_data;
     s32 frame_offset = self->frame_index * model_data->frame_stride + model_data->first_frame_offset;
     u8 *frame_base = (u8 *)model_data + frame_offset;
 
@@ -138,9 +137,9 @@ void Acknex_DestructVideoRendererFilter(void *self)
 }
 
 /* Finds a registered bitmap in the global BMAP list by its masked handle index. */
-BMAP *Acknex_FindBmapById(u32 bmap_id)
+AcknexTypesBMAP *Acknex_FindBmapById(u32 bmap_id)
 {
-    BMAP *entry = (BMAP *)(uintptr_t)g_ren_state_46;
+    AcknexTypesBMAP *entry = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
     u32 target_index;
 
     if ((s32)bmap_id <= 0) {
@@ -152,16 +151,16 @@ BMAP *Acknex_FindBmapById(u32 bmap_id)
         if (((u32)entry->link.index & K22_HANDLE_INDEX_MASK) == target_index) {
             return entry;
         }
-        entry = (BMAP *)entry->link.next;
+        entry = (AcknexTypesBMAP *)entry->link.next;
     }
 
     return NULL;
 }
 
 /* Finds a registered material in the legacy material list by its masked handle index. */
-MATERIAL *Acknex_FindMaterialById(u32 material_id)
+AcknexTypesMATERIAL *Acknex_FindMaterialById(u32 material_id)
 {
-    MATERIAL *entry = (MATERIAL *)(uintptr_t)g_ren_state_47;
+    AcknexTypesMATERIAL *entry = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_47;
     u32 target_index;
 
     if ((s32)material_id <= 0) {
@@ -173,29 +172,29 @@ MATERIAL *Acknex_FindMaterialById(u32 material_id)
         if (((u32)entry->link.index & K22_HANDLE_INDEX_MASK) == target_index) {
             return entry;
         }
-        entry = (MATERIAL *)entry->link.next;
+        entry = (AcknexTypesMATERIAL *)entry->link.next;
     }
 
     return NULL;
 }
 
 /* Finds a registered material in the active material list by case-insensitive name. */
-MATERIAL *Acknex_FindMaterialByName(const char *name)
+AcknexTypesMATERIAL *Acknex_FindMaterialByName(const char *name)
 {
-    MATERIAL *entry = (MATERIAL *)(uintptr_t)g_ren_state_52;
+    AcknexTypesMATERIAL *entry = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
 
     while (entry != NULL) {
         if (entry->link.name != NULL && k22_stricmp(entry->link.name, name) == 0) {
             return entry;
         }
-        entry = (MATERIAL *)entry->link.next;
+        entry = (AcknexTypesMATERIAL *)entry->link.next;
     }
 
     return NULL;
 }
 
 /* Queues a bitmap to capture the current framebuffer region on the next post-frame pass. */
-void Acknex_BmapForScreenImpl(BMAP *bmap, s32 pos_x, s32 pos_y)
+void Acknex_BmapForScreenImpl(AcknexTypesBMAP *bmap, s32 pos_x, s32 pos_y)
 {
     g_ren_state_38 = (u32)(uintptr_t)bmap;
     g_ren_state_37 = (u32)pos_y;
@@ -203,7 +202,7 @@ void Acknex_BmapForScreenImpl(BMAP *bmap, s32 pos_x, s32 pos_y)
 }
 
 /* Converts a fixed-point VECTOR into floating-point world coordinates. */
-void Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec)
+void Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec)
 {
     dst_vec->x = (f32)src_vec->x / ACKNEX_FIXED_SCALE_F;
     dst_vec->y = (f32)src_vec->y / ACKNEX_FIXED_SCALE_F;
@@ -211,10 +210,10 @@ void Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec)
 }
 
 /* Reads a model vertex position for the entity's current animation frame from the global mesh buffer. */
-void Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const ENTITY *entity, s32 vert_index)
+void Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const AcknexTypesENTITY *entity, s32 vert_index)
 {
     const K22RenderEntityView *entity_view = (const K22RenderEntityView *)entity;
-    const K22AnimModelData *model_data = (const K22AnimModelData *)(uintptr_t)g_ren_state_332;
+    const AcknexRenderApiK22AnimModelData *model_data = (const AcknexRenderApiK22AnimModelData *)(uintptr_t)g_ren_state_332;
     s32 frame_idx = clamp_entity_anim_frame_index(entity_view);
     s32 frame_offset = model_data->frame_stride * frame_idx + model_data->first_frame_offset;
     const u8 *frame_base = (const u8 *)model_data + frame_offset;
@@ -270,12 +269,12 @@ void Acknex_InitOverlayRenderCallbacks(void)
 }
 
 /* Updates a model/terrain vertex position and expands the current frame bounding box. */
-void Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, ENTITY *entity, s32 vert_index)
+void Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, AcknexTypesENTITY *entity, s32 vert_index)
 {
     const K22RenderEntityView *entity_view = (const K22RenderEntityView *)entity;
     K22RenderAssetHeader *asset = (K22RenderAssetHeader *)(uintptr_t)g_ren_state_482;
-    K22AnimModelData *asset_model = asset->model_data;
-    K22AnimModelData *shared_model = (K22AnimModelData *)(uintptr_t)g_ren_state_332;
+    AcknexRenderApiK22AnimModelData *asset_model = asset->model_data;
+    AcknexRenderApiK22AnimModelData *shared_model = (AcknexRenderApiK22AnimModelData *)(uintptr_t)g_ren_state_332;
     s32 frame_idx = clamp_entity_anim_frame_index(entity_view);
     s32 asset_offset = asset_model->frame_stride * frame_idx + asset_model->first_frame_offset;
     K22AnimFrameHeader *frame_hdr = (K22AnimFrameHeader *)((u8 *)asset_model + asset_offset);

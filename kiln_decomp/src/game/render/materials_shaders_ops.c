@@ -1,3 +1,4 @@
+#include "app/d3d9_device_core.h"
 /* Texture descriptor management, D3D9 material/blend setup, and D3DX effect constant binding. */
 
 #include "render/materials_shaders_ops.h"
@@ -32,7 +33,7 @@ static void release_tex_node_d3d_interface(K22D3dTexListNode *node)
 }
 
 /* Computes estimated VRAM footprint in bytes for a texture descriptor, including mip chain overhead. */
-static s32 compute_tex_footprint_bytes(const K22D3dTexDesc *tex_desc, u32 tex_flags)
+static s32 compute_tex_footprint_bytes(const MaterialsShadersCoreK22D3dTexDesc *tex_desc, u32 tex_flags)
 {
     s32 tex_bytes = (tex_desc->bpp >> 3) * tex_desc->height * tex_desc->width;
 
@@ -70,12 +71,12 @@ static void set_mesh_alpha_blend_and_zwrite(s32 blend_state, s32 z_state, u32 z_
 
 /* Preloads a material skin bitmap, binds it to the active D3DX effect, and updates fallback slot. */
 static void bind_material_skin_slot(
-    BMAP *skin_bmap,
+    AcknexTypesBMAP *skin_bmap,
     const char *param_name,
     u32 *fallback_ent_skin)
 {
     if (skin_bmap != NULL) {
-        const K22D3dTexDesc *tex_desc = (const K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
+        const MaterialsShadersCoreK22D3dTexDesc *tex_desc = (const MaterialsShadersCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
             skin_bmap, 0);
         g_ren_state_68 = (u32)g_pActiveEffect->lpVtbl->SetTexture(
             g_pActiveEffect, param_name, tex_desc->d3d_tex);
@@ -89,8 +90,8 @@ static void bind_material_skin_slot(
 static void bind_entity_skin_slot(u32 bmap_handle, const char *param_name)
 {
     if (bmap_handle != 0U) {
-        const K22D3dTexDesc *tex_desc = (const K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
-            (BMAP *)(uintptr_t)bmap_handle, 0);
+        const MaterialsShadersCoreK22D3dTexDesc *tex_desc = (const MaterialsShadersCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
+            (AcknexTypesBMAP *)(uintptr_t)bmap_handle, 0);
         g_ren_state_68 = (u32)g_pActiveEffect->lpVtbl->SetTexture(
             g_pActiveEffect, param_name, tex_desc->d3d_tex);
     }
@@ -106,7 +107,7 @@ static void K22_THISCALL init_vec4_array_elem_noop(void *elem)
 void CRenderEngine_ComputeNormalizedTextureUVOffsets(void)
 {
     const K22ShaderEntity *current_entity = (const K22ShaderEntity *)(uintptr_t)g_bsp_state_43;
-    const K22D3dTexDesc *current_tex;
+    const MaterialsShadersCoreK22D3dTexDesc *current_tex;
     f32 *out_u = (f32 *)(void *)&g_ren_state_178;
     f32 *out_v = (f32 *)(void *)&g_ren_state_179;
 
@@ -117,13 +118,13 @@ void CRenderEngine_ComputeNormalizedTextureUVOffsets(void)
     }
 
     CRenderEngine_CalculateMaterialTextureUVOffsets();
-    current_tex = (const K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+    current_tex = (const MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
     *out_u /= (f32)current_tex->width;
     *out_v /= (f32)current_tex->height;
 }
 
 /* Allocates or updates a texture descriptor node, rounds dimensions to power-of-two, and uploads D3D9 texture. */
-K22D3dTexDesc *CRenderEngine_CreateTextureDescriptor(
+MaterialsShadersCoreK22D3dTexDesc *CRenderEngine_CreateTextureDescriptor(
     const void *src_pixels,
     const void *palette,
     s32 width,
@@ -131,7 +132,7 @@ K22D3dTexDesc *CRenderEngine_CreateTextureDescriptor(
     s32 bpp,
     s32 pitch_pixels,
     u32 flags,
-    K22D3dTexDesc *tex_desc)
+    MaterialsShadersCoreK22D3dTexDesc *tex_desc)
 {
     K22D3dTexDescExt *desc_ext = (K22D3dTexDescExt *)tex_desc;
     s32 min_dim;
@@ -236,7 +237,7 @@ void CRenderEngine_SetupAlphaBlendRenderState(void)
 
 /* Draws a 2D textured screen-aligned quad with optional sub-rectangle cropping and pixel-center UV bias. */
 void CRenderEngine_Draw2DTexturedScreenQuad(
-    K22D3dTexDesc *tex_desc,
+    MaterialsShadersCoreK22D3dTexDesc *tex_desc,
     s32 x,
     s32 y,
     s32 width,
@@ -353,7 +354,7 @@ void CRenderEngine_AllocManagedTextureAndTrackBytes(
     s32 pitch_width,
     u32 flags)
 {
-    K22D3dTexDesc *tex_desc;
+    MaterialsShadersCoreK22D3dTexDesc *tex_desc;
     u32 alloc_flags = 0U;
     s32 total_bytes;
     s32 effective_pitch;
@@ -395,7 +396,7 @@ void CRenderEngine_AllocManagedTextureAndTrackBytes(
         effective_bpp,
         effective_pitch,
         alloc_flags,
-        (K22D3dTexDesc *)*d3dtex_out);
+        (MaterialsShadersCoreK22D3dTexDesc *)*d3dtex_out);
     *d3dtex_out = tex_desc;
 
     if (tex_desc == NULL || tex_desc->d3d_tex == NULL) {
@@ -426,9 +427,9 @@ void CRenderEngine_AllocManagedTextureAndTrackBytes(
 }
 
 /* Releases a texture descriptor's D3D texture interface and unlinks its owning list node. */
-void CRenderEngine_ReleaseD3DTexture(K22D3dTexDesc *tex_desc)
+void CRenderEngine_ReleaseD3DTexture(MaterialsShadersCoreK22D3dTexDesc *tex_desc)
 {
-    K22D3dTexListNode *node = (K22D3dTexListNode *)((C_LINK *)tex_desc - 1);
+    K22D3dTexListNode *node = (K22D3dTexListNode *)((AcknexTypesC_LINK *)tex_desc - 1);
 
     release_tex_node_d3d_interface(node);
     Acknex_RemoveTextureDescriptor(node, (void **)(void *)&g_ren_state_71);
@@ -437,7 +438,7 @@ void CRenderEngine_ReleaseD3DTexture(K22D3dTexDesc *tex_desc)
 /* Renders the cached default fullscreen texture across the entire viewport in UI/post-frame pass. */
 void CRenderEngine_RenderFullscreenTexturedQuad(void)
 {
-    K22D3dTexDesc *default_tex = (K22D3dTexDesc *)(uintptr_t)g_ren_state_253;
+    MaterialsShadersCoreK22D3dTexDesc *default_tex = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_253;
 
     if (default_tex == NULL) {
         return;
@@ -476,7 +477,7 @@ void CRenderEngine_RenderFullscreenTexturedQuad(void)
 }
 
 /* Sets lighting, fog, blend/Z, material, sampler filter, alpha test, and stage 0 texture for hardware meshes. */
-void K22_FASTCALL CRenderEngine_SetupHardwareMeshMaterialStates(BMAP *bmap, u32 entity_flags)
+void K22_FASTCALL CRenderEngine_SetupHardwareMeshMaterialStates(AcknexTypesBMAP *bmap, u32 entity_flags)
 {
     const K22ShaderEntity *current_entity = (const K22ShaderEntity *)(uintptr_t)g_bsp_state_43;
     K22ShaderMaterial *material;
@@ -578,7 +579,7 @@ void K22_FASTCALL CRenderEngine_SetupHardwareMeshMaterialStates(BMAP *bmap, u32 
         s32 preload_mode = ((entity_flags & K22_ENT_FLAG_PASSABLE_ALPHA) != 0U)
             ? K22_PRELOAD_MODE_ALPHA
             : (((entity_flags & K22_ENT_FLAG_OVERLAY) != 0U) ? K22_PRELOAD_MODE_COLORKEY : 0);
-        const K22D3dTexDesc *tex_desc = (const K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
+        const MaterialsShadersCoreK22D3dTexDesc *tex_desc = (const MaterialsShadersCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
             bmap, preload_mode);
 
         g_ren_state_160 = (u32)(uintptr_t)tex_desc;
@@ -592,8 +593,8 @@ void K22_FASTCALL CRenderEngine_SetupHardwareMeshMaterialStates(BMAP *bmap, u32 
 
 /* Validates/selects the D3DX effect technique and binds skin textures, matrices, and shader vectors. */
 s32 CRenderEngine_BindD3DXEffectSkinsAndConstants(
-    K22D3dTexDesc *ent_skin1,
-    K22D3dTexDesc *ent_skin2)
+    MaterialsShadersCoreK22D3dTexDesc *ent_skin1,
+    MaterialsShadersCoreK22D3dTexDesc *ent_skin2)
 {
     K22ShaderMaterial *material = (K22ShaderMaterial *)(uintptr_t)g_ren_state_31;
     const K22ShaderEntity *current_entity = (const K22ShaderEntity *)(uintptr_t)g_bsp_state_43;
@@ -813,7 +814,7 @@ void CRenderEngine_PurgeDeviceTextures(u32 texture_handle)
     g_ren_state_251 = 0U;
 
     if (texture_handle != 0U) {
-        K22D3dTexDesc *tex_desc = (K22D3dTexDesc *)(uintptr_t)texture_handle;
+        MaterialsShadersCoreK22D3dTexDesc *tex_desc = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)texture_handle;
         u32 tex_flags = tex_desc->flags;
         s32 tex_bytes = compute_tex_footprint_bytes(tex_desc, tex_flags);
 
@@ -839,13 +840,13 @@ void CRenderEngine_PurgeDeviceTextures(u32 texture_handle)
 /* Lazily creates and returns the shared default/fallback D3D9 texture used for 2D overlay passes. */
 K22IDirect3DTexture9 *CRenderEngine_GetOrCreateDefaultTexture(s32 width, s32 height, s32 bpp)
 {
-    K22D3dTexDesc *default_tex;
+    MaterialsShadersCoreK22D3dTexDesc *default_tex;
 
     if (g_bsp_state_2 == 0U) {
         return NULL;
     }
 
-    default_tex = (K22D3dTexDesc *)(uintptr_t)g_ren_state_253;
+    default_tex = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_253;
     if (default_tex == NULL) {
         default_tex = CRenderEngine_CreateTextureDescriptor(
             NULL, NULL, width, height, bpp, 0, 0U, NULL);
@@ -857,7 +858,7 @@ K22IDirect3DTexture9 *CRenderEngine_GetOrCreateDefaultTexture(s32 width, s32 hei
 }
 
 /* Ensures a bitmap's D3D9 texture is uploaded and updates A4R4G4B4 mip alpha nibbles from luminance. */
-K22D3dTexDesc *CRenderEngine_EnsureBmapD3DTextureAndAlpha(K22D3dTexDesc *tex_desc, s32 alpha_mode)
+MaterialsShadersCoreK22D3dTexDesc *CRenderEngine_EnsureBmapD3DTextureAndAlpha(MaterialsShadersCoreK22D3dTexDesc *tex_desc, s32 alpha_mode)
 {
     K22D3dTexDescExt *desc_ext = (K22D3dTexDescExt *)tex_desc;
     s32 level;

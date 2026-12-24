@@ -302,8 +302,8 @@ void Acknex_PumpWindowMessagesWait(void)
 /* Allocates or looks up a TEXT or PANEL object and binds it to out_obj and out_alias. */
 u32 Acknex_DefinePanelOrText(const char *name, s32 obj_type, void **out_obj, void **out_alias)
 {
-    C_LINK *obj_link;
-    C_LINK *alias_link;
+    AcknexTypesC_LINK *obj_link;
+    AcknexTypesC_LINK *alias_link;
 
     if (out_alias == NULL || *out_alias == NULL || out_obj == NULL) {
         return 0xFFFFFFFFU;
@@ -334,8 +334,8 @@ u32 Acknex_DefinePanelOrText(const char *name, s32 obj_type, void **out_obj, voi
                     "0");
                 return 0xFFFFFFFFU;
             }
-            obj_link = (C_LINK *)(*out_obj);
-            alias_link = (C_LINK *)(*out_alias);
+            obj_link = (AcknexTypesC_LINK *)(*out_obj);
+            alias_link = (AcknexTypesC_LINK *)(*out_alias);
             ((K22SaveUiNode *)alias_link)->obj_type = ((K22SaveUiNode *)obj_link)->obj_type;
             alias_link->next = obj_link->next;
             alias_link->index = obj_link->index;
@@ -347,15 +347,15 @@ u32 Acknex_DefinePanelOrText(const char *name, s32 obj_type, void **out_obj, voi
     if (obj_type == K22_UI_TYPE_TEXT_OBJ) {
         *out_obj = Acknex_AllocZeroMemory(K22_TEXT_ALLOC_BYTES);
         g_core_state_95 += 1U;
-        ((C_LINK *)(*out_obj))->index = (s32)(g_core_state_95 | K22_TEXT_HANDLE_TAG);
+        ((AcknexTypesC_LINK *)(*out_obj))->index = (s32)(g_core_state_95 | K22_TEXT_HANDLE_TAG);
     } else if (obj_type == K22_UI_TYPE_PANEL_OBJ) {
         *out_obj = Acknex_AllocZeroMemory(K22_PANEL_ALLOC_BYTES);
         g_core_state_95 += 1U;
-        ((C_LINK *)(*out_obj))->index = (s32)(g_core_state_95 | K22_PANEL_HANDLE_TAG);
+        ((AcknexTypesC_LINK *)(*out_obj))->index = (s32)(g_core_state_95 | K22_PANEL_HANDLE_TAG);
     }
 
-    obj_link = (C_LINK *)(*out_obj);
-    obj_link->next = (C_LINK *)(uintptr_t)g_ent_state_21;
+    obj_link = (AcknexTypesC_LINK *)(*out_obj);
+    obj_link->next = (AcknexTypesC_LINK *)(uintptr_t)g_ent_state_21;
     g_ent_state_21 = (u32)(uintptr_t)obj_link;
 
     if (*name != '\0') {
@@ -365,7 +365,7 @@ u32 Acknex_DefinePanelOrText(const char *name, s32 obj_type, void **out_obj, voi
     }
     ((K22SaveUiNode *)obj_link)->obj_type = obj_type;
 
-    alias_link = (C_LINK *)(*out_alias);
+    alias_link = (AcknexTypesC_LINK *)(*out_alias);
     ((K22SaveUiNode *)alias_link)->obj_type = ((K22SaveUiNode *)obj_link)->obj_type;
     alias_link->next = obj_link->next;
     alias_link->index = obj_link->index;
@@ -397,7 +397,7 @@ K22FontRuntime *Acknex_CreateBitmapFontAsset(const char *source_name, const char
             const K22FontRuntime *head = (const K22FontRuntime *)(uintptr_t)g_ren_state_47;
             font->link.index = head->link.index + 1;
         }
-        font->link.next = (C_LINK *)(uintptr_t)g_ren_state_47;
+        font->link.next = (AcknexTypesC_LINK *)(uintptr_t)g_ren_state_47;
         g_ren_state_47 = (u32)(uintptr_t)font;
         sym_entry->obj_ptr = font;
         font->link.name = sym_entry->name;
@@ -811,7 +811,7 @@ void Acknex_UpdateMouseButtonsAndDispatchEvents(void)
     }
 
     if (*g_ack_enable_mouse != 0 && *g_ack_mouse_valid != 0) {
-        ENTITY *prev_picked = (ENTITY *)(uintptr_t)g_app_state_21;
+        AcknexTypesENTITY *prev_picked = (AcknexTypesENTITY *)(uintptr_t)g_app_state_21;
 
         if (g_mouse_picked_entity != prev_picked) {
             if (prev_picked != NULL && (prev_picked->emask & K22_MOUSE_EVENT_LEAVE) != 0) {

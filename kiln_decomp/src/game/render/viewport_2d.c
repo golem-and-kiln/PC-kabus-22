@@ -488,7 +488,7 @@ void CRenderEngine_SetupSceneViewFrustumContext(void)
 void CRenderEngine_Draw2DPanelBitmapElement(
     s32 dst_x,
     s32 dst_y,
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     s32 src_x,
     s32 src_y,
     s32 src_w,

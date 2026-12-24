@@ -62,7 +62,7 @@ typedef struct K22OpsAssetDesc {
 } K22OpsAssetDesc;
 
 typedef struct K22OpsEntity {
-    ENTITY           base;
+    AcknexTypesENTITY           base;
     u8               pad_0x0258[0x238];
     K22OpsAssetDesc *skin_override;
     u8               pad_0x0494[0xF0];

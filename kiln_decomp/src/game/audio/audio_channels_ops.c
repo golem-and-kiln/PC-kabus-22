@@ -311,7 +311,7 @@ void CAudioMgr_AllocateSoundVoiceWithStealing(K22SoundVoice *voice)
 
 /* Plays or updates a 3D spatialized sound channel and applies listener-relative coordinates. */
 s32 CAudioMgr_PlayOrUpdateSoundChannel(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     s32 channel_handle,
     var volume,
     const K22Vec3f *pos,
@@ -350,7 +350,7 @@ s32 CAudioMgr_PlayOrUpdateSoundChannel(
 }
 
 /* Starts or updates a 2D one-shot or looping sound channel and optionally tracks it. */
-s32 CAudioMgr_PlaySoundOrPlayLoop(SOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags)
+s32 CAudioMgr_PlaySoundOrPlayLoop(AcknexTypesSOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags)
 {
     K22SoundVoice *slot = NULL;
     s32 channel_idx = -1;
@@ -400,7 +400,7 @@ s32 CAudioMgr_PlaySoundOrPlayLoop(SOUND *sound, s32 volume, s32 handle, s32 pan,
     }
 
     if ((flags & K22_SOUND_TRACK_FLAG) != 0U) {
-        SOUND **tracked_sounds = (SOUND **)(uintptr_t)&g_aud_state_12;
+        AcknexTypesSOUND **tracked_sounds = (AcknexTypesSOUND **)(uintptr_t)&g_aud_state_12;
         s32 *tracked_handles = (s32 *)(uintptr_t)&g_aud_state_11;
         s32 slot_idx;
 
@@ -466,7 +466,7 @@ void CAudioMgr_UpdateSoundChannels(void)
 /* Assigns an entity sound slot (stealing the farthest slot if full) and updates spatialization. */
 void CAudioMgr_PlayEntitySoundChannel(
     void *entity_render_slot,
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     f32 volume_or_range,
     s32 channel_handle)
 {
@@ -569,7 +569,7 @@ u32 CAudioMgr_InitAudioAndInputSubsystems(u32 app_instance, u32 window_handle)
 /* Registers or updates a SOUND asset and decodes its WAV/OGG file payload. */
 s32 CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_name)
 {
-    SOUND *sound = NULL;
+    AcknexTypesSOUND *sound = NULL;
     u32 file_size = 0U;
     u8 *file_data;
     const char *ext;
@@ -584,7 +584,7 @@ s32 CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_n
         if (sym == NULL) {
             return -1;
         }
-        sound = (SOUND *)sym->obj_ptr;
+        sound = (AcknexTypesSOUND *)sym->obj_ptr;
         if (sound != NULL && sound->buffer != NULL) {
             CAudioMgr_ReleaseLoadedSoundSampleIfValid((K22SoundVoice *)sound->buffer);
             CAudioMgr_ValidateAndResolveSoundHandle((K22SoundVoice *)sound->buffer);
@@ -593,9 +593,9 @@ s32 CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_n
     }
 
     if (sound == NULL) {
-        SOUND *list_head = (SOUND *)(uintptr_t)g_ent_state_25;
+        AcknexTypesSOUND *list_head = (AcknexTypesSOUND *)(uintptr_t)g_ent_state_25;
 
-        sound = (SOUND *)Acknex_AllocZeroMemory((u32)sizeof(SOUND));
+        sound = (AcknexTypesSOUND *)Acknex_AllocZeroMemory((u32)sizeof(AcknexTypesSOUND));
         if (sound == NULL) {
             return -2;
         }
@@ -675,8 +675,8 @@ s32 CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_n
 
 /* Starts a 3D entity-attached one-shot or looping sound and replicates it to network clients. */
 s32 CAudioMgr_EntPlayloopOrEntPlaysound(
-    ENTITY *entity,
-    SOUND *sound,
+    AcknexTypesENTITY *entity,
+    AcknexTypesSOUND *sound,
     var volume_or_range,
     s32 loop_flag)
 {

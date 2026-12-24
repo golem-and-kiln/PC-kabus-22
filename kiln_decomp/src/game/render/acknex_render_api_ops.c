@@ -1,3 +1,4 @@
+#include "types/win32_compat.h"
 /* Acknex render API operations: post-frame overlays, material shader sync, BSP polygon clipping/render, BMAP lifecycle, and scene passes. */
 
 #include "render/acknex_render_api_ops.h"
@@ -72,7 +73,7 @@ static f32 clamp_f32_bounds(f32 value, f32 min_val, f32 max_val)
 }
 
 /* Synchronizes material D3D color vectors, specular power, and inverse scale factors. */
-static void sync_material_colors_and_scales(MATERIAL *mat, K22MaterialRuntime *mat_rt)
+static void sync_material_colors_and_scales(AcknexTypesMATERIAL *mat, K22MaterialRuntime *mat_rt)
 {
     f32 inv_scale;
 
@@ -110,7 +111,7 @@ static void sync_material_colors_and_scales(MATERIAL *mat, K22MaterialRuntime *m
 }
 
 /* Queries compiled D3DXEffect parameter usage bits and standard texture/light handles. */
-static void query_effect_semantics_and_handles(MATERIAL *mat, K22MaterialRuntime *mat_rt)
+static void query_effect_semantics_and_handles(AcknexTypesMATERIAL *mat, K22MaterialRuntime *mat_rt)
 {
     K22D3dxEffectOps *effect = mat_rt->effect_com;
     size_t idx;
@@ -168,7 +169,7 @@ static s32 clip_polygon_against_plane(
     const K22Vec3f *src_verts,
     s32 src_count,
     K22Vec3f *dst_verts,
-    const K22BspClipPlane *plane,
+    const AcknexRenderApiK22BspClipPlane *plane,
     s32 *out_any_inside)
 {
     s32 dst_count = 0;
@@ -231,12 +232,12 @@ static void activate_ambient_sound_slot(
 /* Renders mouse cursor, optional framebuffer capture BMAP, Acknex watermark logo, and screenshot capture. */
 void Acknex_RenderPostFrameOverlays(void)
 {
-    BMAP *capture_bmap;
+    AcknexTypesBMAP *capture_bmap;
     s32 logo_mode;
 
     Acknex_RenderMouseCursor();
 
-    capture_bmap = (BMAP *)(uintptr_t)g_ren_state_38;
+    capture_bmap = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_38;
     if (capture_bmap != NULL) {
         struct K22D3dTexDesc *tex_desc = (struct K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(capture_bmap, 0);
         K22CaptureTexDesc *capture_desc = (K22CaptureTexDesc *)tex_desc;
@@ -244,7 +245,7 @@ void Acknex_RenderPostFrameOverlays(void)
 
         CAcknexApp_CaptureScreenToTexture(tex_desc, NULL);
         locked_bits = CRenderEngine_LockTextureLevel(tex_desc, 0U);
-        capture_bmap = (BMAP *)(uintptr_t)g_ren_state_38;
+        capture_bmap = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_38;
 
         if (((u32)capture_bmap->flags & K22_BMAP_FLAG_SYSMEM_COPY) == 0U) {
             capture_bmap->bytespp = 2;
@@ -264,7 +265,7 @@ void Acknex_RenderPostFrameOverlays(void)
         }
 
         CRenderEngine_ResetRenderTargetSurface(tex_desc);
-        capture_bmap = (BMAP *)(uintptr_t)g_ren_state_38;
+        capture_bmap = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_38;
         capture_bmap->flags |= (s32)K22_BMAP_FLAG_DIRTY_SCREENSHOT;
         g_ren_state_38 = 0U;
     }
@@ -305,7 +306,7 @@ void Acknex_RenderPostFrameOverlays(void)
         CRenderEngine_Draw2DPanelBitmapElement(
             dst_x,
             dst_y,
-            (BMAP *)(uintptr_t)g_core_state_75,
+            (AcknexTypesBMAP *)(uintptr_t)g_core_state_75,
             src_x,
             K22_LOGO_SRC_Y,
             src_w,
@@ -325,7 +326,7 @@ void Acknex_RenderPostFrameOverlays(void)
 }
 
 /* Synchronizes material colors/scales, compiles any pending D3DXEffect, and updates cycle trig terms. */
-void Acknex_CompileMaterialEffectAndSyncColors(MATERIAL *mat)
+void Acknex_CompileMaterialEffectAndSyncColors(AcknexTypesMATERIAL *mat)
 {
     K22MaterialRuntime *mat_rt = (K22MaterialRuntime *)mat;
     const char *effect_source = mat->effect;
@@ -402,7 +403,7 @@ void Acknex_RenderBspSurfacePolygon(K22BspRenderSurface *surface)
     const K22RenderAssetOps *level_asset = ((const K22RenderEntityOps *)(uintptr_t)g_ren_state_482)->asset;
     const K22WmbRenderLevel *level = (const K22WmbRenderLevel *)level_asset->model_data;
     const K22ViewFlagsOnly *active_view = (const K22ViewFlagsOnly *)(uintptr_t)g_active_view;
-    const K22BspClipPlane *clip_plane;
+    const AcknexRenderApiK22BspClipPlane *clip_plane;
     K22BspVertOut *bsp_verts = (K22BspVertOut *)(void *)&g_core_state_212;
     K22Vec3f (*clip_bufs)[K22_BSP_CLIP_MAX_VERTS] = (K22Vec3f (*)[K22_BSP_CLIP_MAX_VERTS])(void *)&g_core_state_221;
     s32 invert_portal_clip;
@@ -426,16 +427,16 @@ void Acknex_RenderBspSurfacePolygon(K22BspRenderSurface *surface)
     }
 
     if (g_portal_pass_active != 0U && (active_view->flags & K22_VIEW_PORTAL_CLIP_FLAG) != 0U) {
-        clip_plane = (const K22BspClipPlane *)(uintptr_t)&g_ren_state_425;
+        clip_plane = (const AcknexRenderApiK22BspClipPlane *)(uintptr_t)&g_ren_state_425;
         invert_portal_clip = 1;
     } else {
-        clip_plane = (const K22BspClipPlane *)(uintptr_t)&g_ren_state_405;
+        clip_plane = (const AcknexRenderApiK22BspClipPlane *)(uintptr_t)&g_ren_state_405;
         invert_portal_clip = 0;
     }
 
     if (*g_ack_d3d_transform != 0 && (surface->flags & K22_BSP_SURF_NO_HW_TNL) == 0U) {
-        const K22BspClipPlane *near_plane = (const K22BspClipPlane *)(uintptr_t)&g_ren_state_421;
-        const K22BspClipPlane *test_plane = clip_plane;
+        const AcknexRenderApiK22BspClipPlane *near_plane = (const AcknexRenderApiK22BspClipPlane *)(uintptr_t)&g_ren_state_421;
+        const AcknexRenderApiK22BspClipPlane *test_plane = clip_plane;
         s32 portal_first = invert_portal_clip;
 
         for (vert_idx = 0; vert_idx < num_verts; vert_idx += 1) {
@@ -469,7 +470,7 @@ void Acknex_RenderBspSurfacePolygon(K22BspRenderSurface *surface)
             }
             portal_first = 0;
             {
-                const K22BspClipPlane *next_plane = test_plane->next;
+                const AcknexRenderApiK22BspClipPlane *next_plane = test_plane->next;
 
                 test_plane = next_plane;
             }
@@ -535,7 +536,7 @@ void Acknex_RenderBspSurfacePolygon(K22BspRenderSurface *surface)
             return;
         }
         {
-            const K22BspClipPlane *next_plane = clip_plane->next;
+            const AcknexRenderApiK22BspClipPlane *next_plane = clip_plane->next;
 
             clip_plane = next_plane;
         }
@@ -772,7 +773,7 @@ void Acknex_SelectAndBindActiveHardwareLights(void)
 }
 
 /* Releases all D3D texture slots associated with a BMAP and clears its loaded flags. */
-void Acknex_BmapPurgeImpl(BMAP *bmap)
+void Acknex_BmapPurgeImpl(AcknexTypesBMAP *bmap)
 {
     K22Bmap *bmap_ext = (K22Bmap *)bmap;
     s32 tile_idx;
@@ -954,11 +955,11 @@ K22Bmap *Acknex_BmapCreateImpl(
 /* Updates material color parameters and shader state across every registered material. */
 void Acknex_UpdateAllMaterials(void)
 {
-    MATERIAL *mat = (MATERIAL *)(uintptr_t)g_ren_state_52;
+    AcknexTypesMATERIAL *mat = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
 
     while (mat != NULL) {
         Acknex_CompileMaterialEffectAndSyncColors(mat);
-        mat = (MATERIAL *)mat->link.next;
+        mat = (AcknexTypesMATERIAL *)mat->link.next;
     }
 }
 
@@ -998,9 +999,9 @@ s32 Acknex_DrawBeginImpl(void)
 }
 
 /* Allocates and initializes a new MATERIAL object with default Acknex lighting values. */
-MATERIAL *Acknex_MtlCreateImpl(const char *name)
+AcknexTypesMATERIAL *Acknex_MtlCreateImpl(const char *name)
 {
-    MATERIAL *mat = (MATERIAL *)Acknex_AllocateObjectHeader(
+    AcknexTypesMATERIAL *mat = (AcknexTypesMATERIAL *)Acknex_AllocateObjectHeader(
         name,
         K22_MTL_SYMBOL_TYPE,
         K22_MTL_HANDLE_TYPE_TAG,
@@ -1042,7 +1043,7 @@ void Acknex_RegisterBuiltinColorVariables(void)
 /* Updates mouse touch/enable flags and draws the hardware/software mouse cursor bitmap. */
 void Acknex_RenderMouseCursor(void)
 {
-    BMAP *cursor_bmap;
+    AcknexTypesBMAP *cursor_bmap;
 
     if (*g_ack_mouse_mode == 0) {
         return;
@@ -1056,7 +1057,7 @@ void Acknex_RenderMouseCursor(void)
     }
     *g_ack_touch_state &= (var)K22_CURSOR_TOUCH_CLEAR_MASK;
 
-    cursor_bmap = (BMAP *)(uintptr_t)g_app_state_22;
+    cursor_bmap = (AcknexTypesBMAP *)(uintptr_t)g_app_state_22;
     if (cursor_bmap != NULL && *g_ack_mouse_sync == 0) {
         CRenderEngine_Draw2DPanelBitmapElement(
             g_ack_mouse_pos[0] >> ACK_FIXED_SHIFT,
@@ -1074,7 +1075,7 @@ void Acknex_RenderMouseCursor(void)
 }
 
 /* Returns the BMAP corresponding to a sprite entity frame or a model entity skin index. */
-BMAP *Acknex_BmapForEntityImpl(ENTITY *entity, var frame)
+AcknexTypesBMAP *Acknex_BmapForEntityImpl(AcknexTypesENTITY *entity, var frame)
 {
     K22RenderEntityOps *entity_ops = (K22RenderEntityOps *)entity;
     const K22RenderAssetOps *asset;
@@ -1126,12 +1127,12 @@ BMAP *Acknex_BmapForEntityImpl(ENTITY *entity, var frame)
         skin_table = (const u8 *)model_data + model_data->skin_offset;
         skin_idx = target_index - 1;
         if (skin_idx < 0) {
-            return (BMAP *)(uintptr_t)(const void *)skin_table;
+            return (AcknexTypesBMAP *)(uintptr_t)(const void *)skin_table;
         }
         if (skin_idx > model_data->skin_count - 1) {
             skin_idx = model_data->skin_count - 1;
         }
-        return (BMAP *)(uintptr_t)(const void *)(skin_table + (size_t)skin_idx * sizeof(K22Bmap));
+        return (AcknexTypesBMAP *)(uintptr_t)(const void *)(skin_table + (size_t)skin_idx * sizeof(K22Bmap));
     }
 
     return NULL;

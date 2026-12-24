@@ -127,7 +127,7 @@ struct K22D3dxEffectOps {
 };
 
 typedef struct K22MaterialRuntime {
-    MATERIAL          base;
+    AcknexTypesMATERIAL          base;
     K22D3dColorRgba   diffuse;
     K22D3dColorRgba   ambient;
     K22D3dColorRgba   specular;
@@ -207,13 +207,13 @@ typedef struct K22WmbRenderLevel {
     f32         scale;
 } K22WmbRenderLevel;
 
-typedef struct K22BspClipPlane {
+typedef struct AcknexRenderApiK22BspClipPlane {
     f32                     nx;
     f32                     ny;
     f32                     nz;
     f32                     dist;
-    struct K22BspClipPlane *next;
-} K22BspClipPlane;
+    struct AcknexRenderApiK22BspClipPlane *next;
+} AcknexRenderApiK22BspClipPlane;
 
 typedef struct K22BspVertOut {
     f32 world_x;
@@ -232,7 +232,7 @@ typedef struct K22WmbAmbientSoundSlot {
     u8       pad_0x10[0x0C];
     f32      range;
     u8       pad_0x20[0x08];
-    SOUND   *sound;
+    AcknexTypesSOUND   *sound;
     u32      pad_0x2c;
 } K22WmbAmbientSoundSlot;
 
@@ -258,7 +258,7 @@ typedef struct K22RenderAssetOps {
 } K22RenderAssetOps;
 
 typedef struct K22RenderEntityOps {
-    ENTITY             base;
+    AcknexTypesENTITY             base;
     u8                 pad_0x258[0x230];
     K22RenderAssetOps *asset;
     u32                pad_0x48c;
@@ -311,7 +311,7 @@ extern u32     g_portal_pass_active;
 extern u32     g_active_view;
 extern s32     g_screen_width_px;
 extern s32     g_screen_height_px;
-extern ENTITY *g_mouse_picked_entity;
+extern AcknexTypesENTITY *g_mouse_picked_entity;
 extern f32     g_render_inflate_px;
 extern u32     g_ren_state_1;
 extern u32     g_ren_state_34;
@@ -380,7 +380,7 @@ extern u32     g_bsp_state_100;
 extern u32     g_app_state_22;
 
 void       *Acknex_EngineAllocAligned(u32 size_bytes);
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 void        CAcknexApp_CaptureScreenToTexture(struct K22D3dTexDesc *tex_desc, const K22Rect *src_rect);
 u8         *CRenderEngine_LockTextureLevel(struct K22D3dTexDesc *tex_desc, u32 level);
 void        CAssetLoader_CopyImageScanlines(u8 *dst, const u8 *src, u32 row_bytes, s32 row_count, s32 src_stride);
@@ -388,7 +388,7 @@ void        CRenderEngine_ResetRenderTargetSurface(struct K22D3dTexDesc *tex_des
 void        CRenderEngine_Draw2DPanelBitmapElement(
     s32 dst_x,
     s32 dst_y,
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     s32 src_x,
     s32 src_y,
     s32 src_w,
@@ -407,7 +407,7 @@ void        CRenderEngine_FinishD3DScenePass(void);
 void        CAcknexApp_RestoreAppFocus(void);
 f32         CAudioMgr_ComputeManhattanDistanceToListener(const K22Vec3f *pos);
 s32         CAudioMgr_PlayOrUpdateSoundChannel(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     s32 channel_handle,
     var volume,
     const K22Vec3f *pos,
@@ -431,7 +431,7 @@ void        CScriptCompiler_ReportScriptError(
     const char *err_code
 );
 void        CAssetLoader_LoadBmapRegionFromImageFile(
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     const char *filename,
     s32 src_x,
     s32 src_y,
@@ -440,7 +440,7 @@ void        CAssetLoader_LoadBmapRegionFromImageFile(
 );
 u32         Acknex_InitD3DRendererSubsystem(void);
 s32         CAcknexApp_HandleDeviceLost(struct CAcknexApp *self);
-VIEW       *Acknex_AllocateObjectHeader(const char *name, s32 sym_type, u32 type_tag, u32 struct_size, void **list_head);
+AcknexTypesVIEW       *Acknex_AllocateObjectHeader(const char *name, s32 sym_type, u32 type_tag, u32 struct_size, void **list_head);
 s32         Acknex_DefineGlobalScriptVarOrArray(
     const char *name,
     s32 count,
@@ -448,7 +448,7 @@ s32         Acknex_DefineGlobalScriptVarOrArray(
     s32 init_count,
     const var *init_values
 );
-u32         Acknex_EntPreloadImpl(ENTITY *entity);
+u32         Acknex_EntPreloadImpl(AcknexTypesENTITY *entity);
 s32         K22_COM_CALL mw_proc_00481008(
     K22IDirect3DDevice9 *device,
     const char *src_data,
@@ -463,12 +463,12 @@ s32         K22_COM_CALL mw_proc_00481008(
 
 /* Module functions (render/acknex_render_api_ops) */
 void      Acknex_RenderPostFrameOverlays(void);
-void      Acknex_CompileMaterialEffectAndSyncColors(MATERIAL *mat);
+void      Acknex_CompileMaterialEffectAndSyncColors(AcknexTypesMATERIAL *mat);
 void      Acknex_RenderBspSurfacePolygon(K22BspRenderSurface *surface);
 void      Acknex_SetEngineColorPalette(void *palette);
 void      Acknex_FinishFrameRenderingPass(void);
 void      Acknex_SelectAndBindActiveHardwareLights(void);
-void      Acknex_BmapPurgeImpl(BMAP *bmap);
+void      Acknex_BmapPurgeImpl(AcknexTypesBMAP *bmap);
 void      Acknex_ExecuteSceneRenderPass(void);
 void      Acknex_ResetRenderPipelineAndFlags(void);
 s32       Acknex_ParseScriptBmapDeclaration(const char *bmap_name);
@@ -484,9 +484,9 @@ K22Bmap  *Acknex_BmapCreateImpl(
 void      Acknex_UpdateAllMaterials(void);
 s32       Acknex_BeginRenderScenePass(void);
 s32       Acknex_DrawBeginImpl(void);
-MATERIAL *Acknex_MtlCreateImpl(const char *name);
+AcknexTypesMATERIAL *Acknex_MtlCreateImpl(const char *name);
 void      Acknex_RegisterBuiltinColorVariables(void);
 void      Acknex_RenderMouseCursor(void);
-BMAP     *Acknex_BmapForEntityImpl(ENTITY *entity, var frame);
+AcknexTypesBMAP     *Acknex_BmapForEntityImpl(AcknexTypesENTITY *entity, var frame);
 
 #endif /* K22_RENDER_ACKNEX_RENDER_API_OPS_H */

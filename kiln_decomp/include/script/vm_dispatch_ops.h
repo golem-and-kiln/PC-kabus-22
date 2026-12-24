@@ -20,10 +20,10 @@ s32 CCScriptVM_DeserializeGameEntities(void);
 /* Cross-module engine prototypes */
 void    CPhysicsOde_ShutdownPhysicsWorld(void);
 void    CPhysicsOde_InitializePhysicsWorld(void);
-void    CPhysicsOde_RegisterEntityCollider(ENTITY *entity);
-ENTITY *CWorldEntityMgr_FindEntityById(s32 id);
-ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
-STRING *Acknex_FindScriptStringById(u32 id);
-void    CWorldEntityMgr_InitLoadedEntity(ENTITY *entity);
+void    CPhysicsOde_RegisterEntityCollider(AcknexTypesENTITY *entity);
+AcknexTypesENTITY *CWorldEntityMgr_FindEntityById(s32 id);
+AcknexTypesENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesSTRING *Acknex_FindScriptStringById(u32 id);
+void    CWorldEntityMgr_InitLoadedEntity(AcknexTypesENTITY *entity);
 
 #endif /* K22_SCRIPT_VM_DISPATCH_OPS_H */

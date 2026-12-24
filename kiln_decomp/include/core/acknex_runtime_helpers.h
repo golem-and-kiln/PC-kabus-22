@@ -8,9 +8,8 @@
 #include "engine_globals.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <winsock2.h>
-#include <windows.h>
-#include <mmsystem.h>
+#include "types/win32_compat.h"
+
 
 #include "core/acknex_runtime_core.h"
 #include "core/ui_panels_text_ops.h"
@@ -222,13 +221,13 @@ void        CRenderEngine_FreeDynamicBuffer(void);
 void        Acknex_SendLogMessage(const char *fmt, ...);
 void        Acknex_PurgeBucketSymbols(K22CoreSymbolEntry **bucket_head, u32 purge_flags);
 u32         Acknex_StrForNumImpl(void *block);
-ENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
-ENTITY     *CWorldEntityMgr_FindEntityById(s32 id);
-C_LINK     *CCScriptVM_FindUiObjectByLinkId(s32 link_id);
-STRING     *Acknex_FindScriptStringById(u32 id);
-BMAP       *Acknex_FindBmapById(u32 id);
+AcknexTypesENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY     *CWorldEntityMgr_FindEntityById(s32 id);
+AcknexTypesC_LINK     *CCScriptVM_FindUiObjectByLinkId(s32 link_id);
+AcknexTypesSTRING     *Acknex_FindScriptStringById(u32 id);
+AcknexTypesBMAP       *Acknex_FindBmapById(u32 id);
 u32         Acknex_FindScriptStructureById(u32 id);
-MATERIAL   *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle);
+AcknexTypesMATERIAL   *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle);
 char       *Acknex_FormatErrorMessageString(
     const char *fmt,
     char **out_msg_a,
@@ -268,12 +267,12 @@ void        CScriptCompiler_ReportScriptError(
 void       *Acknex_EngineAllocAligned(u32 size_bytes);
 s32         CSaveSystem_GetStreamFileLength(FILE *stream);
 u8         *Acknex_FindLicenseSignatureBlock(u8 *buf, s32 buf_len);
-void        Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void        Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 void        CParticlePoolMgr_SpawnParticles(
     void *effect_fn,
     s32 count,
     const K22Vec3f *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *vel,
     void *particle_mgr_param);
 void        CWorldEntityMgr_CheckFlushClientBuffer(u32 a, u32 b);
 void        CWorldEntityMgr_WriteNetBufferByte(CWorldEntityMgr *mgr, s32 value);
@@ -288,7 +287,7 @@ u32         Acknex_ReleaseSplashScreenResource(void);
 void        crt_proc_005ba4d4(void);
 
 /* Module functions */
-u32                  Acknex_AngAddImpl(VECTOR *ang1, const VECTOR *ang2, s32 diff_flag);
+u32                  Acknex_AngAddImpl(AcknexTypesVECTOR *ang1, const AcknexTypesVECTOR *ang2, s32 diff_flag);
 void                 Acknex_CalculateSlideDeflectionVector(
     const K22Vec3f *v_in,
     const K22Vec3f *normal,
@@ -324,8 +323,8 @@ K22CoreSymbolEntry **Acknex_GetSymbolHashBucket(const char *name);
 u32                  Acknex_EffectOrEffectLocal(
     void *effect_fn,
     s32 count,
-    const VECTOR *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *pos,
+    const AcknexTypesVECTOR *vel,
     s32 local_flag);
 void                 Acknex_FatalErrorAbort(u32 err_code, u32 err_subcode, u32 err_extra);
 

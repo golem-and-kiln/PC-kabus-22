@@ -9,8 +9,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #define K22_THISCALL __thiscall
@@ -117,6 +116,7 @@ typedef struct K22D3DApplication K22D3DApplication;
 typedef struct K22D3DAppVtbl K22D3DAppVtbl;
 typedef struct K22IDirect3DCubeTexture9 K22IDirect3DCubeTexture9;
 typedef struct K22ID3DXFont K22ID3DXFont;
+struct K22D3DMaterial9;
 
 typedef struct K22IUnknown K22IUnknown;
 typedef struct K22IUnknownVtbl {
@@ -349,7 +349,11 @@ typedef struct K22IDirect3DDevice9Vtbl {
     ULONG   (K22_COM_CALL *Release)(K22IDirect3DDevice9 *self);
     HRESULT (K22_COM_CALL *TestCooperativeLevel)(K22IDirect3DDevice9 *self);
     UINT    (K22_COM_CALL *GetAvailableTextureMem)(K22IDirect3DDevice9 *self);
-    void   *reserved_14[11];
+    void   *reserved_14[5];
+    s32     (K22_COM_CALL *SetCursorProperties)(K22IDirect3DDevice9 *self, u32 x_hotspot, u32 y_hotspot, K22IDirect3DSurface9 *cursor_bitmap);
+    s32     (K22_COM_CALL *SetCursorPosition)(K22IDirect3DDevice9 *self, s32 pos_x, s32 pos_y, u32 flags);
+    s32     (K22_COM_CALL *ShowCursor)(K22IDirect3DDevice9 *self, s32 show);
+    void   *reserved_34[3];
     HRESULT (K22_COM_CALL *Reset)(K22IDirect3DDevice9 *self, K22D3DPresentParams *present_params);
     void   *reserved_44;
     HRESULT (K22_COM_CALL *GetBackBuffer)(K22IDirect3DDevice9 *self, UINT swap_chain, UINT back_buffer, u32 type, K22IDirect3DSurface9 **out_surface);
@@ -359,7 +363,17 @@ typedef struct K22IDirect3DDevice9Vtbl {
     void   *reserved_9c[2];
     HRESULT (K22_COM_CALL *BeginScene)(K22IDirect3DDevice9 *self);
     HRESULT (K22_COM_CALL *EndScene)(K22IDirect3DDevice9 *self);
-    void   *reserved_ac[28];
+    void   *reserved_ac[6];
+    s32     (K22_COM_CALL *SetMaterial)(K22IDirect3DDevice9 *self, const struct K22D3DMaterial9 *material);
+    void   *reserved_c8[7];
+    s32     (K22_COM_CALL *SetRenderState)(K22IDirect3DDevice9 *self, u32 state, u32 value);
+    void   *reserved_e8[7];
+    s32     (K22_COM_CALL *SetTexture)(K22IDirect3DDevice9 *self, u32 stage, K22IDirect3DTexture9 *texture);
+    void   *reserved_108;
+    s32     (K22_COM_CALL *SetTextureStageState)(K22IDirect3DDevice9 *self, u32 stage, u32 type, u32 value);
+    void   *reserved_110;
+    s32     (K22_COM_CALL *SetSamplerState)(K22IDirect3DDevice9 *self, u32 sampler, u32 type, u32 value);
+    s32     (K22_COM_CALL *ValidateDevice)(K22IDirect3DDevice9 *self, u32 *num_passes);
     HRESULT (K22_COM_CALL *SetPaletteEntries)(K22IDirect3DDevice9 *self, UINT palette_number, const void *entries);
 } K22IDirect3DDevice9Vtbl;
 struct K22IDirect3DDevice9 {

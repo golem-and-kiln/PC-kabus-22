@@ -38,7 +38,7 @@
 #define K22_SPLASH_CTRL_NOT_FOUND     8U
 
 /* Shared cross-module globals present in symbol_addrs.txt */
-extern ENTITY *g_mouse_picked_entity;
+extern AcknexTypesENTITY *g_mouse_picked_entity;
 
 typedef struct K22D3dxFontCom K22D3dxFontCom;
 typedef struct K22D3dxFontComVtbl {
@@ -108,7 +108,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22TextureRendererInit, sample_end_time) == 0x178
 K22_ASSERT_X86_LAYOUT(offsetof(K22TextureRendererInit, target_texture) == 0x1A8, "K22TextureRendererInit.target_texture mismatch");
 
 /* Cross-module engine and middleware prototypes (verified in symbol_addrs.txt) */
-s32  AcknexApi_PixelForVec(const VECTOR *color_vec, var alpha, var format);
+s32  AcknexApi_PixelForVec(const AcknexTypesVECTOR *color_vec, var alpha, var format);
 LRESULT CALLBACK Acknex_CustomButtonControlWndProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam);
 s32  K22_COM_CALL mw_proc_0048355d(void *device, const K22D3dxFontDescA *desc, K22D3dxFontCom **out_font);
 void K22_THISCALL mw_proc_0057f300(void *self, const void *clsid, const char *name, void *outer_unk, HRESULT *hr_out);
@@ -123,7 +123,7 @@ void K22_COM_CALL mw_proc_0057e080(void *self);
 /* Module functions (core/ui_panels_text_core) */
 void    Acknex_ResetTextOverlayState(void);
 void    Acknex_HideWindowNoResize(K22Hwnd hwnd);
-void    Acknex_CountTextLines(STRING *str_obj);
+void    Acknex_CountTextLines(AcknexTypesSTRING *str_obj);
 void    Acknex_UpdateWindowActivationFlags(void);
 u32     Acknex_ModifyWindowStyleFlags(K22Hwnd hwnd, u32 clear_mask, u32 set_mask);
 void    Acknex_InsertTextureDescriptor(void *node, void **list_head, u32 type_tag);
@@ -131,7 +131,7 @@ void    Acknex_SelectTextStringByIndex(K22Text *text, var index);
 void    Acknex_RenderButtonDIBitsToWindow(K22Hwnd hwnd, const K22SplashDib *dib);
 u32     Acknex_FindSplashControlById(K22SplashScreen **out_screen, u32 target_id);
 void    Acknex_PumpPendingWindowsMessages(void);
-u32     Acknex_ComputePanelAlphaMask(var alpha, const COLOR *color);
+u32     Acknex_ComputePanelAlphaMask(var alpha, const AcknexTypesCOLOR *color);
 s32     Acknex_PumpWindowMessages(void);
 void   *Acknex_InitVideoTextureFilter(void *mem, void *outer_unk, HRESULT *hr_out);
 bool    Acknex_RegisterProgressWindowClass(K22Hinstance hinstance, s32 mode);

@@ -47,7 +47,7 @@ typedef struct K22MeshSubNode {
 } K22MeshSubNode;
 
 typedef struct K22MeshOwner {
-    C_LINK          link;
+    AcknexTypesC_LINK          link;
     K22MeshSubNode *sub_head;
     u32             reserved_10;
     u32             reserved_14;
@@ -62,8 +62,8 @@ typedef struct K22MeshStateEntry {
     u32                       state_flags;
     K22MeshSubNode           *sub_node;
     K22MeshSubNode           *sub_next;
-    ENTITY                   *entity_a;
-    ENTITY                   *entity_b;
+    AcknexTypesENTITY                   *entity_a;
+    AcknexTypesENTITY                   *entity_b;
     u32                       vert_slots[4];
     u32                       tri_data[1];
 } K22MeshStateEntry;

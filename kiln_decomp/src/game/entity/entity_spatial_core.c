@@ -176,14 +176,14 @@ void CWorldEntityMgr_InsertionSort64(K22Record64 *first, K22Record64 *last, K22C
     }
 }
 
-void CWorldEntityMgr_MergeLeavesPvsForPoint(const K22Vec3f *point, const K22WmbBspNode *node)
+void CWorldEntityMgr_MergeLeavesPvsForPoint(const K22Vec3f *point, const WmbLoaderK22WmbBspNode *node)
 {
     const K22WmbBspLeaf *leaf;
 
     while (node->contents >= 0) {
         const K22WmbPlane *plane = node->plane;
-        const K22WmbBspNode *front_child = node->children[0];
-        const K22WmbBspNode *back_child = node->children[1];
+        const WmbLoaderK22WmbBspNode *front_child = node->children[0];
+        const WmbLoaderK22WmbBspNode *back_child = node->children[1];
         f32 dist = (plane->normal[0] * point->x +
                     plane->normal[1] * point->y +
                     plane->normal[2] * point->z) - plane->dist;
@@ -246,10 +246,10 @@ void CWorldEntityMgr_MarkPvsVisibleEntities(void)
     for (idx = 0; idx < leaf_count; ++idx) {
         u8 bit_mask = (u8)(1U << ((u8)idx & 7U));
         if ((pvs_bits[idx >> 3] & bit_mask) != 0U) {
-            K22WmbBspNode *walk_node = (K22WmbBspNode *)(void *)&bsp->leaves_as_nodes[idx + 1];
+            WmbLoaderK22WmbBspNode *walk_node = (WmbLoaderK22WmbBspNode *)(void *)&bsp->leaves_as_nodes[idx + 1];
             while (walk_node != NULL && walk_node->pad_0x0004 != g_ren_state_18) {
                 walk_node->pad_0x0004 = g_ren_state_18;
-                walk_node = (K22WmbBspNode *)walk_node->parent;
+                walk_node = (WmbLoaderK22WmbBspNode *)walk_node->parent;
             }
         }
     }
@@ -257,7 +257,7 @@ void CWorldEntityMgr_MarkPvsVisibleEntities(void)
 
 void CWorldEntityMgr_FindTouchedBspLeaves(
     K22EntityRenderState *render_state,
-    const K22WmbBspNode *node,
+    const WmbLoaderK22WmbBspNode *node,
     const K22Vec3f *box_mins,
     const K22Vec3f *box_maxs)
 {
@@ -285,7 +285,7 @@ void CWorldEntityMgr_FindTouchedBspLeaves(
             sides = CWorldEntityMgr_ClassifyBoxToPlane(box_mins, box_maxs, plane);
         }
 
-        const K22WmbBspNode *back_child = node->children[1];
+        const WmbLoaderK22WmbBspNode *back_child = node->children[1];
 
         if ((sides & K22_BOX_PLANE_FRONT) != 0U) {
             CWorldEntityMgr_FindTouchedBspLeaves(render_state, node->children[0], box_mins, box_maxs);
@@ -364,7 +364,7 @@ u8 K22_THISCALL CWorldEntityMgr_TestRayAgainstBspLeafPolygons(
     K22BspLeafHolder *leaf_holder)
 {
     const K22WmbBspLeaf *leaf;
-    const K22WmbSurface *const *surf_list;
+    const WmbLoaderK22WmbSurface *const *surf_list;
     const void *bsp_data;
     s32 surf_count;
     s32 idx;
@@ -374,12 +374,12 @@ u8 K22_THISCALL CWorldEntityMgr_TestRayAgainstBspLeafPolygons(
     }
 
     leaf = leaf_holder->leaf;
-    surf_list = (const K22WmbSurface *const *)leaf->first_marksurface;
+    surf_list = (const WmbLoaderK22WmbSurface *const *)leaf->first_marksurface;
     bsp_data = self->vptr->get_bsp_data(self);
     surf_count = (s32)leaf->num_marksurfaces;
 
     for (idx = 0; idx < surf_count; ++idx) {
-        const K22WmbSurface *surf = surf_list[idx];
+        const WmbLoaderK22WmbSurface *surf = surf_list[idx];
         const K22WmbPlane *plane = surf->plane;
         f32 dist = (plane->normal[0] * ray_pos->x +
                     plane->normal[1] * ray_pos->y +
@@ -531,7 +531,7 @@ void CWorldEntityMgr_UpdateEntityCollisionBounds(K22SpatialEntity *entity, K22Ve
         CWorldEntityMgr_CopyMatrix3x3(&entity->rot_mat, shared_rot);
     } else {
         K22Vec3f angles_deg;
-        Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->base.pan, &angles_deg);
+        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->base.pan, &angles_deg);
         CRenderEngine_UpdateCollisionBoundingBox(&angles_deg);
         CWorldEntityMgr_CopyMatrix3x3(shared_rot, &entity->rot_mat);
         entity->base.eflags &= ~K22_EFLAG_ROT_DIRTY;

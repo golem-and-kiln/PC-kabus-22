@@ -389,7 +389,7 @@ void CRenderEngine_RenderDynamicSceneLights(void)
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
     K22Vec3f saved_axis_u;
     K22Vec3f saved_axis_v;
-    PARTICLE *particle;
+    AcknexTypesPARTICLE *particle;
 
     CRenderEngine_RestoreDefaultRenderStates();
     saved_axis_u = ren->particle_axis_u;
@@ -400,7 +400,7 @@ void CRenderEngine_RenderDynamicSceneLights(void)
 
     for (particle = g_particle_pool_mgr.active_list_head;
          particle != NULL;
-         particle = (PARTICLE *)particle->link.next) {
+         particle = (AcknexTypesPARTICLE *)particle->link.next) {
         if (particle->size != 0 && ((u32)particle->flags & K22_PARTICLE_FLAG_INVISIBLE) == 0U) {
             CRenderEngine_RenderParticleOrBeamQuad(particle);
         }
@@ -415,8 +415,8 @@ void CRenderEngine_SyncSceneLightsToD3DDevice(void)
 {
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
     K22LightD3dDevice9 *device = (K22LightD3dDevice9 *)(uintptr_t)g_ren_state_34;
-    K22LightSlot *sun_slot;
-    K22LightSlot *slots;
+    LightingShadowsCoreK22LightSlot *sun_slot;
+    LightingShadowsCoreK22LightSlot *slots;
     s32 max_lights = (s32)g_ren_state_21;
     s32 i;
 
@@ -427,7 +427,7 @@ void CRenderEngine_SyncSceneLightsToD3DDevice(void)
     sun_slot = ren->sun_light_slot;
     if (*g_ack_d3d_transform != 0 && *g_ack_sun_light != 0) {
         if (sun_slot == NULL) {
-            sun_slot = CWorldEntityMgr_FindOrAllocEntityMaterialSlot((ENTITY *)(uintptr_t)g_ren_state_2);
+            sun_slot = CWorldEntityMgr_FindOrAllocEntityMaterialSlot((AcknexTypesENTITY *)(uintptr_t)g_ren_state_2);
             ren->sun_light_slot = sun_slot;
             if (sun_slot != NULL) {
                 sun_slot->d3d_light.type = K22_LIGHT_TYPE_DIRECTIONAL;
@@ -435,7 +435,7 @@ void CRenderEngine_SyncSceneLightsToD3DDevice(void)
             }
         }
     } else if (sun_slot != NULL) {
-        CWorldEntityMgr_ReleaseEntityRenderSlot((ENTITY *)(uintptr_t)g_ren_state_2);
+        CWorldEntityMgr_ReleaseEntityRenderSlot((AcknexTypesENTITY *)(uintptr_t)g_ren_state_2);
         sun_slot = NULL;
         ren->sun_light_slot = NULL;
         g_ren_state_3 = (u32)-1;
@@ -447,9 +447,9 @@ void CRenderEngine_SyncSceneLightsToD3DDevice(void)
         return;
     }
 
-    slots = (K22LightSlot *)(uintptr_t)g_ren_state_89;
+    slots = (LightingShadowsCoreK22LightSlot *)(uintptr_t)g_ren_state_89;
     for (i = 0; i < max_lights; i += 1) {
-        K22LightSlot *slot = &slots[i];
+        LightingShadowsCoreK22LightSlot *slot = &slots[i];
 
         if (slot->entity == NULL) {
             continue;
@@ -581,7 +581,7 @@ void CRenderEngine_RenderLightmappedBspSurface(void)
         CRenderEngine_SetFogEnableState(ren->current_fog_mode);
     } else {
         K22RenderEntity *bsp_ent = (K22RenderEntity *)(uintptr_t)g_bsp_state_43;
-        if (ren->last_uv_entity != (ENTITY *)bsp_ent) {
+        if (ren->last_uv_entity != (AcknexTypesENTITY *)bsp_ent) {
             CMath_TransformVectorToViewSpace((const K22Vec3f *)&g_ren_state_475, &ren->camera_view_pos);
             bsp_ent = (K22RenderEntity *)(uintptr_t)g_bsp_state_43;
         }
@@ -602,7 +602,7 @@ void CRenderEngine_RenderLightmappedBspSurface(void)
         CRenderEngine_ApplyMaterialTextureFilterState();
     }
 
-    ren->last_uv_entity = (ENTITY *)(uintptr_t)g_bsp_state_43;
+    ren->last_uv_entity = (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_43;
     tex = CRenderEngine_SelectTextureVariationFrame(texinfo->texture);
     if (tex->d3d_tex_descs[0] == NULL) {
         CWorldEntityMgr_CreateTextureMipmaps(tex);
@@ -638,7 +638,7 @@ void CRenderEngine_RenderLightmappedBspSurface(void)
     }
 
     if ((surface->flags & K22_SURF_FLAG_UNLIT_SURFACE) == 0U && !has_alpha_channel) {
-        K22BspMaterial *mat = (K22BspMaterial *)CRenderEngine_NullRenderStateHook(tex, (MATERIAL *)(uintptr_t)g_core_state_36);
+        K22BspMaterial *mat = (K22BspMaterial *)CRenderEngine_NullRenderStateHook(tex, (AcknexTypesMATERIAL *)(uintptr_t)g_core_state_36);
         g_ren_state_31 = (u32)(uintptr_t)mat;
         ren->vertex_ambient_argb = (u32)CRenderEngine_ComputeAmbientLightIntensity(texinfo, NULL, 0);
         unlit_mode = true;

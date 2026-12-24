@@ -120,7 +120,7 @@ typedef struct K22BspTraceGlobalBlock {
     K22Vec3f              end_pos;
     K22Plane              hit_plane;
     K22BspColliderEntity *hit_entity;
-    K22WmbBspNode        *hit_node;
+    WmbLoaderK22WmbBspNode        *hit_node;
     u32                   hit_flags;
     f32                   hull_mins[3];
     f32                   hull_maxs[3];
@@ -201,7 +201,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22BspOffsetStateEnt, offset_z_fixed) == 0x70, "K
 /* Cross-module globals & prototypes present in config/symbol_addrs.txt */
 extern s32              g_level_render_ready;
 
-void             Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void             Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 void            *Acknex_FileLoadImpl(const char *filename, u32 *size_out, void *dst_buf, s32 report_errors);
 void            *Acknex_EngineAllocAligned(u32 size_bytes);
 void             CMath_VecCrossProduct(const K22Vec3f *vec_a, const K22Vec3f *vec_b, K22Vec3f *out_cross);
@@ -222,7 +222,7 @@ u8 K22_FASTCALL   CBspCollisionTree_TraceSegmentAgainstBspHull(s32 node_idx, con
 f32 K22_FASTCALL  CBspCollisionTree_IntersectRayCollisionTriangle(const K22Vec3f *tri_verts, const K22Vec3f *ray_origin, const K22Vec3f *ray_dir);
 K22BspSectorNode *CBspCollisionTree_BuildKdTreeRecursive(s32 depth, const K22Vec3f *mins, const K22Vec3f *maxs);
 void              CBspCollisionTree_InitLevelCollisionTree(void);
-u32 K22_FASTCALL  CBspCollisionTree_SampleHitSurfaceTextureAndPixel(K22WmbLevelData *bsp_data, K22WmbBspNode *leaf_node, const K22Vec3f *hit_pos);
+u32 K22_FASTCALL  CBspCollisionTree_SampleHitSurfaceTextureAndPixel(K22WmbLevelData *bsp_data, WmbLoaderK22WmbBspNode *leaf_node, const K22Vec3f *hit_pos);
 K22BspTraceResult *CBspCollisionTree_TraceBoxAgainstSingleEntity(
     K22BspTraceResult *out_result,
     const K22BspColliderEntity *entity,

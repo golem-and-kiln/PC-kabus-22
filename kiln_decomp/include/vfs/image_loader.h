@@ -164,7 +164,7 @@ u8  *CAssetLoader_LoadImageBufferFromPcxBmpTgaDds(
     u32 *out_flags
 );
 void CAssetLoader_LoadBmapRegionFromImageFile(
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     const char *filename,
     s32 src_x,
     s32 src_y,
@@ -176,7 +176,7 @@ void *CAssetLoader_CreateBmapFromResource(const char *filename);
 /* Cross-module declarations used by image_loader */
 void *Acknex_EngineAllocAligned(u32 size_bytes);
 const char *Acknex_Thunk_strrchr(const char *str);
-void  Acknex_BmapPurgeImpl(BMAP *bmap);
+void  Acknex_BmapPurgeImpl(AcknexTypesBMAP *bmap);
 void  Acknex_SendDebugLogNotification(void);
 void *Acknex_ResolveSymbolObject(const char *name, u32 symbol_type, s32 report_missing);
 void  CScriptCompiler_ReportScriptError(

@@ -39,21 +39,21 @@
 #pragma pack(push, 4)
 
 typedef struct K22Bmap {
-    BMAP   base;
+    AcknexTypesBMAP   base;
     void  *d3dtex_extra[BMAP_MAX_TEX_TILES - 1];
     u32    pad_0x44[6];
     s32    ref_count;
 } K22Bmap;
 
-typedef struct K22Font {
-    C_LINK  link;
+typedef struct AcknexSaveIoK22Font {
+    AcknexTypesC_LINK  link;
     K22Bmap bmap;
     s32     char_dx;
     s32     char_dy;
     s32     char_num;
     s32     chars_per_line;
     char    type_name[64];
-} K22Font;
+} AcknexSaveIoK22Font;
 
 typedef struct K22SpriteData {
     u8       pad_0x00[0x0C];
@@ -67,7 +67,7 @@ typedef struct K22ModelData {
 } K22ModelData;
 
 typedef struct K22Entity {
-    ENTITY            base;
+    AcknexTypesENTITY            base;
     u8                pad_0x258[0x230];
     K22AssetResource *asset;
     u8                pad_0x48C[0xF8];
@@ -121,8 +121,8 @@ typedef struct K22WmbLevel {
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22Bmap) == 0x60, "K22Bmap must be 0x60 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22Bmap, ref_count) == 0x5C, "K22Bmap.ref_count mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22Font) == 0xBC, "K22Font must be 0xBC bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Font, bmap) == 0x0C, "K22Font.bmap mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(AcknexSaveIoK22Font) == 0xBC, "K22Font must be 0xBC bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(AcknexSaveIoK22Font, bmap) == 0x0C, "K22Font.bmap mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, asset) == 0x488, "K22Entity.asset mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, internal_flags) == 0x584, "K22Entity.internal_flags mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbSurface) == 0x4C, "K22WmbSurface must be 0x4C bytes");
@@ -139,10 +139,10 @@ extern const u8 *g_system_font_pcx_data;
 
 u8   *Acknex_Thunk_FileLoadImpl(const char *filename, u32 *out_size);
 void  Acknex_LoadSystemFontAndSprite(void);
-u32   Acknex_EntPreloadImpl(ENTITY *entity);
+u32   Acknex_EntPreloadImpl(AcknexTypesENTITY *entity);
 void  Acknex_LoadWmbPolyIndexLump(const K22WmbLump *lump);
 void  Acknex_LoadWmbVertexLump(const K22WmbLump *lump);
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 
 /* Cross-module declarations used by acknex_save_io_helpers */
 K22Bmap *Acknex_BmapCreateImpl(
@@ -154,7 +154,7 @@ K22Bmap *Acknex_BmapCreateImpl(
     s32 crop_h,
     s32 create_mode
 );
-K22Font *Acknex_CreateBitmapFontAsset(
+AcknexSaveIoK22Font *Acknex_CreateBitmapFontAsset(
     const char *filename,
     const char *name,
     s32 char_dx,

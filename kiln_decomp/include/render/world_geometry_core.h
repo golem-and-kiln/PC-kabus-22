@@ -168,7 +168,7 @@ typedef struct K22GeomDetailTexDesc {
 } K22GeomDetailTexDesc;
 
 typedef struct K22GeomEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x230];
     void  *asset;
     u8     pad_0x48C[0x08];
@@ -188,7 +188,7 @@ typedef struct K22GeomEntity {
 
 typedef struct K22GeomAssetDesc {
     u8            pad_0x00[0x30];
-    K22ModelData *model_data;
+    ModelLoaderK22ModelData *model_data;
     s32           frame_count;
 } K22GeomAssetDesc;
 
@@ -239,8 +239,8 @@ void               CRenderEngine_AppendLightmappedVertex(
                        f32 v_coord,
                        u32 diffuse_rgb,
                        u32 specular);
-void *K22_FASTCALL  Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
-K22D3dTexDesc     *CRenderEngine_EnsureBmapD3DTextureAndAlpha(K22D3dTexDesc *tex_desc, s32 alpha_mode);
+void *K22_FASTCALL  Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
+MaterialsShadersCoreK22D3dTexDesc     *CRenderEngine_EnsureBmapD3DTextureAndAlpha(MaterialsShadersCoreK22D3dTexDesc *tex_desc, s32 alpha_mode);
 void              *Acknex_ResolveActiveEntityLODMesh(void);
 void               CRenderEngine_SetupEntityWorldTransformMatrix(s32 mode);
 void               CRenderEngine_TransformPointByMatrix(const K22Vec3f *src_vec, K22Vec3f *dst_vec);
@@ -252,7 +252,7 @@ void               CRenderEngine_RenderModelStencilShadowVolume(
                        const K22Vec3f *light_dir);
 
 /* Module functions (17) */
-void              CRenderEngine_ResetRenderTargetSurface(K22D3dTexDesc *tex_desc);
+void              CRenderEngine_ResetRenderTargetSurface(MaterialsShadersCoreK22D3dTexDesc *tex_desc);
 void              CRenderEngine_Set2DVertexFVFAndResetBuffer(void);
 void              CRenderEngine_EmitDegenerateStripVertex(s32 back_count);
 void              CRenderEngine_AppendTransformedVertex2D(s32 x_px, s32 y_px, f32 tex_u, f32 tex_v);

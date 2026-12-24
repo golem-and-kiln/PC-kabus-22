@@ -59,7 +59,7 @@
 
 #pragma pack(push, 1)
 
-typedef struct K22WaveFormatEx {
+typedef struct AudioDsoundK22WaveFormatEx {
     u16 format_tag;
     u16 channels;
     u32 samples_per_sec;
@@ -67,7 +67,7 @@ typedef struct K22WaveFormatEx {
     u16 block_align;
     u16 bits_per_sample;
     u16 cb_size;
-} K22WaveFormatEx;
+} AudioDsoundK22WaveFormatEx;
 
 #pragma pack(pop)
 
@@ -90,7 +90,7 @@ typedef struct K22DsBufferDesc {
     u32              flags;
     u32              buffer_bytes;
     u32              reserved;
-    K22WaveFormatEx *wave_format;
+    AudioDsoundK22WaveFormatEx *wave_format;
     K22DsGuid        guid_3d_algorithm;
 } K22DsBufferDesc;
 
@@ -149,8 +149,8 @@ typedef struct K22Ds3dListener {
 
 /* DirectSound COM interfaces (x86 vtable layout) */
 typedef struct K22IDirectSound K22IDirectSound;
-typedef struct K22IDirectSoundBuffer K22IDirectSoundBuffer;
-typedef struct K22IDirectSound3DBuffer K22IDirectSound3DBuffer;
+typedef struct AudioDsoundK22IDirectSoundBuffer K22IDirectSoundBuffer;
+typedef struct AudioDsoundK22IDirectSound3DBuffer K22IDirectSound3DBuffer;
 typedef struct K22IDirectSound3DListener K22IDirectSound3DListener;
 
 typedef struct K22IDirectSoundVtbl {
@@ -176,13 +176,13 @@ struct K22IDirectSound {
     const K22IDirectSoundVtbl *lpVtbl;
 };
 
-typedef struct K22IDirectSoundBufferVtbl {
+typedef struct AudioDsoundK22IDirectSoundBufferVtbl {
     s32 (K22_DS_CALL *QueryInterface)(K22IDirectSoundBuffer *self, const K22DsGuid *riid, void **ppv);
     u32 (K22_DS_CALL *AddRef)(K22IDirectSoundBuffer *self);
     u32 (K22_DS_CALL *Release)(K22IDirectSoundBuffer *self);
     s32 (K22_DS_CALL *GetCaps)(K22IDirectSoundBuffer *self, void *caps);
     s32 (K22_DS_CALL *GetCurrentPosition)(K22IDirectSoundBuffer *self, u32 *play_cursor, u32 *write_cursor);
-    s32 (K22_DS_CALL *GetFormat)(K22IDirectSoundBuffer *self, K22WaveFormatEx *fmt, u32 size_alloc, u32 *size_written);
+    s32 (K22_DS_CALL *GetFormat)(K22IDirectSoundBuffer *self, AudioDsoundK22WaveFormatEx *fmt, u32 size_alloc, u32 *size_written);
     s32 (K22_DS_CALL *GetVolume)(K22IDirectSoundBuffer *self, s32 *volume);
     s32 (K22_DS_CALL *GetPan)(K22IDirectSoundBuffer *self, s32 *pan);
     s32 (K22_DS_CALL *GetFrequency)(K22IDirectSoundBuffer *self, u32 *freq);
@@ -200,7 +200,7 @@ typedef struct K22IDirectSoundBufferVtbl {
     );
     s32 (K22_DS_CALL *Play)(K22IDirectSoundBuffer *self, u32 reserved1, u32 priority, u32 flags);
     s32 (K22_DS_CALL *SetCurrentPosition)(K22IDirectSoundBuffer *self, u32 new_position);
-    s32 (K22_DS_CALL *SetFormat)(K22IDirectSoundBuffer *self, const K22WaveFormatEx *fmt);
+    s32 (K22_DS_CALL *SetFormat)(K22IDirectSoundBuffer *self, const AudioDsoundK22WaveFormatEx *fmt);
     s32 (K22_DS_CALL *SetVolume)(K22IDirectSoundBuffer *self, s32 volume);
     s32 (K22_DS_CALL *SetPan)(K22IDirectSoundBuffer *self, s32 pan);
     s32 (K22_DS_CALL *SetFrequency)(K22IDirectSoundBuffer *self, u32 freq);
@@ -212,13 +212,13 @@ typedef struct K22IDirectSoundBufferVtbl {
         void *audio_ptr2,
         u32 audio_bytes2
     );
-} K22IDirectSoundBufferVtbl;
+} AudioDsoundK22IDirectSoundBufferVtbl;
 
-struct K22IDirectSoundBuffer {
-    const K22IDirectSoundBufferVtbl *lpVtbl;
+struct AudioDsoundK22IDirectSoundBuffer {
+    const AudioDsoundK22IDirectSoundBufferVtbl *lpVtbl;
 };
 
-typedef struct K22IDirectSound3DBufferVtbl {
+typedef struct AudioDsoundK22IDirectSound3DBufferVtbl {
     s32 (K22_DS_CALL *QueryInterface)(K22IDirectSound3DBuffer *self, const K22DsGuid *riid, void **ppv);
     u32 (K22_DS_CALL *AddRef)(K22IDirectSound3DBuffer *self);
     u32 (K22_DS_CALL *Release)(K22IDirectSound3DBuffer *self);
@@ -239,10 +239,10 @@ typedef struct K22IDirectSound3DBufferVtbl {
     s32 (K22_DS_CALL *SetMinDistance)(K22IDirectSound3DBuffer *self, f32 min_dist, u32 apply);
     s32 (K22_DS_CALL *SetMode)(K22IDirectSound3DBuffer *self, u32 mode, u32 apply);
     s32 (K22_DS_CALL *SetPosition)(K22IDirectSound3DBuffer *self, f32 x, f32 y, f32 z, u32 apply);
-} K22IDirectSound3DBufferVtbl;
+} AudioDsoundK22IDirectSound3DBufferVtbl;
 
-struct K22IDirectSound3DBuffer {
-    const K22IDirectSound3DBufferVtbl *lpVtbl;
+struct AudioDsoundK22IDirectSound3DBuffer {
+    const AudioDsoundK22IDirectSound3DBufferVtbl *lpVtbl;
 };
 
 typedef struct K22IDirectSound3DListenerVtbl {
@@ -295,7 +295,7 @@ typedef struct K22SoundSample {
     s32                        attenuation;
     s32                        volume_index;
     K22DsBufferDesc           *ds_desc;
-    K22WaveFormatEx           *wave_fmt;
+    AudioDsoundK22WaveFormatEx           *wave_fmt;
     u32                        play_timestamp;
     void                      *pcm_data;
     s32                        user_data;
@@ -328,14 +328,14 @@ typedef struct K22EntitySoundSlotView {
     f32                       max_distance;
     u32                       reserved_20;
     s32                       channel_handle;
-    SOUND                    *sound;
+    AcknexTypesSOUND                    *sound;
     K22RenderEntityAudioInfo *entity_info;
 } K22EntitySoundSlotView;
 
 #pragma pack(pop)
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22DsDeviceDesc) == 0x50, "K22DsDeviceDesc must be 0x50 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22WaveFormatEx) == 0x12, "K22WaveFormatEx must be 0x12 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(AudioDsoundK22WaveFormatEx) == 0x12, "K22WaveFormatEx must be 0x12 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22DsBufferDesc) == 0x24, "K22DsBufferDesc must be 0x24 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22DsCaps) == 0x60, "K22DsCaps must be 0x60 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22DsCaps, max_hw_mixing_all_buffers) == 0x2C, "K22DsCaps.max_hw_mixing_all_buffers mismatch");
@@ -388,7 +388,7 @@ void CAudioMgr_StopAndRewindMediaStream(K22SoundSample *sample);
 u32  CAudioMgr_QuerySoundBufferStateFlags(K22SoundSample *sample, u32 mask);
 void CAudioMgr_AllocateSoundVoiceWithStealing(K22SoundSample *sample);
 s32  CAudioMgr_PlayOrUpdateSoundChannel(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     s32 channel_handle,
     var volume,
     const K22Vec3f *pos,

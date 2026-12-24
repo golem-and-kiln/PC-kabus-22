@@ -97,7 +97,7 @@ static f32 timer_fallback_time_get_time(K22QpcTimerState *state, s32 timer_cmd)
 }
 
 /* Copies text into a STRING's preallocated char buffer, clamped to its capacity. */
-void Acknex_SetStringValue(STRING *str_obj, const char *text)
+void Acknex_SetStringValue(AcknexTypesSTRING *str_obj, const char *text)
 {
     s32 copy_len;
     s32 max_len;
@@ -548,7 +548,7 @@ void Acknex_ClearAllKeyStates(void)
 }
 
 /* Releases the four heap-allocated auxiliary string/pointer slots owned by an entity. */
-void Acknex_Thunk_StrForNumImpl(ENTITY *entity)
+void Acknex_Thunk_StrForNumImpl(AcknexTypesENTITY *entity)
 {
     K22EntityThunkSlots *ext = (K22EntityThunkSlots *)entity;
     s32 slot_idx;

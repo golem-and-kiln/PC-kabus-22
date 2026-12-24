@@ -957,7 +957,7 @@ s32 CScriptCompiler_CompileWDLFunctionBodyStatement(void)
         CScriptCompiler_ExpectParameterToken();
 
         if (g_scr_state_154 != 0U) {
-            STRING *str_obj = CScriptCompiler_CreateOrRegisterStringSymbol(
+            AcknexTypesSTRING *str_obj = CScriptCompiler_CreateOrRegisterStringSymbol(
                 (const char *)(uintptr_t)g_scr_state_154, " ", 0, 0U
             );
             if (str_obj == NULL) {
@@ -969,7 +969,7 @@ s32 CScriptCompiler_CompileWDLFunctionBodyStatement(void)
         }
 
         if (g_ren_state_56 != 0U) {
-            STRING *str_obj = CScriptCompiler_ParseStringLiteralOrReference();
+            AcknexTypesSTRING *str_obj = CScriptCompiler_ParseStringLiteralOrReference();
             if (str_obj != NULL) {
                 ((K22ScriptInstruction *)(uintptr_t)g_scr_state_76)->operand_a =
                     (u32)(uintptr_t)str_obj->chars;

@@ -514,9 +514,9 @@ void Acknex_ReleaseDirectShowGraph(K22MediaStream *stream)
 }
 
 /* Allocates and initializes the default camera VIEW with standard arc, fog, and clip defaults. */
-VIEW *Acknex_InitDefaultCameraView(const char *name)
+AcknexTypesVIEW *Acknex_InitDefaultCameraView(const char *name)
 {
-    VIEW *view = Acknex_AllocateObjectHeader(
+    AcknexTypesVIEW *view = Acknex_AllocateObjectHeader(
         name,
         K22_VIEW_SYM_TYPE,
         K22_VIEW_HANDLE_TAG,
@@ -536,5 +536,5 @@ VIEW *Acknex_InitDefaultCameraView(const char *name)
     if (g_ren_state_23 == 0U) {
         g_ren_state_23 = g_core_state_155;
     }
-    return (VIEW *)(uintptr_t)g_core_state_155;
+    return (AcknexTypesVIEW *)(uintptr_t)g_core_state_155;
 }

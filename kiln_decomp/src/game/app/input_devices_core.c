@@ -1,3 +1,4 @@
+#include "app/d3d9_device_core.h"
 /* DirectInput mouse, WinMM joystick, system cursor, and color-key texture mask implementation. */
 
 #include "app/input_devices_core.h"
@@ -102,7 +103,7 @@ static f64 read_f64_from_u32_pair(u32 low_word, u32 high_word)
     return decoded;
 }
 
-static void apply_color_key_15bit(const K22D3dLockedRect *locked_rect, u32 level_w, u32 level_h)
+static void apply_color_key_15bit(const K22D3DLockedRect *locked_rect, u32 level_w, u32 level_h)
 {
     u16 color_key = *(const u16 *)locked_rect->bits;
     u8 *base_bytes = (u8 *)locked_rect->bits;
@@ -125,7 +126,7 @@ static void apply_color_key_15bit(const K22D3dLockedRect *locked_rect, u32 level
     }
 }
 
-static void apply_color_key_16bit_argb4(const K22D3dLockedRect *locked_rect, u32 level_w, u32 level_h)
+static void apply_color_key_16bit_argb4(const K22D3DLockedRect *locked_rect, u32 level_w, u32 level_h)
 {
     u16 color_key = *(const u16 *)locked_rect->bits;
     u8 *base_bytes = (u8 *)locked_rect->bits;
@@ -148,7 +149,7 @@ static void apply_color_key_16bit_argb4(const K22D3dLockedRect *locked_rect, u32
     }
 }
 
-static void apply_color_key_32bit(const K22D3dLockedRect *locked_rect, u32 level_w, u32 level_h)
+static void apply_color_key_32bit(const K22D3DLockedRect *locked_rect, u32 level_w, u32 level_h)
 {
     u32 color_key = *(const u32 *)locked_rect->bits;
     u8 *base_bytes = (u8 *)locked_rect->bits;
@@ -333,11 +334,11 @@ u32 CAcknexApp_UpdateSystemCursor(void)
 }
 
 /* Locks a D3D texture mip level and sets alpha to 0 where pixels match the top-left color key. */
-void CAcknexApp_ApplyColorKeyMask(s32 mip_level, K22D3dTexDesc *tex_desc)
+void CAcknexApp_ApplyColorKeyMask(s32 mip_level, InputDevicesCoreK22D3dTexDesc *tex_desc)
 {
     K22IDirect3DTexture9 *d3d_tex = tex_desc->d3d_tex;
-    K22D3dSurfaceDesc surf_desc;
-    K22D3dLockedRect locked_rect;
+    K22D3DSurfaceDesc surf_desc;
+    K22D3DLockedRect locked_rect;
     u32 level_w;
     u32 level_h;
 

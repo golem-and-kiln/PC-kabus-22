@@ -12,7 +12,7 @@ static var fixed_mul_round(var lhs, var rhs)
     return shifted + round_bit;
 }
 
-static void update_particle_flag_bit(PARTICLE *particle, u32 flag_mask, s32 enabled)
+static void update_particle_flag_bit(AcknexTypesPARTICLE *particle, u32 flag_mask, s32 enabled)
 {
     if (enabled != 0) {
         particle->flags |= (s32)flag_mask;
@@ -21,7 +21,7 @@ static void update_particle_flag_bit(PARTICLE *particle, u32 flag_mask, s32 enab
     }
 }
 
-static void sync_particle_to_script_vars(const PARTICLE *particle)
+static void sync_particle_to_script_vars(const AcknexTypesPARTICLE *particle)
 {
     g_ack_my_pos[0] = particle->x;
     g_ack_my_pos[1] = particle->y;
@@ -48,7 +48,7 @@ static void sync_particle_to_script_vars(const PARTICLE *particle)
     *g_ack_my_bright = (var)(((u32)particle->flags >> K22_PARTICLE_FLAG_BRIGHT_SHIFT) & K22_PARTICLE_FLAG_SCRIPT_MASK);
 }
 
-static void sync_script_vars_to_particle(PARTICLE *particle)
+static void sync_script_vars_to_particle(AcknexTypesPARTICLE *particle)
 {
     particle->event = (EVENT)(uintptr_t)g_ren_state_66;
     particle->x = g_ack_my_pos[0];
@@ -72,7 +72,7 @@ static void sync_script_vars_to_particle(PARTICLE *particle)
     update_particle_flag_bit(particle, BRIGHT, *g_ack_my_bright);
 }
 
-static void integrate_particle_position(PARTICLE *particle)
+static void integrate_particle_position(AcknexTypesPARTICLE *particle)
 {
     var delta_time = *g_ack_time;
 
@@ -81,18 +81,18 @@ static void integrate_particle_position(PARTICLE *particle)
     particle->z += fixed_mul_round(particle->vel_z, delta_time);
 }
 
-PARTICLE *CParticlePoolMgr_FreeParticleToPool(CParticlePoolMgr *pool, PARTICLE *prev, PARTICLE *particle)
+AcknexTypesPARTICLE *CParticlePoolMgr_FreeParticleToPool(CParticlePoolMgr *pool, AcknexTypesPARTICLE *prev, AcknexTypesPARTICLE *particle)
 {
-    PARTICLE *next_particle = (PARTICLE *)particle->link.next;
+    AcknexTypesPARTICLE *next_particle = (AcknexTypesPARTICLE *)particle->link.next;
 
     pool->active_particle_count -= 1;
     if (prev == NULL) {
         pool->active_list_head = next_particle;
     } else {
-        prev->link.next = (C_LINK *)next_particle;
+        prev->link.next = (AcknexTypesC_LINK *)next_particle;
     }
 
-    particle->link.next = (C_LINK *)pool->free_list_head;
+    particle->link.next = (AcknexTypesC_LINK *)pool->free_list_head;
     pool->free_list_head = particle;
     return next_particle;
 }
@@ -101,7 +101,7 @@ void CParticlePoolMgr_ResetParticlePoolSlots(CParticlePoolMgr *pool)
 {
     u8 *base_bytes = (u8 *)pool->buffer_base;
     s32 remaining;
-    C_LINK *cursor;
+    AcknexTypesC_LINK *cursor;
 
     if (base_bytes == NULL) {
         return;
@@ -110,12 +110,12 @@ void CParticlePoolMgr_ResetParticlePoolSlots(CParticlePoolMgr *pool)
     remaining = pool->capacity - 1;
     pool->active_particle_count = 0;
     pool->buffer_end = base_bytes + (pool->particle_stride * pool->capacity);
-    pool->free_list_head = (PARTICLE *)base_bytes;
+    pool->free_list_head = (AcknexTypesPARTICLE *)base_bytes;
     pool->active_list_head = NULL;
 
-    cursor = (C_LINK *)base_bytes;
+    cursor = (AcknexTypesC_LINK *)base_bytes;
     while (remaining > 0) {
-        C_LINK *next_slot = (C_LINK *)((u8 *)cursor + pool->particle_stride);
+        AcknexTypesC_LINK *next_slot = (AcknexTypesC_LINK *)((u8 *)cursor + pool->particle_stride);
         cursor->next = next_slot;
         cursor = next_slot;
         remaining -= 1;
@@ -134,8 +134,8 @@ void CParticlePoolMgr_AllocAndInitParticlePool(void)
     u32 alloc_bytes;
 
     g_particle_pool_mgr.capacity = capacity;
-    g_particle_pool_mgr.particle_stride = (s32)sizeof(PARTICLE);
-    alloc_bytes = (u32)(capacity + K22_PARTICLE_POOL_EXTRA_SLOTS) * (u32)sizeof(PARTICLE);
+    g_particle_pool_mgr.particle_stride = (s32)sizeof(AcknexTypesPARTICLE);
+    alloc_bytes = (u32)(capacity + K22_PARTICLE_POOL_EXTRA_SLOTS) * (u32)sizeof(AcknexTypesPARTICLE);
     g_particle_pool_mgr.buffer_base = CRenderEngine_AllocLevelMemory(alloc_bytes);
     CParticlePoolMgr_ResetParticlePoolSlots(&g_particle_pool_mgr);
 }
@@ -144,10 +144,10 @@ void CParticlePoolMgr_SpawnParticles(
     void *effect_fn,
     s32 count,
     const K22Vec3f *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *vel,
     void *particle_mgr_param)
 {
-    PARTICLE *recycle_cursor;
+    AcknexTypesPARTICLE *recycle_cursor;
     s32 spawn_count;
     s32 max_spawn;
 
@@ -163,16 +163,16 @@ void CParticlePoolMgr_SpawnParticles(
     }
 
     while (spawn_count > 0) {
-        PARTICLE *particle = (PARTICLE *)CWorldEntityMgr_AllocatePoolNode(&g_particle_pool_mgr);
+        AcknexTypesPARTICLE *particle = (AcknexTypesPARTICLE *)CWorldEntityMgr_AllocatePoolNode(&g_particle_pool_mgr);
         if (particle == NULL) {
             if (recycle_cursor == NULL) {
                 break;
             }
             particle = recycle_cursor;
-            recycle_cursor = (PARTICLE *)recycle_cursor->link.next;
+            recycle_cursor = (AcknexTypesPARTICLE *)recycle_cursor->link.next;
         }
 
-        particle->creator = (ENTITY *)particle_mgr_param;
+        particle->creator = (AcknexTypesENTITY *)particle_mgr_param;
         particle->alpha = K22_PARTICLE_DEFAULT_ALPHA;
         particle->event = (EVENT)effect_fn;
         particle->skill_x = 0;
@@ -209,8 +209,8 @@ void CParticlePoolMgr_SpawnParticles(
 
 void CParticlePoolMgr_TickAllParticlesAndEvents(void)
 {
-    PARTICLE *particle = g_particle_pool_mgr.active_list_head;
-    PARTICLE *prev = NULL;
+    AcknexTypesPARTICLE *particle = g_particle_pool_mgr.active_list_head;
+    AcknexTypesPARTICLE *prev = NULL;
 
     if (*g_ack_debug_mode > 0) {
         return;
@@ -258,7 +258,7 @@ void CParticlePoolMgr_TickAllParticlesAndEvents(void)
         }
 
         prev = particle;
-        particle = (PARTICLE *)particle->link.next;
+        particle = (AcknexTypesPARTICLE *)particle->link.next;
     }
 
     *g_ack_num_particles = ACK_VAR_FROM_INT(g_particle_pool_mgr.active_particle_count);

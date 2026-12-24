@@ -38,25 +38,25 @@
 #pragma pack(push, 4)
 
 /* Extended K22 ENTITY record including internal UI, script, and parent link fields (+0x258..+0x274) */
-typedef struct K22Entity {
-    ENTITY  base;
+typedef struct SaveLzssK22Entity {
+    AcknexTypesENTITY  base;
     void   *ui_obj_a;
     void   *ui_obj_b;
     void   *script_func_a;
     void   *script_func_b;
     u32     reserved_268[2];
     u32     state_flags;
-    ENTITY *parent_entity;
-} K22Entity;
+    AcknexTypesENTITY *parent_entity;
+} SaveLzssK22Entity;
 
 #pragma pack(pop)
 
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, ui_obj_a) == 0x258, "K22Entity.ui_obj_a mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, ui_obj_b) == 0x25C, "K22Entity.ui_obj_b mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, script_func_a) == 0x260, "K22Entity.script_func_a mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, script_func_b) == 0x264, "K22Entity.script_func_b mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, state_flags) == 0x270, "K22Entity.state_flags mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22Entity, parent_entity) == 0x274, "K22Entity.parent_entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, ui_obj_a) == 0x258, "K22Entity.ui_obj_a mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, ui_obj_b) == 0x25C, "K22Entity.ui_obj_b mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, script_func_a) == 0x260, "K22Entity.script_func_a mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, script_func_b) == 0x264, "K22Entity.script_func_b mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, state_flags) == 0x270, "K22Entity.state_flags mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(SaveLzssK22Entity, parent_entity) == 0x274, "K22Entity.parent_entity mismatch");
 
 extern s32         g_save_lzss_lchild[SAVE_LZSS_RING_SIZE + 1];
 extern s32         g_save_lzss_rchild[SAVE_LZSS_RING_SIZE + 257];

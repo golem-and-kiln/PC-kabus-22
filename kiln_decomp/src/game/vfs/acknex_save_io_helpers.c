@@ -13,7 +13,7 @@ void Acknex_LoadSystemFontAndSprite(void)
 {
     if (g_system_font_pcx_data != NULL && g_core_state_75 == 0U) {
         if (*g_system_font_pcx_data != 0U) {
-            K22Font *sys_font = Acknex_CreateBitmapFontAsset(
+            AcknexSaveIoK22Font *sys_font = Acknex_CreateBitmapFontAsset(
                 (const char *)g_system_font_pcx_data,
                 "_a4font",
                 6,
@@ -32,14 +32,14 @@ void Acknex_LoadSystemFontAndSprite(void)
             g_core_state_76 = (u32)(uintptr_t)sys_sprite;
         }
         if (g_ren_state_39 != 0U) {
-            K22Font *sys_font = (K22Font *)(uintptr_t)g_ren_state_39;
+            AcknexSaveIoK22Font *sys_font = (AcknexSaveIoK22Font *)(uintptr_t)g_ren_state_39;
             g_core_state_75 = (u32)(uintptr_t)&sys_font->bmap;
         }
     }
 }
 
 /* Uploads uncached D3D textures for a sprite or model entity's asset frames/skins. */
-u32 Acknex_EntPreloadImpl(ENTITY *entity)
+u32 Acknex_EntPreloadImpl(AcknexTypesENTITY *entity)
 {
     const K22Entity *ext_entity = (const K22Entity *)entity;
     K22AssetResource *asset;
@@ -202,7 +202,7 @@ void Acknex_LoadWmbVertexLump(const K22WmbLump *lump)
 }
 
 /* Allocates and uploads D3D textures (splitting large bitmaps into up to 8 tiles) for bmap. */
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags)
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags)
 {
     K22Bmap *ext_bmap = (K22Bmap *)bmap;
     void **tex_slots = &ext_bmap->base.d3dtex;

@@ -7,8 +7,7 @@
 
 #include "engine_globals.h"
 #include "vfs/acknex_save_io_ext.h"
-#include <mmsystem.h>
-
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_MEDIA_THISCALL __thiscall
 #else
@@ -216,7 +215,7 @@ void K22_COM_CALL mw_proc_005819d0(void *media_type);
 void              CRenderEngine_ReleaseSharedIndexBuffer(void);
 s32               CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_name);
 s32               CAudioMgr_TuneSoundSlotByHandle(s32 handle, s32 volume, s32 freq_scale, s32 pan);
-VIEW             *Acknex_AllocateObjectHeader(const char *name, s32 sym_type, u32 type_tag, u32 struct_size, void **list_head);
+AcknexTypesVIEW             *Acknex_AllocateObjectHeader(const char *name, s32 sym_type, u32 type_tag, u32 struct_size, void **list_head);
 
 /* Module functions */
 u32      Acknex_CdTrackImpl(void);
@@ -233,6 +232,6 @@ s32      Acknex_FindGraphFilterByMediaType(K22IGraphBuilder *graph, const GUID *
 void     Acknex_ConfigureVideoTextureMediaTypeRGB(K22IGraphBuilder *graph, K22IBaseFilter **out_filter);
 void     Acknex_ConfigureVideoTextureMediaTypeAlternate(K22IGraphBuilder *graph, K22IBaseFilter **out_filter);
 void     Acknex_ReleaseDirectShowGraph(K22MediaStream *stream);
-VIEW    *Acknex_InitDefaultCameraView(const char *name);
+AcknexTypesVIEW    *Acknex_InitDefaultCameraView(const char *name);
 
 #endif /* K22_AUDIO_ACKNEX_MEDIA_AUDIO_H */

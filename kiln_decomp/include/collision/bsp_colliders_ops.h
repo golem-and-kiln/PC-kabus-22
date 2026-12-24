@@ -19,7 +19,7 @@ typedef struct K22BspTraceState {
     u8       pad_0x00[0x60];
     u8       hit_found;
     u8       pad_0x61[3];
-    ENTITY  *hit_entity;
+    AcknexTypesENTITY  *hit_entity;
     u32      pad_0x68;
     K22Vec3f ray_start;
     u8       pad_0x78[0x10];
@@ -47,7 +47,7 @@ extern u32 g_bsp_state_109;
 extern u32 g_bsp_state_110;
 extern u32 g_bsp_state_111;
 
-ENTITY          *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY          *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 u8              *CWorldEntityMgr_DecompressLeafPvs(const u8 *compressed_pvs, const void *level_asset);
 u32              CCScriptVM_TriggerEntityEventWithContext(
     void *callback,

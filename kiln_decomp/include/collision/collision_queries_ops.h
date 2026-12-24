@@ -78,7 +78,7 @@ s32                             CPhysicsOde_StaticInit_PhysicsContacts_Atexit(vo
 void K22_THISCALL               CCollisionBsp_ComputeScaledMeshTrianglePlane(K22ColliderProxy *self, s32 tri_index, K22Vec3f *out_normal, f32 *out_dist);
 u8                              CCollisionBsp_SampleBspFaceTextureAtHitPoint(K22CollisionTraceHit *trace);
 void K22_THISCALL               CCollisionBsp_ComputeScaledMeshBoundingBoxAndRadius(K22ColliderProxy *self);
-void                            CCollisionBsp_ComputeEntityCollisionHullWorldCenter(const ENTITY *entity, K22Vec3f *out_bmin, K22Vec3f *out_bmax, K22Vec3f *out_size, K22Mat4x4 *out_rot_mat, K22Vec3f *out_center, f32 margin_pad);
+void                            CCollisionBsp_ComputeEntityCollisionHullWorldCenter(const AcknexTypesENTITY *entity, K22Vec3f *out_bmin, K22Vec3f *out_bmax, K22Vec3f *out_size, K22Mat4x4 *out_rot_mat, K22Vec3f *out_center, f32 margin_pad);
 void *K22_THISCALL              CCollisionBsp_ScalarDeletingDtor_CollisionShapeProxy(K22ColliderProxy *self, u8 flags);
 void                            CCollisionBsp_CollideEntityWithBspPvsLeaves(K22PhysicsRigidBodyObj *rigid_body, u32 ode_world, u32 ode_contact_group);
 K22Uint32Vector *K22_THISCALL   CCollisionBsp_CopyBspIndexVector(K22Uint32Vector *self, const K22Uint32Vector *src);

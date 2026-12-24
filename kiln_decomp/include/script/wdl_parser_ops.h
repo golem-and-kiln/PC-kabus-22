@@ -27,8 +27,8 @@ typedef struct K22ScriptParam {
     u32   flags;
 } K22ScriptParam;
 
-typedef struct K22ScriptInstruction {
-    struct K22ScriptInstruction *next;
+typedef struct WdlParserOpsK22ScriptInstruction {
+    struct WdlParserOpsK22ScriptInstruction *next;
     u32                          opcode_or_func;
     u32                          flags;
     s32                          op3_offset;
@@ -40,23 +40,23 @@ typedef struct K22ScriptInstruction {
     s32                          op2_offset;
     s32                          op2_val;
     void                        *op3_ptr;
-} K22ScriptInstruction;
+} WdlParserOpsK22ScriptInstruction;
 
 #pragma pack(pop)
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22ScriptParam) == 0x10, "K22ScriptParam must be 0x10 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22ScriptInstruction) == 0x30, "K22ScriptInstruction must be 0x30 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op3_val) == 0x10, "K22ScriptInstruction.op3_val mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op1_ptr) == 0x14, "K22ScriptInstruction.op1_ptr mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op1_val) == 0x1C, "K22ScriptInstruction.op1_val mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op2_ptr) == 0x20, "K22ScriptInstruction.op2_ptr mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op2_val) == 0x28, "K22ScriptInstruction.op2_val mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptInstruction, op3_ptr) == 0x2C, "K22ScriptInstruction.op3_ptr mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(WdlParserOpsK22ScriptInstruction) == 0x30, "K22ScriptInstruction must be 0x30 bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op3_val) == 0x10, "K22ScriptInstruction.op3_val mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op1_ptr) == 0x14, "K22ScriptInstruction.op1_ptr mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op1_val) == 0x1C, "K22ScriptInstruction.op1_val mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op2_ptr) == 0x20, "K22ScriptInstruction.op2_ptr mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op2_val) == 0x28, "K22ScriptInstruction.op2_val mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlParserOpsK22ScriptInstruction, op3_ptr) == 0x2C, "K22ScriptInstruction.op3_ptr mismatch");
 
 /* Functions implemented in script/wdl_parser_ops */
 u32     CScriptCompiler_ParseScriptParameter(K22ScriptParam *out_param);
 s32     CScriptCompiler_ParseStringDeclaration(void);
-STRING *CScriptCompiler_ParseStringLiteralOrReference(void);
+AcknexTypesSTRING *CScriptCompiler_ParseStringLiteralOrReference(void);
 u32     CScriptCompiler_ParseAndValidateWDLOperand(
     const char *operand_text,
     K22WdlOperandDesc *out_desc,

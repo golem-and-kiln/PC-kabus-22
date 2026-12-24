@@ -181,16 +181,16 @@ static K22WmbPath *populate_wmb_path_record(
 
         for (edge_idx = 0; edge_idx < num_edges; edge_idx += 1) {
             s32 next_node = edge_idx + 2;
-            const VECTOR *vec_a;
-            const VECTOR *vec_b;
+            const AcknexTypesVECTOR *vec_a;
+            const AcknexTypesVECTOR *vec_b;
 
             edges[edge_idx].from_node = edge_idx + 1;
             if (edge_idx >= num_edges - 1) {
                 next_node = 1;
             }
             edges[edge_idx].to_node = next_node;
-            vec_a = (const VECTOR *)(const void *)(point_dwords + edge_idx);
-            vec_b = (const VECTOR *)(const void *)(point_dwords + next_node);
+            vec_a = (const AcknexTypesVECTOR *)(const void *)(point_dwords + edge_idx);
+            vec_b = (const AcknexTypesVECTOR *)(const void *)(point_dwords + next_node);
             edges[edge_idx].length = AcknexApi_VecDist(vec_a, vec_b);
             edges[edge_idx].weight = 0;
             edges[edge_idx].scale = K22_WMB_PATH_DEFAULT_SCALE;
@@ -206,7 +206,7 @@ static K22WmbPath *populate_wmb_path_record(
 }
 
 /* Pops the head free node from an object pool, links it into the active list, and returns it. */
-ENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr)
+AcknexTypesENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr)
 {
     K22ObjectPoolMgr *mgr = (K22ObjectPoolMgr *)pool_mgr;
     K22PoolNode *node = mgr->free_list_head;
@@ -218,11 +218,11 @@ ENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr)
     mgr->free_list_head = node->next;
     node->next = mgr->active_list_head;
     mgr->active_list_head = node;
-    return (ENTITY *)node;
+    return (AcknexTypesENTITY *)node;
 }
 
 /* Allocates a specific pool slot by masked entity ID, unlinking it from the free list. */
-ENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id)
+AcknexTypesENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id)
 {
     K22ObjectPoolMgr *mgr = (K22ObjectPoolMgr *)pool_mgr;
     size_t slot_offset = (size_t)(entity_id & K22_HANDLE_INDEX_MASK) * (size_t)mgr->stride;
@@ -238,7 +238,7 @@ ENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id)
         mgr->free_list_head = curr->next;
         curr->next = mgr->active_list_head;
         mgr->active_list_head = curr;
-        return (ENTITY *)curr;
+        return (AcknexTypesENTITY *)curr;
     }
 
     mgr->active_count += 1;
@@ -252,7 +252,7 @@ ENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id)
     }
     target->next = mgr->active_list_head;
     mgr->active_list_head = target;
-    return (ENTITY *)target;
+    return (AcknexTypesENTITY *)target;
 }
 
 /* Returns all active pool nodes tagged 0x63000000 back to the free list and clears handle slots. */
@@ -291,7 +291,7 @@ void CWorldEntityMgr_PurgeMarkedEntities(CRenderEngine *engine)
 
 /* Toggles an undirected edge (vert_a, vert_b) in the stencil shadow silhouette edge list. */
 void CWorldEntityMgr_AddOrRemoveSilhouetteEdge(
-    K22SilhouetteEdge *edges,
+    EntityLifecycleCoreK22SilhouetteEdge *edges,
     u32 *edge_count,
     s16 vert_a,
     s16 vert_b)
@@ -318,10 +318,10 @@ void CWorldEntityMgr_AddOrRemoveSilhouetteEdge(
 }
 
 /* Finds an entity's dynamic light slot or allocates/evicts the oldest non-sun slot. */
-K22LightSlot *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(ENTITY *entity)
+K22LightSlot *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(AcknexTypesENTITY *entity)
 {
     K22LightSlot *slots = (K22LightSlot *)(uintptr_t)g_ren_state_89;
-    ENTITY *sun_entity = (ENTITY *)(uintptr_t)g_ren_state_2;
+    AcknexTypesENTITY *sun_entity = (AcknexTypesENTITY *)(uintptr_t)g_ren_state_2;
     const var *d3d_transform = (const var *)(uintptr_t)g_ack_d3d_transform;
     s32 max_lights = (s32)g_ren_state_21;
     s32 chosen_idx = 0;
@@ -772,7 +772,7 @@ void CWorldEntityMgr_LoadLevelAndRestartSubsystems(const char *level_name)
     Acknex_TimerImpl(K22_TIMER_CMD_RESET);
     wmb_entities = (K22WmbEntityRecord *)bsp->entities;
     for (ent_idx = 0; ent_idx < bsp->num_entities; ent_idx += 1) {
-        ENTITY *created = CWorldEntityMgr_CreateWorldOrSkyEntity(&wmb_entities[ent_idx], NULL, (u32)ent_idx);
+        AcknexTypesENTITY *created = CWorldEntityMgr_CreateWorldOrSkyEntity(&wmb_entities[ent_idx], NULL, (u32)ent_idx);
 
         if (*map_subents_var != 0 && created != NULL) {
             K22EntityState *created_ext = (K22EntityState *)created;
@@ -856,15 +856,15 @@ void CWorldEntityMgr_RemoveEntity(K22MediaStreamNode *node)
 }
 
 /* Creates a dynamic or local entity from a model asset, initializes physics/action, and links it to BSP. */
-ENTITY *CWorldEntityMgr_CreateEntityInstance(
+AcknexTypesENTITY *CWorldEntityMgr_CreateEntityInstance(
     const char *model_name,
-    const VECTOR *pos,
+    const AcknexTypesVECTOR *pos,
     void *action_fn,
     s32 client_id,
     s32 is_local,
     s32 eflags)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
     if (pos == NULL || g_level_render_ready == 0) {
         return NULL;
@@ -901,12 +901,12 @@ ENTITY *CWorldEntityMgr_CreateEntityInstance(
 }
 
 /* Restores a deserialized entity's name, syncs visual state while preserving bounds/eflags, and links it. */
-void CWorldEntityMgr_InitLoadedEntity(ENTITY *entity)
+void CWorldEntityMgr_InitLoadedEntity(AcknexTypesENTITY *entity)
 {
     K22EntityState *ext = (K22EntityState *)entity;
     s32 orig_eflags = entity->eflags;
-    VECTOR prev_bmin;
-    VECTOR prev_bmax;
+    AcknexTypesVECTOR prev_bmin;
+    AcknexTypesVECTOR prev_bmax;
 
     if ((orig_eflags & K22_EFLAG_WORLD_ENTITY) != 0 && entity->client_id >= 0) {
         const K22WmbWorldHeader *bsp = (const K22WmbWorldHeader *)(uintptr_t)g_bsp_state_14;
@@ -932,12 +932,12 @@ void CWorldEntityMgr_InitLoadedEntity(ENTITY *entity)
 }
 
 /* Spawns a WMB world or sky entity from a level entity record, binds skills/path/action, and adds physics. */
-ENTITY *CWorldEntityMgr_CreateWorldOrSkyEntity(
+AcknexTypesENTITY *CWorldEntityMgr_CreateWorldOrSkyEntity(
     K22WmbEntityRecord *wmb_ent,
-    ENTITY *parent_ent,
+    AcknexTypesENTITY *parent_ent,
     u32 client_id)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
     K22EntityState *ext;
     u32 *bsp_link_flags;
     const var *local_fn_var;
@@ -974,9 +974,9 @@ ENTITY *CWorldEntityMgr_CreateWorldOrSkyEntity(
     entity->eflags |= K22_EFLAG_WORLD_ENTITY;
     entity->client_id = (s32)client_id;
 
-    CMath_GenerateRandomVector(&wmb_ent->pos, (VECTOR *)&entity->x);
-    CMath_GenerateRandomVector(&wmb_ent->scale, (VECTOR *)&entity->scale_x);
-    CMath_GenerateRandomVector(&wmb_ent->ang, (VECTOR *)&entity->pan);
+    CMath_GenerateRandomVector(&wmb_ent->pos, (AcknexTypesVECTOR *)&entity->x);
+    CMath_GenerateRandomVector(&wmb_ent->scale, (AcknexTypesVECTOR *)&entity->scale_x);
+    CMath_GenerateRandomVector(&wmb_ent->ang, (AcknexTypesVECTOR *)&entity->pan);
 
     entity->z = (var)((f32)entity->z - (f32)entity->scale_z * ext->asset->min_z);
     CWorldEntityMgr_AttachEntityToParent(entity, parent_ent);
@@ -1076,7 +1076,7 @@ void CWorldEntityMgr_Thunk_RemoveEntity(void)
 /* Destroys all active world entities, clears dynamic lights, frees level sounds, and releases media. */
 void CWorldEntityMgr_UnloadAllEntities(void)
 {
-    ENTITY *entity = g_pEntityListHead;
+    AcknexTypesENTITY *entity = g_pEntityListHead;
 
     if (g_audio_devices_active != 0) {
         const K22WmbWorldHeader *bsp;
@@ -1084,7 +1084,7 @@ void CWorldEntityMgr_UnloadAllEntities(void)
 
         while (entity != NULL) {
             CCScriptVM_DestroyEntity(entity, 1);
-            entity = (ENTITY *)entity->link.next;
+            entity = (AcknexTypesENTITY *)entity->link.next;
         }
         CRenderEngine_ClearAllDynamicLights();
         bsp = (const K22WmbWorldHeader *)(uintptr_t)g_bsp_state_14;

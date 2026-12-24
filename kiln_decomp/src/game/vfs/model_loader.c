@@ -69,7 +69,7 @@ void CAssetLoader_CreateSpriteFrameFromImage(K22ModelBmap **frame_out, s32 width
 
 void CAssetLoader_LinkModelAnimationFrame(K22ModelAnimFrame *frame)
 {
-    K22ModelData *model = (K22ModelData *)(uintptr_t)g_ren_state_626;
+    ModelLoaderK22ModelData *model = (ModelLoaderK22ModelData *)(uintptr_t)g_ren_state_626;
     K22ModelAnimFrame *prev_frame = (K22ModelAnimFrame *)(uintptr_t)g_vfs_state_4;
     char *anim_name_cache = (char *)&g_physics_and_asset_mgr;
     char candidate_name[20];
@@ -171,7 +171,7 @@ void CAssetLoader_LoadSpriteFramesFromImage(K22AssetDesc *asset, const void *ima
 
 K22ModelAnimFrame *CAssetLoader_AllocModelAnimationFrameBuffer(s32 vert_count)
 {
-    K22ModelData *model = (K22ModelData *)(uintptr_t)g_ren_state_626;
+    ModelLoaderK22ModelData *model = (ModelLoaderK22ModelData *)(uintptr_t)g_ren_state_626;
     K22ModelAnimFrame *frame = (K22ModelAnimFrame *)CRenderEngine_AllocLevelMemory((u32)(vert_count * (s32)sizeof(K22ModelVertex) + 0x38));
 
     frame->min_x = K22_MODEL_BOUNDS_INIT;
@@ -334,7 +334,7 @@ const u8 *CAssetLoader_LoadModelSkinPixelBuffer(const u8 *src_pixels, K22ModelBm
 
 void CAssetLoader_UploadModelSkinTexturesToD3D(K22AssetDesc *asset, s32 force_no_alpha_flag)
 {
-    K22ModelData *model = (K22ModelData *)asset->data;
+    ModelLoaderK22ModelData *model = (ModelLoaderK22ModelData *)asset->data;
     K22ModelMetrics *metrics = &model->info;
     K22ModelBmap *skins;
     s32 idx;
@@ -375,7 +375,7 @@ void CAssetLoader_CreateSkyEntityFromLevelSkins(K22ModelBmap *sky_bmap)
     char *name_buf = (char *)sky_bmap;
 
     if (sky_bmap->height == sky_bmap->bytespp * 6) {
-        ENTITY *sky_ent;
+        AcknexTypesENTITY *sky_ent;
         memcpy(name_buf, "*skycube+6", 11);
         sky_ent = CWorldEntityMgr_CreateEntityFromModel(sky_bmap, 1);
         g_ren_state_24 = (u32)(uintptr_t)sky_ent;
@@ -385,7 +385,7 @@ void CAssetLoader_CreateSkyEntityFromLevelSkins(K22ModelBmap *sky_bmap)
     }
 
     if (sky_bmap->height == sky_bmap->bytespp * 2) {
-        ENTITY *sky_ent;
+        AcknexTypesENTITY *sky_ent;
         memcpy(name_buf, "*skydome+2", 11);
         sky_ent = CWorldEntityMgr_CreateEntityFromModel(sky_bmap, 1);
         g_ren_state_25 = (u32)(uintptr_t)sky_ent;
@@ -409,7 +409,7 @@ static s32 detect_model_version(const char *magic)
     return -1;
 }
 
-static void populate_legacy_skin_dimensions(K22ModelData *model, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, s32 skin_idx, K22ModelBmap *skin, const u8 **pixels_out)
+static void populate_legacy_skin_dimensions(ModelLoaderK22ModelData *model, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, s32 skin_idx, K22ModelBmap *skin, const u8 **pixels_out)
 {
     if (model_version < 5) {
         skin->width = mdl_hdr->skin_width;
@@ -429,7 +429,7 @@ static void populate_legacy_skin_dimensions(K22ModelData *model, const K22MdlFil
     }
 }
 
-static const u8 *load_model_skins(K22AssetDesc *asset, K22ModelData *model, K22Mdl7Reader *reader, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, s32 num_skins)
+static const u8 *load_model_skins(K22AssetDesc *asset, ModelLoaderK22ModelData *model, K22Mdl7Reader *reader, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, s32 num_skins)
 {
     K22ModelBmap *skins = (K22ModelBmap *)CRenderEngine_AllocLevelMemory((u32)(num_skins * (s32)sizeof(K22ModelBmap)));
     s32 skin_idx;
@@ -489,7 +489,7 @@ static const u8 *load_model_skins(K22AssetDesc *asset, K22ModelData *model, K22M
     return cursor;
 }
 
-static const u8 *load_model_triangles(K22ModelData *model, K22Mdl7Reader *reader, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, u32 load_flags, s32 num_texverts, s32 terrain_x, s32 terrain_y)
+static const u8 *load_model_triangles(ModelLoaderK22ModelData *model, K22Mdl7Reader *reader, const K22MdlFileHeader *mdl_hdr, const u8 *cursor, s32 model_version, u32 load_flags, s32 num_texverts, s32 terrain_x, s32 terrain_y)
 {
     K22ModelTri *tris = (K22ModelTri *)CRenderEngine_AllocLevelMemory((u32)(model->info.num_tris << 5));
     f32 inv_pow2_w = (f32)(1.0 / (f64)(f32)CAcknexApp_RoundUpPowerOfTwo(model->info.primary_skin_width));
@@ -624,7 +624,7 @@ static const u8 *load_model_triangles(K22ModelData *model, K22Mdl7Reader *reader
     }
 }
 
-static void build_dedup_uv_table(K22AssetDesc *asset, K22ModelData *model)
+static void build_dedup_uv_table(K22AssetDesc *asset, ModelLoaderK22ModelData *model)
 {
     s32 tri_count = model->info.num_tris;
     s32 vert_count = model->info.num_verts;
@@ -693,7 +693,7 @@ static void build_dedup_uv_table(K22AssetDesc *asset, K22ModelData *model)
     memcpy(final_entries, uv_table, (size_t)next_uv_vert * sizeof(K22ModelUvEntry));
 }
 
-static void load_mdl7_frames_and_bones(K22ModelData *model, K22Mdl7Reader *reader, s32 num_verts, s32 num_frames)
+static void load_mdl7_frames_and_bones(ModelLoaderK22ModelData *model, K22Mdl7Reader *reader, s32 num_verts, s32 num_frames)
 {
     K22ModelVertex *base_verts = (K22ModelVertex *)CRenderEngine_AllocRenderScratchBuffer((u32)(num_verts * (s32)sizeof(K22ModelVertex)));
     s32 vert_idx;
@@ -805,7 +805,7 @@ void CAssetLoader_LoadMdlOrHmpModelAsset(K22AssetDesc *asset, const void *file_d
 {
     K22Mdl7Reader reader;
     const K22MdlFileHeader *mdl_hdr = (const K22MdlFileHeader *)file_data;
-    K22ModelData *model;
+    ModelLoaderK22ModelData *model;
     K22ModelAnimFrame *first_frame;
     const u8 *cursor = NULL;
     s32 model_version;
@@ -831,7 +831,7 @@ void CAssetLoader_LoadMdlOrHmpModelAsset(K22AssetDesc *asset, const void *file_d
 
     g_vfs_state_3 = (u32)model_version;
     g_ren_state_627 = (u32)(uintptr_t)asset;
-    model = (K22ModelData *)CRenderEngine_AllocLevelMemory((u32)sizeof(K22ModelData));
+    model = (ModelLoaderK22ModelData *)CRenderEngine_AllocLevelMemory((u32)sizeof(ModelLoaderK22ModelData));
     g_ren_state_626 = (u32)(uintptr_t)model;
     asset->data = model;
     g_ren_state_628 = (u32)(uintptr_t)&model->info;

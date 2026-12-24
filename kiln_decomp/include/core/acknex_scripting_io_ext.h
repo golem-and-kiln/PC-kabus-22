@@ -104,12 +104,12 @@ typedef struct K22ScriptFuncDefNode {
     u32                          flags;
 } K22ScriptFuncDefNode;
 
-typedef struct K22ContactVector20 {
+typedef struct AcknexScriptingIoK22ContactVector20 {
     u32                 reserved_00;
     K22ContactRecord20 *first;
     K22ContactRecord20 *last;
     K22ContactRecord20 *end;
-} K22ContactVector20;
+} AcknexScriptingIoK22ContactVector20;
 
 typedef struct K22ScriptVarObj {
     char                   *name;
@@ -171,7 +171,7 @@ typedef struct K22AcknexAppDescView {
 K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptFuncDefNode, next) == 0x04, "K22ScriptFuncDefNode.next mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptFuncDefNode, code_ptr) == 0x0C, "K22ScriptFuncDefNode.code_ptr mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptFuncDefNode, flags) == 0x1C, "K22ScriptFuncDefNode.flags mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22ContactVector20) == 0x10, "K22ContactVector20 must be 16 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(AcknexScriptingIoK22ContactVector20) == 0x10, "K22ContactVector20 must be 16 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptVarObj, vec) == 0x04, "K22ScriptVarObj.vec mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptArrayObj, data) == 0x10, "K22ScriptArrayObj.data mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22D3dCaps9Full, dev_caps) == 0x1C, "K22D3dCaps9Full.dev_caps mismatch");
@@ -184,7 +184,7 @@ void *crt_operator_new(u32 size_bytes);
 s32   crt_proc_005b9a45(const char *path);
 void  CRT_ThrowVectorTooLong(void);
 
-u32   K22_THISCALL Acknex_GetContactVectorElementCount(const K22ContactVector20 *vec);
+u32   K22_THISCALL Acknex_GetContactVectorElementCount(const AcknexScriptingIoK22ContactVector20 *vec);
 K22ContactRecord20 *Acknex_FillContactArrayCountAndAdvance(K22ContactRecord20 *dst, u32 count, const K22ContactRecord20 *src);
 void  Acknex_CopyBackward20ByteElements(const K22ContactRecord20 *first, const K22ContactRecord20 *last, K22ContactRecord20 *dst_end);
 void *Acknex_EngineAllocAligned(u32 size_bytes);
@@ -242,7 +242,7 @@ void  Acknex_ValidateScriptFunctionDefinitions(void);
 void  Acknex_ResetScriptParserState(void);
 s32   Acknex_ParseVarInitializers(u32 var_flags);
 void  Acknex_InsertStruct20VectorRange(
-    K22ContactVector20 *vec,
+    AcknexScriptingIoK22ContactVector20 *vec,
     K22ContactRecord20 *pos,
     u32 count,
     const K22ContactRecord20 *value
@@ -261,7 +261,7 @@ s32   Acknex_InitializeEngineAndCompileScripts(void);
 void *Acknex_CatchDllOpen(const char *dll_path);
 void  Acknex_BuildVarIndexLookupTable(void);
 void  Acknex_UpdateMousePositionAndHitTest(void);
-void  Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags);
+void  Acknex_StrCatImpl(AcknexTypesSTRING *dst, const char *src, s32 length, s32 flags);
 void  Acknex_RegisterBuiltinSystemStrings(void);
 
 #endif /* K22_CORE_ACKNEX_SCRIPTING_IO_EXT_H */

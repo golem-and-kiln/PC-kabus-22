@@ -65,7 +65,7 @@ typedef struct K22CollisionSymbolEntry {
 } K22CollisionSymbolEntry;
 
 typedef struct K22CollidableEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x14];
     u32    collider_id;
     u8     pad_0x270[0x218];
@@ -124,13 +124,13 @@ typedef struct K22CollisionTerrainProxy {
 } K22CollisionTerrainProxy;
 
 typedef struct K22EntityColliderPair {
-    ENTITY                 *entity;
+    AcknexTypesENTITY                 *entity;
     K22CollisionShapeProxy *primary_proxy;
     K22CollisionShapeProxy *secondary_proxy;
 } K22EntityColliderPair;
 
 typedef struct K22CTraceQuery {
-    ENTITY     *hit_entity;
+    AcknexTypesENTITY     *hit_entity;
     f32         hit_param_04;
     f32         hit_param_08;
     u8          hit_flag_0c;
@@ -151,11 +151,11 @@ typedef struct K22CTraceQuery {
     u8          on_passable;
     u8          pad_0x62[2];
     u32         surface_flags;
-    ENTITY     *you_entity;
+    AcknexTypesENTITY     *you_entity;
     K22Vec3f    start_pos;
     K22Vec3f    end_pos;
     u32         trace_mode;
-    ENTITY     *me_entity;
+    AcknexTypesENTITY     *me_entity;
     f32         orig_move_x;
     f32         orig_move_y;
     u32         pad_0x94;
@@ -171,7 +171,7 @@ typedef struct K22CTraceQuery {
 } K22CTraceQuery;
 
 typedef struct K22CMoveCollisionInfo {
-    ENTITY  *hit_entity;
+    AcknexTypesENTITY  *hit_entity;
     u8       pad_0x04[0x28];
     K22Vec3f normal;
     u8       pad_0x38[0x08];
@@ -209,10 +209,10 @@ K22_ASSERT_X86_LAYOUT(sizeof(K22CTraceQuery) == 0x13C, "K22CTraceQuery must be 0
 extern s32 g_level_render_ready;
 
 f32                      Acknex_VarToFloat(var fixed_val);
-K22Vec3f                *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const VECTOR *in_vec);
-void                     Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+K22Vec3f                *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const AcknexTypesVECTOR *in_vec);
+void                     Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 u32                      CCollisionBsp_ExecuteTraceOrSonarQuery(const K22Vec3f *start_pos, const K22Vec3f *end_pos);
-void                     Acknex_SetStringValue(STRING *str_obj, const char *text);
+void                     Acknex_SetStringValue(AcknexTypesSTRING *str_obj, const char *text);
 K22CollisionSymbolEntry **Acknex_GetSymbolHashBucket(const char *name);
 void                     CMath_ComputeAABBExtents(const K22Aabb *bounds, K22Vec3f *out_extents);
 f32                      AcknexApi_Vector3Length(const K22Vec3f *vec);
@@ -221,11 +221,11 @@ bool                     CMath_IsVectorNearlyZero(const K22Vec3f *vec);
 void                     CMath_EulerAnglesToMatrix3x3(K22Mat3x3 *out_mat, f32 pan_deg, f32 tilt_deg, f32 roll_deg);
 void                     Acknex_Matrix3x3TransformVector(K22Vec3f *out_vec, const K22Mat3x3 *mat, const K22Vec3f *in_vec);
 void                     CMath_GenerateRandomVarVec3(const K22Vec3f *src_vec, var *dst_var_vec);
-void                     CWorldEntityMgr_LinkEntity(ENTITY *entity);
+void                     CWorldEntityMgr_LinkEntity(AcknexTypesENTITY *entity);
 s32                      Acknex_Thunk_TestPointContents(const K22Vec3f *point);
 K22EntityColliderPair   *CPhysicsOde_FindColliderByEntityId(u32 collider_id);
 void                     CPhysicsOde_SyncEntityCollisionGeomTransforms(void *collider, u8 pos_changed, u8 rot_changed);
-u32                      CCollisionBsp_IsEntityPassable(const ENTITY *entity);
+u32                      CCollisionBsp_IsEntityPassable(const AcknexTypesENTITY *entity);
 void K22_THISCALL        CCollisionBsp_ReleaseColliderResources(K22CollisionShapeProxy *self);
 void K22_THISCALL        CCollisionBsp_DestructColliderProxyBase(K22CollisionShapeProxy *self);
 void K22_THISCALL        CCollisionBsp_InitCTraceQueryFlagsAndBounds(K22CTraceQuery *query);
@@ -235,12 +235,12 @@ void                     CCollisionBsp_ExecuteSingleCMoveSweepStep(
     const K22Vec3f *start_pos,
     f32 step_dist,
     K22Vec3f *move_dir,
-    ENTITY *you_entity,
+    AcknexTypesENTITY *you_entity,
     u8 export_vars,
     u8 apply_move);
 void                     Acknex_DispatchEntityCollisionEvents(
     const K22CMoveCollisionInfo *hit_info,
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     const K22Vec3f *hit_pos);
 void                     Acknex_CalculateSlideDeflectionVector(
     const K22Vec3f *v_in,
@@ -258,20 +258,20 @@ void                    *mw_proc_0058e2c0(void *ode_space, f32 radius, f32 lengt
 void K22_THISCALL              Acknex_ResetBaseCollisionObjectVTable(K22CollisionShapeProxy *self);
 f32                            Acknex_UpdateTraceCollisionMargin(f32 value);
 K22CollisionShapeProxy *K22_THISCALL Acknex_InitCollisionAABBProxy(K22CollisionShapeProxy *self, void *collider);
-var                            Acknex_TraceImpl(const VECTOR *from_pos, const VECTOR *to_pos);
-var                            Acknex_CSetminmaxImpl(ENTITY *entity);
+var                            Acknex_TraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos);
+var                            Acknex_CSetminmaxImpl(AcknexTypesENTITY *entity);
 void K22_THISCALL              Acknex_ExportTraceHitResultToScriptVars(const K22CTraceQuery *query);
 void K22_THISCALL              Acknex_CreateOdeCollisionGeomByShapeType(K22CollisionShapeProxy *self, s32 shape_type);
 K22CollisionBoxProxy *K22_THISCALL Acknex_ConstructBoxCollisionProxy(K22CollisionBoxProxy *self, void *collider);
 K22CollisionTerrainProxy *K22_THISCALL Acknex_InitCompoundCollisionShapeProxy(K22CollisionTerrainProxy *self, void *collider);
 void K22_THISCALL              Acknex_CollisionShapeProxyDestructor(K22CollisionShapeProxy *self);
-var                            Acknex_CMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_dist);
+var                            Acknex_CMoveImpl(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *rel_dist, const AcknexTypesVECTOR *abs_dist);
 void                           Acknex_ResolveIterativeCMoveSlideAndBounce(
     const K22Vec3f *move_delta,
     K22Vec3f *pos_inout,
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     u32 trace_flags);
 s32                            Acknex_RemoveSymbol(const char *name, s32 free_obj);
-var                            Acknex_CTraceImpl(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mode);
+var                            Acknex_CTraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos, var trace_mode);
 
 #endif /* K22_COLLISION_ACKNEX_COLLISION_API_H */

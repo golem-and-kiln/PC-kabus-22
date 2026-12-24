@@ -43,10 +43,10 @@ static void add_moment_component(f64 *moments, s32 axis, f64 delta)
 }
 
 /* Forward-copies [first, last) of 88-byte inertia cache entries into dst and returns end pointer. */
-K22InertiaCacheEntry *CPhysicsOde_CopyInertiaCache88Range(
-    const K22InertiaCacheEntry *first,
-    const K22InertiaCacheEntry *last,
-    K22InertiaCacheEntry *dst)
+OdeInertiaCoreK22InertiaCacheEntry *CPhysicsOde_CopyInertiaCache88Range(
+    const OdeInertiaCoreK22InertiaCacheEntry *first,
+    const OdeInertiaCoreK22InertiaCacheEntry *last,
+    OdeInertiaCoreK22InertiaCacheEntry *dst)
 {
     for (; first != last; first += 1) {
         if (dst != NULL) {
@@ -224,11 +224,11 @@ K22PolyFace56 *K22_THISCALL CPhysicsOde_AppendNPolyFace56VectorRange(
 }
 
 /* Appends count copies of fill_val to an uninitialized 88-byte inertia cache vector region. */
-K22InertiaCacheEntry *K22_THISCALL CPhysicsOde_AppendNPolyhedronPropsVectorRange(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry *dst,
+OdeInertiaCoreK22InertiaCacheEntry *K22_THISCALL CPhysicsOde_AppendNPolyhedronPropsVectorRange(
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry *dst,
     u32 count,
-    const K22InertiaCacheEntry *fill_val)
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val)
 {
     (void)self;
     CPhysicsOde_FillInertiaCache88Range(dst, count, fill_val);
@@ -344,10 +344,10 @@ void CPhysicsOde_ProjectFaceVolumeIntegrals3D(const K22PolyFace56 *face)
 /* Searches the global polyhedron inertia cache for a matching entity mesh asset pointer. */
 s32 CPhysicsOde_FindCachedMeshInertiaIndex(void *body)
 {
-    K22InertiaCollider *collider = (K22InertiaCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+    OdeInertiaOpsK22InertiaCollider *collider = (OdeInertiaOpsK22InertiaCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
     K22InertiaGeom *geom = (collider->use_primary != 0U) ? collider->primary_geom : collider->secondary_geom;
-    const K22InertiaEntity *entity = geom->lpVtbl->get_entity(geom);
-    const K22InertiaCacheVec *cache = &get_inertia_state()->inertia_cache;
+    const OdeInertiaOpsK22InertiaEntity *entity = geom->lpVtbl->get_entity(geom);
+    const OdeInertiaCoreK22InertiaCacheVec *cache = &get_inertia_state()->inertia_cache;
     s32 count = 0;
     s32 i;
 
@@ -640,10 +640,10 @@ void K22_THISCALL CPhysicsOde_InsertPolyFace56VectorRange(
 
 /* Inserts a single 88-byte inertia cache entry at pos and returns its updated iterator. */
 void K22_THISCALL CPhysicsOde_InsertInertiaCache88Element(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry **out_iter,
-    K22InertiaCacheEntry *pos,
-    const K22InertiaCacheEntry *fill_val)
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry **out_iter,
+    OdeInertiaCoreK22InertiaCacheEntry *pos,
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val)
 {
     ptrdiff_t insert_index = 0;
 

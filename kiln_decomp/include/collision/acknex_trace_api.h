@@ -57,12 +57,12 @@ void CWorldEntityMgr_CheckFlushClientBuffer(u32 dpnid, u32 send_flags);
 void CWorldEntityMgr_CheckFlushBroadcastBuffer(u32 flags);
 void CWorldEntityMgr_WriteNetBufferByte(CWorldEntityMgr *mgr, s32 value);
 void CWorldEntityMgr_WriteNetBufferInt16(CWorldEntityMgr *mgr, s32 value);
-void CCScriptVM_DestroyEntity(ENTITY *entity, s32 skip_unlink);
-var  Acknex_TraceImpl(const VECTOR *from_pos, const VECTOR *to_pos);
+void CCScriptVM_DestroyEntity(AcknexTypesENTITY *entity, s32 skip_unlink);
+var  Acknex_TraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos);
 
 /* Module functions (3) */
 void K22_THISCALL AcknexApi_SphereTreeAddChildNode(K22SphereTreeNode *parent, K22SphereTreeNode *child);
-void              AcknexApi_Remove(ENTITY *entity);
-var               AcknexApi_Trace(const VECTOR *from_pos, const VECTOR *to_pos);
+void              AcknexApi_Remove(AcknexTypesENTITY *entity);
+var               AcknexApi_Trace(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos);
 
 #endif /* K22_COLLISION_ACKNEX_TRACE_API_H */

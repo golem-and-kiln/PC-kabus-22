@@ -25,7 +25,7 @@ typedef struct K22WaveHeader {
 
 typedef struct K22SoundChannel {
     s32    handle;
-    SOUND *sound;
+    AcknexTypesSOUND *sound;
     void  *ds_buffer;
     s32    volume;
     s32    pan;

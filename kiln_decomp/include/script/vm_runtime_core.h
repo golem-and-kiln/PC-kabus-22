@@ -63,9 +63,9 @@
 
 typedef struct K22EntitySnapshot {
     char  *type;
-    VECTOR pos;
-    ANGLE  angle;
-    VECTOR scale;
+    AcknexTypesVECTOR pos;
+    AcknexTypesANGLE  angle;
+    AcknexTypesVECTOR scale;
     s32    flags;
     var    frame;
     var    nextframe;
@@ -79,22 +79,22 @@ typedef struct K22EntitySnapshot {
     var    red;
 } K22EntitySnapshot;
 
-typedef struct K22EntityAssetDesc {
+typedef struct VmRuntimeCoreK22EntityAssetDesc {
     u8  pad_0x00[0x20];
     u32 flags;
     u8  pad_0x24[0x10];
     s32 num_frames;
-} K22EntityAssetDesc;
+} VmRuntimeCoreK22EntityAssetDesc;
 
 typedef struct K22VmEntity {
-    ENTITY              base;
+    AcknexTypesENTITY              base;
     u8                  pad_0x258[0xEC];
     K22EntitySnapshot   snapshot_a;
     u8                  pad_0x398[0x18];
     K22EntitySnapshot   snapshot_b;
     K22EntitySnapshot   snapshot_c;
     u8                  pad_0x458[0x30];
-    K22EntityAssetDesc *asset;
+    VmRuntimeCoreK22EntityAssetDesc *asset;
     u32                 render_slot[2];
     K22Vec3f            world_pos_f;
     K22Vec3f            world_angles_f;
@@ -140,7 +140,7 @@ typedef struct K22OdeBodyCollider {
 
 typedef struct K22EntityPoolMgr {
     void   *free_list_head;
-    ENTITY *active_list_head;
+    AcknexTypesENTITY *active_list_head;
     void   *pool_base;
     void   *pool_end;
     s32     active_count;
@@ -152,7 +152,7 @@ typedef struct K22EntityPoolMgr {
 } K22EntityPoolMgr;
 
 typedef struct K22InkeyString {
-    STRING base;
+    AcknexTypesSTRING base;
     s32    line_count;
     s32    cursor_pos;
 } K22InkeyString;
@@ -165,8 +165,8 @@ typedef struct K22CallbackVarEntry {
 #pragma pack(pop)
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22EntitySnapshot) == 0x54, "K22EntitySnapshot must be 0x54 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22EntityAssetDesc, flags) == 0x20, "K22EntityAssetDesc.flags mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22EntityAssetDesc, num_frames) == 0x34, "K22EntityAssetDesc.num_frames mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(VmRuntimeCoreK22EntityAssetDesc, flags) == 0x20, "K22EntityAssetDesc.flags mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(VmRuntimeCoreK22EntityAssetDesc, num_frames) == 0x34, "K22EntityAssetDesc.num_frames mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntity, snapshot_a) == 0x344, "K22VmEntity.snapshot_a mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntity, snapshot_b) == 0x3B0, "K22VmEntity.snapshot_b mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntity, snapshot_c) == 0x404, "K22VmEntity.snapshot_c mismatch");
@@ -191,39 +191,39 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22InkeyString, line_count) == 0x18, "K22InkeyStr
 K22_ASSERT_X86_LAYOUT(offsetof(K22InkeyString, cursor_pos) == 0x1C, "K22InkeyString.cursor_pos mismatch");
 
 /* Module functions */
-void    CCScriptVM_SetScriptObjectTypeTag(ENTITY *entity);
-u32     CCScriptVM_IsEntityRenderable(const ENTITY *entity);
-C_LINK *CCScriptVM_FindUiObjectByLinkId(s32 link_id);
-C_LINK *CCScriptVM_FindObjectByHandleId(s32 handle_id);
+void    CCScriptVM_SetScriptObjectTypeTag(AcknexTypesENTITY *entity);
+u32     CCScriptVM_IsEntityRenderable(const AcknexTypesENTITY *entity);
+AcknexTypesC_LINK *CCScriptVM_FindUiObjectByLinkId(s32 link_id);
+AcknexTypesC_LINK *CCScriptVM_FindObjectByHandleId(s32 handle_id);
 void    CCScriptVM_ClearObjectReferences(void *target_obj);
 void   *CCScriptVM_GetPluginProcAddressTracked(void *module_handle, const char *proc_name, s32 track_missing);
-void    CCScriptVM_ClampEntityFrameIndex(ENTITY *entity);
-void    CCScriptVM_SyncEntityLightColor(ENTITY *entity);
-void    CCScriptVM_UpdateEntityDynamicLight(ENTITY *entity);
+void    CCScriptVM_ClampEntityFrameIndex(AcknexTypesENTITY *entity);
+void    CCScriptVM_SyncEntityLightColor(AcknexTypesENTITY *entity);
+void    CCScriptVM_UpdateEntityDynamicLight(AcknexTypesENTITY *entity);
 void    CCScriptVM_DestroyEntityColliderAndBroadphaseNode(K22OdeBodyCollider *collider);
-void    CCScriptVM_SetEntityFrameIndex(ENTITY *entity, var frame_val, var next_frame_val);
-void    CCScriptVM_SetEntityProperty(void *net_stream, ENTITY *entity, s32 is_vector);
-void    CCScriptVM_InitEntityDefaults(ENTITY *entity);
+void    CCScriptVM_SetEntityFrameIndex(AcknexTypesENTITY *entity, var frame_val, var next_frame_val);
+void    CCScriptVM_SetEntityProperty(void *net_stream, AcknexTypesENTITY *entity, s32 is_vector);
+void    CCScriptVM_InitEntityDefaults(AcknexTypesENTITY *entity);
 u32    *CCScriptVM_ResolveEngineCallbackVarByName(const char *callback_name);
-ENTITY *CCScriptVM_AllocateAndInitSavedEntity(u32 entity_id);
-ENTITY *CCScriptVM_AllocateEntity(s32 entity_id);
-void    CCScriptVM_UpdateEntitySpatialTransform(ENTITY *entity);
+AcknexTypesENTITY *CCScriptVM_AllocateAndInitSavedEntity(u32 entity_id);
+AcknexTypesENTITY *CCScriptVM_AllocateEntity(s32 entity_id);
+void    CCScriptVM_UpdateEntitySpatialTransform(AcknexTypesENTITY *entity);
 u32     CCScriptVM_RunInkeyTextInputLoop(K22InkeyString *str_obj);
 
 /* Cross-module engine prototypes */
 s32     CScriptCompiler_FindInputKeyBindingByName(const char *key_name);
-ENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
+AcknexTypesENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
 void    CWorldEntityMgr_RegisterObjectHandle(void *handle_table, void *object, u32 handle_id);
-ENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id);
+AcknexTypesENTITY *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id);
 void    CCScriptVM_ClearKeyboardScanStateArrays(void);
 s32     Acknex_PumpWindowMessages(void);
 s32     Acknex_ReadInkeyCharFromBuffer(void);
 s32     CCScriptVM_ReadInt16(void *net_stream);
 s32     CCScriptVM_ReadInt32(void *net_stream);
 void    CRenderEngine_InitEntityVisualProperties(void *render_slot);
-void    Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
-void    CWorldEntityMgr_FindOrAllocEntityMaterialSlot(ENTITY *entity);
-void    CWorldEntityMgr_ReleaseEntityRenderSlot(ENTITY *entity);
+void    Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
+void    CWorldEntityMgr_FindOrAllocEntityMaterialSlot(AcknexTypesENTITY *entity);
+void    CWorldEntityMgr_ReleaseEntityRenderSlot(AcknexTypesENTITY *entity);
 void   *CPhysicsOde_GetGlobalPhysicsWorldHandle(void);
 void    CPhysicsOde_PurgeSphereTreeNodeHierarchy(void *physics_world, void *broadphase_node);
 u32     CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32 second_arg, s32 event_type);

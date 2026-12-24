@@ -47,8 +47,8 @@
 /* Cross-module declarations (verified in config/symbol_addrs.txt) */
 void  CAudioMgr_ResumeCdAudioPlayback(void);
 void  CAudioMgr_PauseCdAudioPlayback(void);
-void  CAcknexApp_CreateAndLoadD3DTexture2D(K22D3dTexDesc *tex_desc, s32 format);
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void  CAcknexApp_CreateAndLoadD3DTexture2D(InputDevicesCoreK22D3dTexDesc *tex_desc, s32 format);
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 
 /* Module functions */
 u32  CAcknexApp_AcquireInputDevicesByMask(u8 device_mask);

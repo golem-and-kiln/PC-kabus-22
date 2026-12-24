@@ -20,7 +20,7 @@ static u32 read_texinfo_meta_flags(const K22WmbTexInfo *texinfo)
 }
 
 /* Returns 1 if the entity has the PASSABLE flag set, 0 otherwise. */
-u32 CCollisionBsp_IsEntityPassable(const ENTITY *entity)
+u32 CCollisionBsp_IsEntityPassable(const AcknexTypesENTITY *entity)
 {
     return ((u32)entity->flags >> K22_COLLISION_PASSABLE_BIT_SHIFT) & 1U;
 }
@@ -202,7 +202,7 @@ void CCollisionBsp_GetWorldBspBoundingBox(K22Aabb *out_bounds)
 /* Checks whether the trace origin and target entity trigger spheres overlap. */
 u8 CCollisionBsp_TestEntityBoundingSphereOverlap(
     const K22CollisionSweptTrace *trace,
-    const ENTITY *target_entity,
+    const AcknexTypesENTITY *target_entity,
     K22ColliderProxy *proxy)
 {
     K22Vec3f world_pos;
@@ -307,7 +307,7 @@ void K22_THISCALL CCollisionBsp_UpdatePrimaryAndSecondaryGeomTransforms(
 void CCollisionBsp_SampleBspFaceLightmap(
     K22CollisionTraceHit *hit_out,
     const void *bsp_data,
-    const K22WmbSurface *surface,
+    const WmbLoaderK22WmbSurface *surface,
     const K22WmbTexInfo *texinfo,
     s32 u_coord,
     s32 v_coord)

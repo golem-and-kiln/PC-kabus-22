@@ -3,7 +3,7 @@
 #include "render/acknex_render_api_ext.h"
 
 /* Allocates and configures one builtin engine material preset by uniform color/power settings. */
-static MATERIAL *create_builtin_material_preset(
+static AcknexTypesMATERIAL *create_builtin_material_preset(
     const char *name,
     var sun_albedo,
     var ambient_rgb,
@@ -12,7 +12,7 @@ static MATERIAL *create_builtin_material_preset(
     var emissive_rgb,
     var power)
 {
-    MATERIAL *mat = Acknex_MtlCreateImpl(name);
+    AcknexTypesMATERIAL *mat = Acknex_MtlCreateImpl(name);
 
     mat->sun_albedo = sun_albedo;
     mat->ambient_red = ambient_rgb;
@@ -34,7 +34,7 @@ static MATERIAL *create_builtin_material_preset(
 /* Renders a font string with an optional blinking edit cursor glyph and updates remaining line height. */
 void Acknex_RenderStringWithCursor(
     K22Font *font,
-    STRING *str_obj,
+    AcknexTypesSTRING *str_obj,
     s32 pos_x,
     s32 pos_y,
     u32 flags,
@@ -79,7 +79,7 @@ void Acknex_RenderStringWithCursor(
 /* Creates and registers the 10 builtin Acknex engine materials (mat_flat .. mat_shadow). */
 void Acknex_InitBuiltinDefaultMaterials(void)
 {
-    MATERIAL *mat_shadow;
+    AcknexTypesMATERIAL *mat_shadow;
 
     g_ren_state_32 = (u32)(uintptr_t)create_builtin_material_preset(
         "mat_flat", K22_MTL_VAL_100, K22_MTL_VAL_200, K22_MTL_VAL_128, 0, 0, 0);

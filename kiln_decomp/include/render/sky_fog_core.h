@@ -321,7 +321,7 @@ void              CRenderEngine_InitViewSkyProjectionBounds(void);
 void              CRenderEngine_ComputeViewClipPlanesAndGuardBand(void);
 void              CRenderEngine_ComputeSkyPanoramaUvBasis(const K22SkyBmap *bmap);
 void              CRenderEngine_BuildViewFrustumClipPlanes(void);
-void              CRenderEngine_RenderSkyBackdropEntity(ENTITY *entity);
+void              CRenderEngine_RenderSkyBackdropEntity(AcknexTypesENTITY *entity);
 void              CRenderEngine_UpdateViewMipLodAndFogParameters(void);
 void              CRenderEngine_RenderClippedSpritePolygon(void);
 

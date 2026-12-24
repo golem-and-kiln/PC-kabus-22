@@ -39,20 +39,20 @@ typedef struct K22InputKeyBinding {
     s32         scancode;
 } K22InputKeyBinding;
 
-typedef struct K22ScriptVarObj {
+typedef struct WdlSymbolsK22ScriptVarObj {
     char                   *name;
     var                     vec[3];
-    struct K22ScriptVarObj *next;
+    struct WdlSymbolsK22ScriptVarObj *next;
     u32                     flags;
-} K22ScriptVarObj;
+} WdlSymbolsK22ScriptVarObj;
 
-typedef struct K22ScriptArrayObj {
+typedef struct WdlSymbolsK22ScriptArrayObj {
     u32                       flags_and_id;
-    struct K22ScriptArrayObj *next;
+    struct WdlSymbolsK22ScriptArrayObj *next;
     char                     *name;
     var                       count_var;
     var                       data[1];
-} K22ScriptArrayObj;
+} WdlSymbolsK22ScriptArrayObj;
 
 #pragma pack(pop)
 
@@ -62,9 +62,9 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22MacroNode, token_type) == 0x0C, "K22MacroNode.
 K22_ASSERT_X86_LAYOUT(offsetof(K22MacroNode, kind_flag) == 0x10, "K22MacroNode.kind_flag mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22MacroNode, inline_name) == 0x14, "K22MacroNode.inline_name mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22InputKeyBinding) == 0x08, "K22InputKeyBinding must be 8 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptVarObj, vec) == 0x04, "K22ScriptVarObj.vec mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptVarObj, flags) == 0x14, "K22ScriptVarObj.flags mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ScriptArrayObj, data) == 0x10, "K22ScriptArrayObj.data mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlSymbolsK22ScriptVarObj, vec) == 0x04, "K22ScriptVarObj.vec mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlSymbolsK22ScriptVarObj, flags) == 0x14, "K22ScriptVarObj.flags mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(WdlSymbolsK22ScriptArrayObj, data) == 0x10, "K22ScriptArrayObj.data mismatch");
 
 /* Functions implemented in script/wdl_symbols */
 s32         CScriptCompiler_FindInputKeyBindingByName(const char *key_name);

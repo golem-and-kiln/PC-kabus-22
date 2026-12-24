@@ -57,22 +57,22 @@ typedef struct K22CollisionAssetDesc {
 } K22CollisionAssetDesc;
 
 typedef struct K22CollisionOwnerEntity {
-    ENTITY                 base;
+    AcknexTypesENTITY                 base;
     u8                     pad_0x0258[0x230];
     K22CollisionAssetDesc *asset;
 } K22CollisionOwnerEntity;
 
 typedef struct K22PhysicsColliderRecord {
     s32                      entity_handle;
-    struct K22ColliderProxy *primary_proxy;
-    struct K22ColliderProxy *secondary_proxy;
+    struct CollisionQueriesCoreK22ColliderProxy *primary_proxy;
+    struct CollisionQueriesCoreK22ColliderProxy *secondary_proxy;
     u8                       use_primary_proxy;
     u8                       pad_0x0D[0x17];
     K22CollisionOwnerEntity *resolved_entity;
 } K22PhysicsColliderRecord;
 
-typedef struct K22ColliderProxy K22ColliderProxy;
-typedef struct K22ColliderProxyVtbl {
+typedef struct CollisionQueriesCoreK22ColliderProxy K22ColliderProxy;
+typedef struct CollisionQueriesCoreK22ColliderProxyVtbl {
     void                    *(K22_THISCALL *scalar_dtor)(K22ColliderProxy *self, u8 flags);
     void                     (K22_THISCALL *ensure_shape_type)(K22ColliderProxy *self);
     void                     (K22_THISCALL *update_binding)(K22ColliderProxy *self, s32 frame_idx);
@@ -120,10 +120,10 @@ typedef struct K22ColliderProxyVtbl {
     void                     *slot_b0;
     void                     *slot_b4;
     void                    *(K22_THISCALL *get_collision_geom)(K22ColliderProxy *self);
-} K22ColliderProxyVtbl;
+} CollisionQueriesCoreK22ColliderProxyVtbl;
 
-struct K22ColliderProxy {
-    const K22ColliderProxyVtbl *lpVtbl;
+struct CollisionQueriesCoreK22ColliderProxy {
+    const CollisionQueriesCoreK22ColliderProxyVtbl *lpVtbl;
     void                       *ode_geom_primary;
     void                       *ode_geom_secondary;
     K22PhysicsColliderRecord   *collider_record;
@@ -148,7 +148,7 @@ typedef struct K22CollisionSweptTrace {
     u8            pad_0x00[0x6C];
     K22Vec3f      ray_start;
     u8            pad_0x78[0x10];
-    const ENTITY *source_entity;
+    const AcknexTypesENTITY *source_entity;
     u8            pad_0x8C[0x1A];
     u8            use_sphere_overlap;
     u8            pad_0xA7[0x19];
@@ -194,22 +194,22 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22CollisionAssetDesc, max_bounds) == 0x44, "K22C
 K22_ASSERT_X86_LAYOUT(offsetof(K22CollisionOwnerEntity, asset) == 0x488, "K22CollisionOwnerEntity.asset mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsColliderRecord, use_primary_proxy) == 0x0C, "K22PhysicsColliderRecord.use_primary_proxy mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsColliderRecord, resolved_entity) == 0x24, "K22PhysicsColliderRecord.resolved_entity mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_world_pos) == 0x1C, "K22ColliderProxyVtbl.get_world_pos mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, world_to_local) == 0x24, "K22ColliderProxyVtbl.world_to_local mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_primary_geom) == 0x2C, "K22ColliderProxyVtbl.get_primary_geom mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_bounding_radius) == 0x38, "K22ColliderProxyVtbl.get_bounding_radius mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_local_aabb) == 0x3C, "K22ColliderProxyVtbl.get_local_aabb mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_center_offset) == 0x54, "K22ColliderProxyVtbl.get_center_offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, set_center_offset) == 0x58, "K22ColliderProxyVtbl.set_center_offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, is_entity_passable) == 0x68, "K22ColliderProxyVtbl.is_entity_passable mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, ensure_owner_entity) == 0x6C, "K22ColliderProxyVtbl.ensure_owner_entity mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_owner_entity) == 0x70, "K22ColliderProxyVtbl.get_owner_entity mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_triangle_indices) == 0x74, "K22ColliderProxyVtbl.get_triangle_indices mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_vertex_count) == 0x7C, "K22ColliderProxyVtbl.get_vertex_count mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_triangle_count) == 0x80, "K22ColliderProxyVtbl.get_triangle_count mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_entity_scale) == 0x94, "K22ColliderProxyVtbl.get_entity_scale mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_vertex) == 0x98, "K22ColliderProxyVtbl.get_vertex mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxyVtbl, get_collision_geom) == 0xB8, "K22ColliderProxyVtbl.get_collision_geom mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_world_pos) == 0x1C, "K22ColliderProxyVtbl.get_world_pos mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, world_to_local) == 0x24, "K22ColliderProxyVtbl.world_to_local mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_primary_geom) == 0x2C, "K22ColliderProxyVtbl.get_primary_geom mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_bounding_radius) == 0x38, "K22ColliderProxyVtbl.get_bounding_radius mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_local_aabb) == 0x3C, "K22ColliderProxyVtbl.get_local_aabb mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_center_offset) == 0x54, "K22ColliderProxyVtbl.get_center_offset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, set_center_offset) == 0x58, "K22ColliderProxyVtbl.set_center_offset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, is_entity_passable) == 0x68, "K22ColliderProxyVtbl.is_entity_passable mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, ensure_owner_entity) == 0x6C, "K22ColliderProxyVtbl.ensure_owner_entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_owner_entity) == 0x70, "K22ColliderProxyVtbl.get_owner_entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_triangle_indices) == 0x74, "K22ColliderProxyVtbl.get_triangle_indices mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_vertex_count) == 0x7C, "K22ColliderProxyVtbl.get_vertex_count mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_triangle_count) == 0x80, "K22ColliderProxyVtbl.get_triangle_count mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_entity_scale) == 0x94, "K22ColliderProxyVtbl.get_entity_scale mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_vertex) == 0x98, "K22ColliderProxyVtbl.get_vertex mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(CollisionQueriesCoreK22ColliderProxyVtbl, get_collision_geom) == 0xB8, "K22ColliderProxyVtbl.get_collision_geom mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxy, frame_dirty) == 0x50, "K22ColliderProxy.frame_dirty mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxy, frame_index) == 0x54, "K22ColliderProxy.frame_index mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderProxy, level_or_model_data) == 0x5C, "K22ColliderProxy.level_or_model_data mismatch");
@@ -241,7 +241,7 @@ const f32        *mw_proc_005850d0(void *ode_geom);
 const K22Mat4x3  *mw_proc_005850e0(void *ode_geom);
 
 /* Module functions (18) */
-u32               CCollisionBsp_IsEntityPassable(const ENTITY *entity);
+u32               CCollisionBsp_IsEntityPassable(const AcknexTypesENTITY *entity);
 u32              *CCollisionBsp_UninitializedCopyDwordVectorRange(const u32 *first, const u32 *last, u32 *dst);
 void K22_THISCALL CCollisionBsp_ResetAABBInverted(K22Aabb *bounds);
 void K22_THISCALL CCollisionBsp_SetActiveMeshFrameIndex(K22ColliderProxy *self, s32 frame_index);
@@ -252,10 +252,10 @@ void *K22_THISCALL CCollisionBsp_SyncProxyGeomTransform(K22ColliderProxy *self);
 u32  K22_THISCALL CCollisionBsp_TestSphereOverlap(K22ColliderProxy *self, const K22Vec3f *point, f32 radius);
 u8   K22_THISCALL CCollisionBsp_TestAABBOverlap(const K22Aabb *bounds_a, const K22Aabb *bounds_b);
 void              CCollisionBsp_GetWorldBspBoundingBox(K22Aabb *out_bounds);
-u8                CCollisionBsp_TestEntityBoundingSphereOverlap(const K22CollisionSweptTrace *trace, const ENTITY *target_entity, K22ColliderProxy *proxy);
+u8                CCollisionBsp_TestEntityBoundingSphereOverlap(const K22CollisionSweptTrace *trace, const AcknexTypesENTITY *target_entity, K22ColliderProxy *proxy);
 s32  K22_THISCALL CCollisionBsp_FindClosestMeshVertexIndex(K22ColliderProxy *self, const K22Vec3f *target_pos);
 void K22_THISCALL CCollisionBsp_UpdatePrimaryAndSecondaryGeomTransforms(K22ColliderProxy *self, const K22Mat4x3 *rot_mat, const K22Vec3f *pos);
-void              CCollisionBsp_SampleBspFaceLightmap(K22CollisionTraceHit *hit_out, const void *bsp_data, const K22WmbSurface *surface, const K22WmbTexInfo *texinfo, s32 u_coord, s32 v_coord);
+void              CCollisionBsp_SampleBspFaceLightmap(K22CollisionTraceHit *hit_out, const void *bsp_data, const WmbLoaderK22WmbSurface *surface, const K22WmbTexInfo *texinfo, s32 u_coord, s32 v_coord);
 void              CCollisionBsp_CatchCopyBspIndexVector(K22Uint32Vector *vec);
 bool K22_THISCALL CCollisionBsp_CheckPointBspContentsSolid(K22ColliderProxy *self, const K22Vec3f *world_pos);
 s32               CCollisionBsp_LoadBspCollisionState(void);

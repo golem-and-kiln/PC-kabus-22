@@ -4,7 +4,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
+#include "types/win32_compat.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -78,7 +78,7 @@ static void finalize_inkey_session(K22InkeyString *str_obj)
 }
 
 /* Marks a script/level entity handle with the 0x63000000 destroyed/level tag. */
-void CCScriptVM_SetScriptObjectTypeTag(ENTITY *entity)
+void CCScriptVM_SetScriptObjectTypeTag(AcknexTypesENTITY *entity)
 {
     u32 handle_index = (u32)entity->link.index & K22_HANDLE_INDEX_MASK;
 
@@ -86,10 +86,10 @@ void CCScriptVM_SetScriptObjectTypeTag(ENTITY *entity)
 }
 
 /* Returns 1 when an entity has a real asset and is neither SKY nor no-render. */
-u32 CCScriptVM_IsEntityRenderable(const ENTITY *entity)
+u32 CCScriptVM_IsEntityRenderable(const AcknexTypesENTITY *entity)
 {
     const K22VmEntity *ext = (const K22VmEntity *)entity;
-    const K22EntityAssetDesc *sentinel = (const K22EntityAssetDesc *)&g_ent_state_40;
+    const VmRuntimeCoreK22EntityAssetDesc *sentinel = (const VmRuntimeCoreK22EntityAssetDesc *)&g_ent_state_40;
 
     if (ext->asset == NULL ||
         ext->asset == sentinel ||
@@ -101,16 +101,16 @@ u32 CCScriptVM_IsEntityRenderable(const ENTITY *entity)
 }
 
 /* Searches the UI link list by masked 20-bit object handle ID. */
-C_LINK *CCScriptVM_FindUiObjectByLinkId(s32 link_id)
+AcknexTypesC_LINK *CCScriptVM_FindUiObjectByLinkId(s32 link_id)
 {
-    C_LINK *node;
+    AcknexTypesC_LINK *node;
     u32 masked_id;
 
     if (link_id < 1) {
         return NULL;
     }
     masked_id = (u32)link_id & K22_HANDLE_INDEX_MASK;
-    for (node = (C_LINK *)(uintptr_t)g_ent_state_21; node != NULL; node = node->next) {
+    for (node = (AcknexTypesC_LINK *)(uintptr_t)g_ent_state_21; node != NULL; node = node->next) {
         if (((u32)node->index & K22_HANDLE_INDEX_MASK) == masked_id) {
             return node;
         }
@@ -119,16 +119,16 @@ C_LINK *CCScriptVM_FindUiObjectByLinkId(s32 link_id)
 }
 
 /* Searches the general object handle list by masked 20-bit handle ID. */
-C_LINK *CCScriptVM_FindObjectByHandleId(s32 handle_id)
+AcknexTypesC_LINK *CCScriptVM_FindObjectByHandleId(s32 handle_id)
 {
-    C_LINK *node;
+    AcknexTypesC_LINK *node;
     u32 masked_id;
 
     if (handle_id < 1) {
         return NULL;
     }
     masked_id = (u32)handle_id & K22_HANDLE_INDEX_MASK;
-    for (node = (C_LINK *)(uintptr_t)g_ent_state_25; node != NULL; node = node->next) {
+    for (node = (AcknexTypesC_LINK *)(uintptr_t)g_ent_state_25; node != NULL; node = node->next) {
         if (((u32)node->index & K22_HANDLE_INDEX_MASK) == masked_id) {
             return node;
         }
@@ -170,10 +170,10 @@ void *CCScriptVM_GetPluginProcAddressTracked(void *module_handle, const char *pr
 }
 
 /* Clamps an entity's current and next integer frame indices against its asset frame count. */
-void CCScriptVM_ClampEntityFrameIndex(ENTITY *entity)
+void CCScriptVM_ClampEntityFrameIndex(AcknexTypesENTITY *entity)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
-    const K22EntityAssetDesc *asset = ext->asset;
+    const VmRuntimeCoreK22EntityAssetDesc *asset = ext->asset;
     s32 max_frame;
 
     if (asset == NULL) {
@@ -189,7 +189,7 @@ void CCScriptVM_ClampEntityFrameIndex(ENTITY *entity)
 }
 
 /* Converts fixed-point RGB entity color to 8-bit render channels and updates light slot. */
-void CCScriptVM_SyncEntityLightColor(ENTITY *entity)
+void CCScriptVM_SyncEntityLightColor(AcknexTypesENTITY *entity)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
 
@@ -202,7 +202,7 @@ void CCScriptVM_SyncEntityLightColor(ENTITY *entity)
 }
 
 /* Registers or releases an entity's dynamic light slot based on lightrange. */
-void CCScriptVM_UpdateEntityDynamicLight(ENTITY *entity)
+void CCScriptVM_UpdateEntityDynamicLight(AcknexTypesENTITY *entity)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
 
@@ -234,7 +234,7 @@ void CCScriptVM_DestroyEntityColliderAndBroadphaseNode(K22OdeBodyCollider *colli
 }
 
 /* Sets integer frame indices and fractional interpolation weight from fixed-point frames. */
-void CCScriptVM_SetEntityFrameIndex(ENTITY *entity, var frame_val, var next_frame_val)
+void CCScriptVM_SetEntityFrameIndex(AcknexTypesENTITY *entity, var frame_val, var next_frame_val)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
     s32 frame_int = frame_val >> ACK_FIXED_SHIFT;
@@ -246,7 +246,7 @@ void CCScriptVM_SetEntityFrameIndex(ENTITY *entity, var frame_val, var next_fram
 }
 
 /* Reads a 1-dword or 3-dword entity property update from net_stream and fires EVENT_RECEIVE. */
-void CCScriptVM_SetEntityProperty(void *net_stream, ENTITY *entity, s32 is_vector)
+void CCScriptVM_SetEntityProperty(void *net_stream, AcknexTypesENTITY *entity, s32 is_vector)
 {
     s32 field_offset = CCScriptVM_ReadInt16(net_stream);
     s32 first_dword = CCScriptVM_ReadInt32(net_stream);
@@ -278,12 +278,12 @@ void CCScriptVM_SetEntityProperty(void *net_stream, ENTITY *entity, s32 is_vecto
 }
 
 /* Initializes default transforms, colors, snapshot copies, and visual state of an entity. */
-void CCScriptVM_InitEntityDefaults(ENTITY *entity)
+void CCScriptVM_InitEntityDefaults(AcknexTypesENTITY *entity)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
     const K22EntitySnapshot *src_snapshot;
 
-    memset(&entity->link.name, 0, sizeof(K22VmEntity) - offsetof(ENTITY, link.name));
+    memset(&entity->link.name, 0, sizeof(K22VmEntity) - offsetof(AcknexTypesENTITY, link.name));
     entity->scale_z = K22_ENTITY_DEFAULT_SCALE;
     entity->scale_y = K22_ENTITY_DEFAULT_SCALE;
     entity->scale_x = K22_ENTITY_DEFAULT_SCALE;
@@ -300,7 +300,7 @@ void CCScriptVM_InitEntityDefaults(ENTITY *entity)
     ext->snapshot_b = *src_snapshot;
     ext->snapshot_c = *src_snapshot;
 
-    ext->asset = (K22EntityAssetDesc *)&g_ent_state_40;
+    ext->asset = (VmRuntimeCoreK22EntityAssetDesc *)&g_ent_state_40;
     entity->eflags = K22_EFLAG_DEFAULT;
     CRenderEngine_InitEntityVisualProperties(&ext->render_slot);
 }
@@ -337,9 +337,9 @@ u32 *CCScriptVM_ResolveEngineCallbackVarByName(const char *callback_name)
 }
 
 /* Allocates a specific entity slot by saved ID, registers its local handle, and initializes defaults. */
-ENTITY *CCScriptVM_AllocateAndInitSavedEntity(u32 entity_id)
+AcknexTypesENTITY *CCScriptVM_AllocateAndInitSavedEntity(u32 entity_id)
 {
-    ENTITY *entity = CWorldEntityMgr_AllocateEntityById(&g_render_engine, entity_id);
+    AcknexTypesENTITY *entity = CWorldEntityMgr_AllocateEntityById(&g_render_engine, entity_id);
     u32 handle_id = (entity_id & K22_HANDLE_INDEX_MASK) | K22_ENTITY_LOCAL_TAG;
 
     CWorldEntityMgr_RegisterObjectHandle((void *)(uintptr_t)g_ent_state_86, entity, handle_id);
@@ -348,9 +348,9 @@ ENTITY *CCScriptVM_AllocateAndInitSavedEntity(u32 entity_id)
 }
 
 /* Allocates an entity from the pool, optionally registers a local handle, and initializes defaults. */
-ENTITY *CCScriptVM_AllocateEntity(s32 entity_id)
+AcknexTypesENTITY *CCScriptVM_AllocateEntity(s32 entity_id)
 {
-    ENTITY *entity = CWorldEntityMgr_AllocatePoolNode(&g_render_engine);
+    AcknexTypesENTITY *entity = CWorldEntityMgr_AllocatePoolNode(&g_render_engine);
 
     if (entity == NULL) {
         K22EntityPoolMgr *pool = (K22EntityPoolMgr *)&g_render_engine;
@@ -366,12 +366,12 @@ ENTITY *CCScriptVM_AllocateEntity(s32 entity_id)
 }
 
 /* Updates an entity's frame blend and float transform vectors, flagging angle changes. */
-void CCScriptVM_UpdateEntitySpatialTransform(ENTITY *entity)
+void CCScriptVM_UpdateEntitySpatialTransform(AcknexTypesENTITY *entity)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
-    VECTOR vec_pos;
-    VECTOR vec_scale;
-    VECTOR vec_angles;
+    AcknexTypesVECTOR vec_pos;
+    AcknexTypesVECTOR vec_scale;
+    AcknexTypesVECTOR vec_angles;
 
     CCScriptVM_SetEntityFrameIndex(entity, entity->frame, entity->nextframe);
 

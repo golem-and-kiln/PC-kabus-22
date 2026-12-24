@@ -19,9 +19,9 @@
 
 ## Kiln Decomp Progress
 
-- 121 files totaling 67,205 lines of code
+- 121 files totaling 67,209 lines of code
 - 1,585 functions with 5,841 symbols named
-- 975 structs, 7,418 fields, 2,028 globals
+- 1,019 structs, 7,524 fields, 2,028 globals
 
 | Folder | Files | Purpose |
 |---|---:|---|

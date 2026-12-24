@@ -11,9 +11,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <objbase.h>
-
+#include "types/win32_compat.h"
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #else
@@ -62,14 +61,14 @@ typedef struct K22PreloadedFile {
 #pragma pack(pop)
 
 /* COM vtable wrappers for DirectShow FilterGraph / Media interfaces */
-typedef struct K22IUnknown K22IUnknown;
-typedef struct K22IUnknownVtbl {
+typedef struct AcknexSaveIoK22IUnknown K22IUnknown;
+typedef struct AcknexSaveIoK22IUnknownVtbl {
     HRESULT (K22_COM_CALL *QueryInterface)(K22IUnknown *self, const IID *riid, void **ppv);
     ULONG   (K22_COM_CALL *AddRef)(K22IUnknown *self);
     ULONG   (K22_COM_CALL *Release)(K22IUnknown *self);
-} K22IUnknownVtbl;
-struct K22IUnknown {
-    const K22IUnknownVtbl *lpVtbl;
+} AcknexSaveIoK22IUnknownVtbl;
+struct AcknexSaveIoK22IUnknown {
+    const AcknexSaveIoK22IUnknownVtbl *lpVtbl;
 };
 
 typedef struct K22IPin K22IPin;
@@ -218,7 +217,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22IBasicAudioVtbl, put_Volume) == 0x1C, "IBasicA
 /* Cross-module engine prototypes (existing in symbol_addrs.txt) */
 void    Acknex_PurgeLinkedListByNextOffset(void *head_ptr, s32 next_offset);
 void    Acknex_SetLastErrorString(const char *msg);
-ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 void    Acknex_SendLogMessage(const char *fmt, ...);
 u32     Acknex_DllOpenImpl(const char *dll_path);
 u32     Acknex_ResolveObjectHandleByType(u32 obj_type, u32 obj_id);
@@ -229,7 +228,7 @@ void    CPhysicsOde_SerializePhysicsStateToStream(void *dst);
 void    CPhysicsOde_DeserializePhysicsStateFromStream(const void *src);
 s32     Acknex_GetTotalMaterialsBufferSize(void);
 s32     CWorldEntityMgr_CalcBspCollisionDataSize(void);
-void    Acknex_BmapPurgeImpl(BMAP *bmap);
+void    Acknex_BmapPurgeImpl(AcknexTypesBMAP *bmap);
 s32     CAudioMgr_LookupVolumeAttenuation(s32 base_vol, var master_vol);
 void    Acknex_ReleaseDirectShowGraph(K22MediaStream *stream);
 void    Acknex_InsertTextureDescriptor(void *node, void **list_head, u32 type_tag);

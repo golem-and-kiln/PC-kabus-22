@@ -382,7 +382,7 @@ u32 CAudioMgr_InitDirectSoundPrimaryDevice(K22Hwnd hwnd, u8 mode_flags)
     K22IDirectSound *dsound;
     K22IDirectSoundBuffer *primary_buf;
     K22DsBufferDesc primary_desc;
-    K22WaveFormatEx primary_fmt;
+    AudioDsoundK22WaveFormatEx primary_fmt;
     K22DsCaps caps;
     s32 com_hr;
 

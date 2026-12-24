@@ -4,7 +4,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
+#include "types/win32_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -566,7 +566,7 @@ u32 CScriptCompiler_ResolveWDLSymbolParameter(
         out_desc->obj_ptr = sym->obj_ptr;
         out_desc->obj_type = sym->sym_type;
         if (sym->sym_type == WDL_TYPE_VECTOR_OR_VAR) {
-            const K22ScriptVarObj *script_var = (const K22ScriptVarObj *)out_desc->obj_ptr;
+            const WdlSymbolsK22ScriptVarObj *script_var = (const WdlSymbolsK22ScriptVarObj *)out_desc->obj_ptr;
 
             if ((script_var->flags & WDL_SYM_VAR_READONLY) != 0U) {
                 out_desc->flags |= WDL_OP_FLAG_CONST | WDL_OP_FLAG_SYMBOL;
@@ -579,7 +579,7 @@ u32 CScriptCompiler_ResolveWDLSymbolParameter(
             return 1U;
         }
         if (sym->sym_type == WDL_TYPE_SKILL) {
-            K22ScriptArrayObj *arr_obj = (K22ScriptArrayObj *)out_desc->obj_ptr;
+            WdlSymbolsK22ScriptArrayObj *arr_obj = (WdlSymbolsK22ScriptArrayObj *)out_desc->obj_ptr;
 
             out_desc->member_ptr = arr_obj->data;
             out_desc->resolved_type = WDL_TYPE_VAR;
@@ -805,7 +805,7 @@ u32 CScriptCompiler_ResolveWDLObjectPropertyMember(
             return 0U;
         }
         if (g_scr_state_13 != 0U && out_desc->resolved_type == WDL_TYPE_STRING) {
-            const TEXT *text_obj = (const TEXT *)out_desc->obj_ptr;
+            const AcknexTypesTEXT *text_obj = (const AcknexTypesTEXT *)out_desc->obj_ptr;
 
             if (g_scr_state_38 != 0U) {
                 CScriptCompiler_ReportScriptError(
@@ -824,7 +824,7 @@ u32 CScriptCompiler_ResolveWDLObjectPropertyMember(
         break;
 
     case WDL_TYPE_VECTOR_OR_VAR: {
-        const K22ScriptVarObj *script_var = (const K22ScriptVarObj *)out_desc->obj_ptr;
+        const WdlSymbolsK22ScriptVarObj *script_var = (const WdlSymbolsK22ScriptVarObj *)out_desc->obj_ptr;
 
         if ((script_var->flags & WDL_SYM_VAR_READONLY) != 0U) {
             out_desc->flags |= WDL_OP_FLAG_CONST;

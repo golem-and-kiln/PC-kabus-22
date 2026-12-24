@@ -47,7 +47,7 @@ typedef struct K22PhysicsInertiaState {
     f64                pabb;
     f64                fccc;
     u32                pad_0x53c;
-    K22InertiaCacheVec inertia_cache;
+    OdeInertiaCoreK22InertiaCacheVec inertia_cache;
 } K22PhysicsInertiaState;
 
 typedef struct K22ConvexHull2DState {
@@ -56,29 +56,29 @@ typedef struct K22ConvexHull2DState {
     K22Vec2f **pts_end;
 } K22ConvexHull2DState;
 
-typedef struct K22InertiaEntity {
+typedef struct OdeInertiaOpsK22InertiaEntity {
     u8          pad_0x000[0x488];
     const void *asset;
-} K22InertiaEntity;
+} OdeInertiaOpsK22InertiaEntity;
 
-typedef struct K22InertiaGeom K22InertiaGeom;
+typedef struct OdeInertiaOpsK22InertiaGeom K22InertiaGeom;
 
-typedef struct K22InertiaGeomVtbl {
+typedef struct OdeInertiaOpsK22InertiaGeomVtbl {
     void *reserved_00[28];
-    K22InertiaEntity *(K22_THISCALL *get_entity)(K22InertiaGeom *self);
-} K22InertiaGeomVtbl;
+    OdeInertiaOpsK22InertiaEntity *(K22_THISCALL *get_entity)(K22InertiaGeom *self);
+} OdeInertiaOpsK22InertiaGeomVtbl;
 
-struct K22InertiaGeom {
-    const K22InertiaGeomVtbl *lpVtbl;
+struct OdeInertiaOpsK22InertiaGeom {
+    const OdeInertiaOpsK22InertiaGeomVtbl *lpVtbl;
 };
 
-typedef struct K22InertiaCollider {
+typedef struct OdeInertiaOpsK22InertiaCollider {
     s32             entity_handle;
     K22InertiaGeom *primary_geom;
     K22InertiaGeom *secondary_geom;
     u8              use_primary;
     u8              pad_0x0d[3];
-} K22InertiaCollider;
+} OdeInertiaOpsK22InertiaCollider;
 
 #pragma pack(pop)
 
@@ -92,9 +92,9 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsInertiaState, fccc) == 0x534, "K22Physi
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsInertiaState, inertia_cache) == 0x540, "K22PhysicsInertiaState.inertia_cache mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ConvexHull2DState, pts_begin) == 0x1C, "K22ConvexHull2DState.pts_begin mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ConvexHull2DState, pts_end) == 0x20, "K22ConvexHull2DState.pts_end mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22InertiaEntity, asset) == 0x488, "K22InertiaEntity.asset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22InertiaGeomVtbl, get_entity) == K22_INERTIA_VTBL_OFFSET_GET_ENT, "K22InertiaGeomVtbl.get_entity mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22InertiaCollider, use_primary) == 0x0C, "K22InertiaCollider.use_primary mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeInertiaOpsK22InertiaEntity, asset) == 0x488, "K22InertiaEntity.asset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeInertiaOpsK22InertiaGeomVtbl, get_entity) == K22_INERTIA_VTBL_OFFSET_GET_ENT, "K22InertiaGeomVtbl.get_entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeInertiaOpsK22InertiaCollider, use_primary) == 0x0C, "K22InertiaCollider.use_primary mismatch");
 
 /* Cross-module engine prototypes verified in symbol_addrs.txt */
 void *K22_THISCALL CPhysicsOde_LookupRigidBodyByContextId(void *self_ptr);
@@ -106,16 +106,16 @@ void K22_THISCALL  CWorldEntityMgr_EraseRange44(
     K22InertiaVertex44 *first,
     K22InertiaVertex44 *last);
 void K22_THISCALL  CPhysicsOde_InsertStruct88VectorRange(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry *pos,
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry *pos,
     u32 count,
-    const K22InertiaCacheEntry *fill_val);
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val);
 
 /* Module functions (physics/ode_inertia_ops, 18) */
-K22InertiaCacheEntry *CPhysicsOde_CopyInertiaCache88Range(
-    const K22InertiaCacheEntry *first,
-    const K22InertiaCacheEntry *last,
-    K22InertiaCacheEntry *dst);
+OdeInertiaCoreK22InertiaCacheEntry *CPhysicsOde_CopyInertiaCache88Range(
+    const OdeInertiaCoreK22InertiaCacheEntry *first,
+    const OdeInertiaCoreK22InertiaCacheEntry *last,
+    OdeInertiaCoreK22InertiaCacheEntry *dst);
 K22PolyFace56        *CPhysicsOde_CopyPolyhedronFacesRange(
     const K22PolyFace56 *first,
     const K22PolyFace56 *last,
@@ -128,11 +128,11 @@ K22PolyFace56        *K22_THISCALL CPhysicsOde_AppendNPolyFace56VectorRange(
     K22PolyFace56 *dst,
     u32 count,
     const K22PolyFace56 *fill_val);
-K22InertiaCacheEntry *K22_THISCALL CPhysicsOde_AppendNPolyhedronPropsVectorRange(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry *dst,
+OdeInertiaCoreK22InertiaCacheEntry *K22_THISCALL CPhysicsOde_AppendNPolyhedronPropsVectorRange(
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry *dst,
     u32 count,
-    const K22InertiaCacheEntry *fill_val);
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val);
 void                  CPhysicsOde_ConvertMassIntegralsToComAndInertiaTensor(
     const K22PolyMassIntegrals *integrals,
     f32 mass,
@@ -160,10 +160,10 @@ void K22_THISCALL     CPhysicsOde_InsertPolyFace56VectorRange(
     u32 count,
     const K22PolyFace56 *fill_val);
 void K22_THISCALL     CPhysicsOde_InsertInertiaCache88Element(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry **out_iter,
-    K22InertiaCacheEntry *pos,
-    const K22InertiaCacheEntry *fill_val);
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry **out_iter,
+    OdeInertiaCoreK22InertiaCacheEntry *pos,
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val);
 void K22_THISCALL     CPhysicsOde_ResizeVertex44Vector(
     K22InertiaVertex44Vec *self,
     u32 new_size,

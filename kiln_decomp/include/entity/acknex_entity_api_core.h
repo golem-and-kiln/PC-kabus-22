@@ -110,12 +110,12 @@ typedef struct K22EntMeshData {
 } K22EntMeshData;
 
 typedef struct K22EntRuntimeRecord {
-    ENTITY             base;
+    AcknexTypesENTITY             base;
     u8                 pad_0x258[0x18];
     u32                state_flags;
     u8                 pad_0x274[0xD0];
     char              *snap_type;
-    VECTOR             snap_pos;
+    AcknexTypesVECTOR             snap_pos;
     u8                 pad_0x354[0x134];
     K22EntAssetHeader *asset;
     u32                default_mesh;
@@ -150,7 +150,7 @@ typedef struct K22EntActionBlock {
     u32                 entity_flag;
     u32                 reserved_10[3];
     u32                 flags;
-    ENTITY             *entity_ptr;
+    AcknexTypesENTITY             *entity_ptr;
     K22EntRuntimeRecord entity;
 } K22EntActionBlock;
 
@@ -164,12 +164,12 @@ typedef struct K22EntBspHullQuery {
     const K22Vec3f *start_pos;
     const K22Vec3f *end_pos;
     u8              pad_0x44[0x50];
-    ENTITY         *ignore_entity;
+    AcknexTypesENTITY         *ignore_entity;
     u8              pad_0x98[0x08];
 } K22EntBspHullQuery;
 
 typedef struct K22EntScanNodeSlot {
-    const VECTOR *pos;
+    const AcknexTypesVECTOR *pos;
     var           dist;
     u32           reserved_08[2];
 } K22EntScanNodeSlot;
@@ -196,7 +196,7 @@ typedef struct K22EntScanPathRegion {
     s32    count_a;
     u8     pad_0x1C[0x0C];
     s32    count_b;
-    VECTOR origin;
+    AcknexTypesVECTOR origin;
 } K22EntScanPathRegion;
 
 typedef struct K22EntLevelCollisionState {
@@ -255,7 +255,7 @@ void Acknex_InterpolateModelFrameVertices(
     f32 frame_frac,
     f32 blend_weight,
     s32 additive_flag);
-void Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 void CWorldEntityMgr_ComputeSweptBoxBounds(
     const K22Vec3f *start_pos,
     const K22Vec3f *bmin,
@@ -266,8 +266,8 @@ void CWorldEntityMgr_ComputeSweptBoxBounds(
 void K22_FASTCALL CBspCollisionTree_TraverseSectorTreeEntityCollisions(
     CBspCollisionTree *tree,
     const K22EntBspHullQuery *query);
-void Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const ENTITY *entity, s32 vert_index);
-void Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, ENTITY *entity, s32 vert_index);
+void Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const AcknexTypesENTITY *entity, s32 vert_index);
+void Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, AcknexTypesENTITY *entity, s32 vert_index);
 void CMath_GenerateRandomVector(const K22Vec3f *src_vec, var *dst_var_vec);
 void CMath_AnglesToDirectionVector(K22Vec3f *out_dir, f32 pan_deg, f32 tilt_deg);
 f32  Acknex_VecToPanAngle(const K22Vec3f *vec);
@@ -276,9 +276,9 @@ u32  CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32
 void CWorldEntityMgr_WriteNetBufferByte(CWorldEntityMgr *mgr, s32 value);
 void CWorldEntityMgr_WriteNetBufferInt16(CWorldEntityMgr *mgr, s32 value);
 void CWorldEntityMgr_WriteNetBufferInt32(CWorldEntityMgr *mgr, s32 value);
-void CWorldEntityMgr_TriggerEntityBatchUpdate(const ENTITY *entity);
+void CWorldEntityMgr_TriggerEntityBatchUpdate(const AcknexTypesENTITY *entity);
 s32  Acknex_RegisterBitmapSymbol(const char *name);
-void CCScriptVM_InitEntityDefaults(ENTITY *entity);
+void CCScriptVM_InitEntityDefaults(AcknexTypesENTITY *entity);
 
 /* Module functions (entity/acknex_entity_api_core) */
 s32               Acknex_IsClientNetworkSendReady(const void *entity_ptr);
@@ -288,16 +288,16 @@ void              Acknex_CopyPathAndStripExtension(const char *src_path, char *d
 void              Acknex_CopyBackward20ByteElements(const K22EntContactRecord *first, const K22EntContactRecord *last, K22EntContactRecord *dst_end);
 void             *Acknex_ResolveActiveEntityLODMesh(void);
 void              Acknex_SanitizePaletteBlackEntries(u32 palette_handle);
-void              Acknex_GetEntityBoundingBoxDimensions(const ENTITY *entity, K22Vec3f *out_dims);
+void              Acknex_GetEntityBoundingBoxDimensions(const AcknexTypesENTITY *entity, K22Vec3f *out_dims);
 s32               Acknex_Thunk_TestPointContents(const K22Vec3f *point);
 s32               Acknex_DeserializePersistentVariables(void);
 void              Acknex_FreeSearchPaths(void);
 void              Acknex_ApplyOrientedMoveDisplacement(K22Vec3f *rel_vec, const K22Vec3f *angles_deg, K22Vec3f *abs_vec);
 var               Acknex_BlendEntityAnimationFrames(K22EntRuntimeRecord *entity, var frame_var, var next_frame_var, var blend_percent, s32 additive_flag);
-void              Acknex_CheckEntityBspCollisionHull(ENTITY *entity);
-var               Acknex_EntDispatch_EntFrames(var *vec_inout, ENTITY *entity, var vert_idx_var, s32 op_mode);
-var               Acknex_ScanEntityOrScanPath(const VECTOR *pos, const ANGLE *ang, const VECTOR *cone, s32 scan_mode);
-void              Acknex_BroadcastEntityFrameUpdate(const ENTITY *entity, var frame_var, var next_frame_var);
+void              Acknex_CheckEntityBspCollisionHull(AcknexTypesENTITY *entity);
+var               Acknex_EntDispatch_EntFrames(var *vec_inout, AcknexTypesENTITY *entity, var vert_idx_var, s32 op_mode);
+var               Acknex_ScanEntityOrScanPath(const AcknexTypesVECTOR *pos, const AcknexTypesANGLE *ang, const AcknexTypesVECTOR *cone, s32 scan_mode);
+void              Acknex_BroadcastEntityFrameUpdate(const AcknexTypesENTITY *entity, var frame_var, var next_frame_var);
 K22EntActionBlock *Acknex_DefineEntityAction(const char *action_name);
 
 #endif /* K22_ENTITY_ACKNEX_ENTITY_API_CORE_H */

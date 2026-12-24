@@ -114,7 +114,7 @@ void *Acknex_AssignComPointer(void *dst_slot, void *com_obj)
 }
 
 /* Copies count waypoint vectors from the active waypoint node chain into vecs. */
-void Acknex_CopyWaypointVectors(VECTOR *vecs, s32 count)
+void Acknex_CopyWaypointVectors(AcknexTypesVECTOR *vecs, s32 count)
 {
     const K22WaypointNode *node = (const K22WaypointNode *)(uintptr_t)g_scr_state_177;
     s32 idx;

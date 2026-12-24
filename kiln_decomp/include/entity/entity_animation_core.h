@@ -215,11 +215,11 @@ typedef struct K22EntityAssetDesc {
     K22AnimModelData         *model_data;
     s32                       num_frames;
     u8                        pad_0x0038[0x18];
-    MATERIAL                 *default_material;
+    AcknexTypesMATERIAL                 *default_material;
 } K22EntityAssetDesc;
 
 typedef struct K22MaterialExt {
-    MATERIAL base;
+    AcknexTypesMATERIAL base;
     u8       pad_0x0110[0x44];
     f32      scale1_f;
     f32      scale2_f;
@@ -231,7 +231,7 @@ typedef struct K22BspVisNode {
 } K22BspVisNode;
 
 typedef struct K22EntityAnimState {
-    ENTITY              base;
+    AcknexTypesENTITY              base;
     u8                  pad_0x0258[0x230];
     K22EntityAssetDesc *asset;
     K22EntityAssetDesc *render_asset;
@@ -313,14 +313,14 @@ struct K22BspModelTree {
     const K22BspModelTreeVtbl *lpVtbl;
 };
 
-typedef struct K22TraceTargetNode {
+typedef struct EntityAnimationCoreK22TraceTargetNode {
     u32              pad_0x0000;
     K22BspModelTree *bsp_tree;
-} K22TraceTargetNode;
+} EntityAnimationCoreK22TraceTargetNode;
 
 typedef struct K22RayTraceContext {
     K22EntityAnimState *hit_entity;
-    K22TraceTargetNode *target_node;
+    EntityAnimationCoreK22TraceTargetNode *target_node;
     s32                *bsp_leaf;
     u8                  pad_0x000C[0x14];
     K22Vec3f            ray_end;
@@ -337,9 +337,9 @@ typedef struct K22RayTraceContext {
     K22Vec3f            ray_origin_offset;
 } K22RayTraceContext;
 
-typedef struct K22SweptTraceWork {
+typedef struct EntityAnimationCoreK22SweptTraceWork {
     K22EntityAnimState *hit_entity;
-    K22TraceTargetNode *target_node;
+    EntityAnimationCoreK22TraceTargetNode *target_node;
     s32                *bsp_leaf;
     u8                  pad_0x000C[0x14];
     K22Vec3f            ray_end;
@@ -353,7 +353,7 @@ typedef struct K22SweptTraceWork {
     u8                  pad_0x00AA[0x16];
     K22Vec3f            ray_dir;
     u8                  pad_0x00CC[0x70];
-} K22SweptTraceWork;
+} EntityAnimationCoreK22SweptTraceWork;
 
 /* Direct3D 9 & D3DX9 COM vtable layouts */
 typedef struct K22AnimD3dDevice9 K22AnimD3dDevice9;
@@ -432,10 +432,10 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22RayTraceContext, hit_asset) == 0x5C, "K22RayTr
 K22_ASSERT_X86_LAYOUT(offsetof(K22RayTraceContext, trace_active) == 0xA7, "K22RayTraceContext.trace_active mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RayTraceContext, use_swept_collider) == 0xA9, "K22RayTraceContext.use_swept_collider mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RayTraceContext, ray_origin_offset) == 0xC0, "K22RayTraceContext.ray_origin_offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22SweptTraceWork, hit_found) == 0x40, "K22SweptTraceWork.hit_found mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22SweptTraceWork, use_entity_hull) == 0xA9, "K22SweptTraceWork.use_entity_hull mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22SweptTraceWork, ray_dir) == 0xC0, "K22SweptTraceWork.ray_dir mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22SweptTraceWork) == 0x13C, "K22SweptTraceWork must be 0x13C bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(EntityAnimationCoreK22SweptTraceWork, hit_found) == 0x40, "K22SweptTraceWork.hit_found mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(EntityAnimationCoreK22SweptTraceWork, use_entity_hull) == 0xA9, "K22SweptTraceWork.use_entity_hull mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(EntityAnimationCoreK22SweptTraceWork, ray_dir) == 0xC0, "K22SweptTraceWork.ray_dir mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(EntityAnimationCoreK22SweptTraceWork) == 0x13C, "K22SweptTraceWork must be 0x13C bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22AnimD3dDevice9Vtbl, SetRenderState) == 0xE4, "SetRenderState vtbl mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22AnimD3dDevice9Vtbl, DrawPrimitive) == 0x144, "DrawPrimitive vtbl mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22AnimD3dDevice9Vtbl, DrawPrimitiveUP) == 0x14C, "DrawPrimitiveUP vtbl mismatch");
@@ -457,14 +457,14 @@ extern s32      g_tex_filter_flags;
 extern s32      g_view_cursor_hover_active;
 
 /* Cross-module engine prototypes (all verified in config/symbol_addrs.txt) */
-MATERIAL           *Acknex_FindMaterialByName(const char *name);
-void                Acknex_Thunk_StrForNumImpl(ENTITY *entity);
+AcknexTypesMATERIAL           *Acknex_FindMaterialByName(const char *name);
+void                Acknex_Thunk_StrForNumImpl(AcknexTypesENTITY *entity);
 s32  K22_FASTCALL   Acknex_EntDispatch_EntAnimate(K22EntityAnimState *entity, s32 slot_mode);
-void *K22_FASTCALL  Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void *K22_FASTCALL  Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 void               *Acknex_ResolveActiveEntityLODMesh(void);
 f32                 AcknexApi_Vector3Length(const K22Vec3f *vec);
 
-ENTITY             *CCScriptVM_AllocateEntity(s32 entity_id);
+AcknexTypesENTITY             *CCScriptVM_AllocateEntity(s32 entity_id);
 u32                 CCScriptVM_ExecuteFunction(u32 func_ptr);
 
 f32                 CMath_NormalizeVector3(K22Vec3f *vec);
@@ -485,7 +485,7 @@ void                CRenderEngine_RenderDynamicSceneLights(void);
 void                CRenderEngine_RenderHardwareIndexedModelMesh(void);
 void                CRenderEngine_RenderModelTrianglesImmediate(void);
 void                CRenderEngine_RenderProjectedMeshTriangles(void);
-void                CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer);
+void                CRenderEngine_RenderSkyEntityLayers(AcknexTypesENTITY *sky_entity, var layer);
 void                CRenderEngine_RenderWorldBspSurfaces(void);
 void                CRenderEngine_Set2DOverlayRenderState(void);
 void                CRenderEngine_SetupCameraViewAndProjection(void);
@@ -503,7 +503,7 @@ u32                 CWorldEntityMgr_CullEntityFrustum(void);
 void                CWorldEntityMgr_ExecuteEntityRenderEvents(void);
 K22EntityAssetDesc *CWorldEntityMgr_FindOrRegisterTexture(const char *filename);
 void                CWorldEntityMgr_FindTouchedBspLeaves(K22BspVisNode *vis_node, const s32 *bsp_root, const f32 *bounds_min, const f32 *bounds_max);
-void               *CWorldEntityMgr_InitFields(K22SweptTraceWork *dst_work, const K22RayTraceContext *src_trace);
+void               *CWorldEntityMgr_InitFields(EntityAnimationCoreK22SweptTraceWork *dst_work, const K22RayTraceContext *src_trace);
 void                CWorldEntityMgr_MarkPvsVisibleEntities(void);
 void                CWorldEntityMgr_RegisterObjectHandle(void *handle_table, void *object, u32 handle_id);
 void                CWorldEntityMgr_RenderPortalOrMirrorSubView(void);
@@ -513,15 +513,15 @@ u32                 CWorldEntityMgr_TestRayAgainstBspLeafPolygons(K22BspModelTre
 void                CWorldEntityMgr_UpdateEntityAmbientJitter(void);
 K22Vec3f           *CWorldEntityMgr_Vec3Subtract(K22Vec3f *out_vec, const K22Vec3f *vec_a, const K22Vec3f *vec_b);
 
-void                CCollisionBsp_CollideSweptTraceAgainstBspPvs(K22SweptTraceWork *work);
+void                CCollisionBsp_CollideSweptTraceAgainstBspPvs(EntityAnimationCoreK22SweptTraceWork *work);
 s32                *CCollisionBsp_FindBspLeafForPoint(K22BspModelTree *bsp_tree, const K22Vec3f *local_point, K22RayTraceContext *trace);
 s32                *CCollisionBsp_FindBspLeafForPointInModel(const void *point, s32 level_asset);
 void                CCollisionBsp_InitMousePickRay(void);
 void                CCollisionBsp_SampleBspFaceTextureAtHitPoint(K22RayTraceContext *trace);
-void                CCollisionBsp_TestSweptColliderAgainstEntity(K22SweptTraceWork *work, f32 ray_length, K22TraceTargetNode *target_node);
+void                CCollisionBsp_TestSweptColliderAgainstEntity(EntityAnimationCoreK22SweptTraceWork *work, f32 ray_length, EntityAnimationCoreK22TraceTargetNode *target_node);
 
 void                CPhysicsOde_ResetGlobalTraceHitState(void);
-void                CPhysicsOde_ResolveClosestTraceHit(K22SweptTraceWork *work);
+void                CPhysicsOde_ResolveClosestTraceHit(EntityAnimationCoreK22SweptTraceWork *work);
 
 K22Vec3f *K22_COM_CALL mw_proc_0047ca34(K22Vec3f *out_vec, const K22Vec3f *in_vec, const K22Mat4x4 *mat);
 K22Vec3f *K22_COM_CALL mw_proc_0047cb47(K22Vec3f *out_vec, const K22Vec3f *in_vec, const K22Mat4x4 *mat);
@@ -541,7 +541,7 @@ void                CWorldEntityMgr_SetEntityModelAsset(K22EntityAnimState *enti
 void                CWorldEntityMgr_SkinVerticesByBones(K22SkinnedVertex *verts);
 void                CWorldEntityMgr_RenderModelEntity(void);
 K22EntityAssetDesc *CWorldEntityMgr_LoadModelAssetWithLODs(const char *filename, u32 load_flags);
-ENTITY             *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local);
+AcknexTypesENTITY             *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local);
 void                CWorldEntityMgr_RenderShadowAndAlphaEntities(void);
 void                CWorldEntityMgr_ProjectAndFogSpriteOrModelVertices(void);
 void                CWorldEntityMgr_BuildAndDrawAnimatedModelFrame(void);

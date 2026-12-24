@@ -34,11 +34,11 @@
 
 #pragma pack(push, 4)
 
-typedef struct K22TaggedMat3x3 {
+typedef struct OdeRigidbodyCoreK22TaggedMat3x3 {
     K22Mat3x3 mat;
     u8        is_dirty;
     u8        pad_0x25[3];
-} K22TaggedMat3x3;
+} OdeRigidbodyCoreK22TaggedMat3x3;
 
 typedef struct K22TaggedMat4x4 {
     K22Mat4x4 mat;
@@ -77,8 +77,8 @@ typedef struct K22PhysicsGeomVtbl {
     const K22Vec3f *(K22_THISCALL *get_center_of_mass)(K22PhysicsGeom *self);
     void *reserved_58[4];
     u8    (K22_THISCALL *has_flag_68)(K22PhysicsGeom *self);
-    ENTITY *(K22_THISCALL *get_entity)(K22PhysicsGeom *self);
-    ENTITY *(K22_THISCALL *get_entity_alt)(K22PhysicsGeom *self);
+    AcknexTypesENTITY *(K22_THISCALL *get_entity)(K22PhysicsGeom *self);
+    AcknexTypesENTITY *(K22_THISCALL *get_entity_alt)(K22PhysicsGeom *self);
     void *reserved_74[13];
     K22Vec3f *(K22_THISCALL *project_vector_with_offset)(
         K22PhysicsGeom *self,
@@ -86,10 +86,10 @@ typedef struct K22PhysicsGeomVtbl {
         const K22Vec3f *offset,
         const K22Vec3f *base_pos,
         const K22TaggedMat4x4 *rot_mat);
-    void  (K22_THISCALL *get_rotation_matrix)(K22PhysicsGeom *self, K22TaggedMat3x3 *out_mat);
+    void  (K22_THISCALL *get_rotation_matrix)(K22PhysicsGeom *self, OdeRigidbodyCoreK22TaggedMat3x3 *out_mat);
 } K22PhysicsGeomVtbl;
 
-typedef struct K22OdeCollider {
+typedef struct OdeRigidbodyCoreK22OdeCollider {
     s32             entity_handle;
     K22PhysicsGeom *primary_geom;
     K22PhysicsGeom *secondary_geom;
@@ -99,14 +99,14 @@ typedef struct K22OdeCollider {
     u8              pad_0x14[8];
     u32             shape_type;
     void           *broadphase_node;
-    ENTITY         *entity;
-} K22OdeCollider;
+    AcknexTypesENTITY         *entity;
+} OdeRigidbodyCoreK22OdeCollider;
 
 struct K22PhysicsGeom {
     const K22PhysicsGeomVtbl *lpVtbl;
     void                     *ode_geom;
     void                     *aux_geom;
-    K22OdeCollider           *collider;
+    OdeRigidbodyCoreK22OdeCollider           *collider;
     u8                        pad_0x10[0x50];
     void                     *ode_space_or_geom;
     void                     *tri_mesh_buf;
@@ -171,13 +171,13 @@ struct K22PhysicsBody {
 
 #pragma pack(pop)
 
-K22_ASSERT_X86_LAYOUT(sizeof(K22TaggedMat3x3) == 0x28, "K22TaggedMat3x3 must be 40 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeRigidbodyCoreK22TaggedMat3x3) == 0x28, "K22TaggedMat3x3 must be 40 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22TaggedMat4x4) == 0x44, "K22TaggedMat4x4 must be 68 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22OdeBodyTransformBuf) == 0x44, "K22OdeBodyTransformBuf must be 68 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollider, use_primary) == 0x0C, "K22OdeCollider.use_primary mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollider, entity_id) == 0x10, "K22OdeCollider.entity_id mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollider, shape_type) == 0x1C, "K22OdeCollider.shape_type mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollider, entity) == 0x24, "K22OdeCollider.entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyCoreK22OdeCollider, use_primary) == 0x0C, "K22OdeCollider.use_primary mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyCoreK22OdeCollider, entity_id) == 0x10, "K22OdeCollider.entity_id mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyCoreK22OdeCollider, shape_type) == 0x1C, "K22OdeCollider.shape_type mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyCoreK22OdeCollider, entity) == 0x24, "K22OdeCollider.entity mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsGeom, collider) == 0x0C, "K22PhysicsGeom.collider mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsGeom, ode_space_or_geom) == 0x60, "K22PhysicsGeom.ode_space_or_geom mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsGeom, tri_mesh_buf) == 0x64, "K22PhysicsGeom.tri_mesh_buf mismatch");
@@ -207,7 +207,7 @@ void              mw_proc_00585030(void *ode_geom);
 void K22_COM_CALL crt_CxxThrowException_8(void *exception_obj, void *throw_info);
 
 /* Cross-module engine prototypes verified in symbol_addrs.txt */
-K22OdeCollider *CPhysicsOde_FindColliderByEntityId(u32 entity_id);
+OdeRigidbodyCoreK22OdeCollider *CPhysicsOde_FindColliderByEntityId(u32 entity_id);
 void K22_THISCALL CCollisionBsp_ReleaseColliderResources(K22PhysicsGeom *self);
 void K22_THISCALL CCollisionBsp_DestructColliderProxyBase(K22PhysicsGeom *self);
 
@@ -216,14 +216,14 @@ s32               CPhysicsOde_GetRigidBodyHeaderConstant45(void);
 void             *CPhysicsOde_GetGlobalPhysicsWorldHandle(void);
 void             *CPhysicsOde_GetPhysicsWorldStateField(void);
 void              CPhysicsOde_CatchReserveRigidBodyVector(void *allocated_buf);
-void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction14(K22OdeCollider *self, u8 sync_flag);
+void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction14(OdeRigidbodyCoreK22OdeCollider *self, u8 sync_flag);
 void              CPhysicsOde_NotifyRigidBodiesGravityChanged(u8 enable_flag);
 K22PhysicsBody   *CPhysicsOde_LookupRigidBodyProxyByEntity(u32 body_id);
 void K22_THISCALL CPhysicsOde_PhysicsBodyDestructor(K22PhysicsGeom *self);
 K22PhysicsBody   *CPhysicsOde_FindRigidBodyProxyByEntity(u32 body_id);
 K22PhysicsBody   *K22_THISCALL CPhysicsOde_ConstructDefaultPhysicsBodyObject(K22PhysicsBody *self);
 void K22_THISCALL CPhysicsOde_DeserializeOdeBodyHeader(void *self_ptr, const u8 **stream_cursor);
-K22TaggedMat3x3  *K22_THISCALL CPhysicsOde_GetRigidBodyTransformMatrix(K22PhysicsBody *self, K22TaggedMat3x3 *out_mat);
+OdeRigidbodyCoreK22TaggedMat3x3  *K22_THISCALL CPhysicsOde_GetRigidBodyTransformMatrix(K22PhysicsBody *self, OdeRigidbodyCoreK22TaggedMat3x3 *out_mat);
 void              CPhysicsOde_SetWorldPhysicsParameters(f32 lin_thresh, f32 ang_thresh, f32 idle_steps, f32 idle_time);
 void K22_THISCALL CPhysicsOde_PhysicsComputeLocalBodyVelocity(K22PhysicsGeom *self, K22Vec3f *out_vel);
 void K22_THISCALL CPhysicsOde_ClampPhysicsBodyMaxVelocities(K22PhysicsBody *self);

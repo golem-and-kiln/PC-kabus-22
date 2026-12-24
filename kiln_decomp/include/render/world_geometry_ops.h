@@ -226,7 +226,7 @@ struct K22WgoD3dxEffect {
 };
 
 typedef struct K22WgoParticleBmap {
-    BMAP  base;
+    AcknexTypesBMAP  base;
     u8    pad_0x28[0x1C];
     f32   uv_u0;
     f32   uv_v0;
@@ -304,7 +304,7 @@ typedef struct K22WgoSpriteHwVertex {
 } K22WgoSpriteHwVertex;
 
 typedef struct K22WgoEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x230];
     void  *asset;
     u8     pad_0x48C[0x08];
@@ -413,7 +413,7 @@ extern u32 g_tex_filter_flags;
 extern s32 g_view_cursor_hover_active;
 
 /* Cross-module prototypes (all verified in symbol_addrs.txt / sibling headers) */
-void              Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void              Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 s32               CRenderEngine_TestPointAgainstClipPlane(const K22Vec3f *point);
 u32 K22_COM_CALL  CRenderEngine_ComputeClipRectOutcode(f32 screen_x, f32 screen_y);
 u8  K22_FASTCALL  CRenderEngine_Clip2DLineSegmentToViewport(
@@ -421,8 +421,8 @@ u8  K22_FASTCALL  CRenderEngine_Clip2DLineSegmentToViewport(
                       f32 *y1,
                       f32 *x2,
                       f32 *y2);
-K22D3dTexDesc    *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 alpha_mode);
-K22D3dTexDesc    *CRenderEngine_EnsureBmapD3DTextureAndAlpha(K22D3dTexDesc *tex_desc, s32 alpha_mode);
+MaterialsShadersCoreK22D3dTexDesc    *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 alpha_mode);
+MaterialsShadersCoreK22D3dTexDesc    *CRenderEngine_EnsureBmapD3DTextureAndAlpha(MaterialsShadersCoreK22D3dTexDesc *tex_desc, s32 alpha_mode);
 void              CRenderEngine_Set2DVertexFVFAndResetBuffer(void);
 void              CRenderEngine_Emit2DQuadVertex(f32 x_pos, f32 y_pos, f32 tex_u, f32 tex_v);
 void              CRenderEngine_EmitDegenerateStripVertex(s32 back_count);
@@ -453,7 +453,7 @@ void              CRenderEngine_OrientClipAndRenderSpriteEntity(void);
 u32 K22_COM_CALL  mw_proc_00483a1f(u32 fvf);
 
 /* Module functions (9) */
-void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle);
+void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(AcknexTypesPARTICLE *particle);
 f32               CRenderEngine_AppendScreenProjectedVertex(f32 screen_x, f32 screen_y, s32 max_alpha);
 void              CRenderEngine_RenderWorldBspSurfaces(void);
 void              CRenderEngine_TransformAndRenderTerrainOrMesh(void);

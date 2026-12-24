@@ -9,8 +9,7 @@
 #include "audio/audio_dsound.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-#include <mmsystem.h>
+#include "types/win32_compat.h"
 
 #define K22_AUD_ACTIVE_STREAM_SLOTS    8
 #define K22_AUD_MIXER_BUCKETS          5
@@ -108,14 +107,14 @@ u32  CAudioMgr_DecodeVorbisStreamToPcm(
     void *vorbis_file,
     const void *ogg_data,
     u32 ogg_size,
-    K22WaveFormatEx *wave_fmt,
+    AudioDsoundK22WaveFormatEx *wave_fmt,
     u8 **out_pcm_buf,
     u32 *out_pcm_size
 );
 u32  CAudioMgr_ParseRiffWaveHeaderAndDataChunk(
     const u8 *wav_data,
     s32 wav_size,
-    K22WaveFormatEx *out_fmt,
+    AudioDsoundK22WaveFormatEx *out_fmt,
     const u8 **out_pcm_data,
     u32 *out_pcm_size
 );

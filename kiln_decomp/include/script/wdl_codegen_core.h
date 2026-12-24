@@ -92,10 +92,10 @@ s32     CScriptCompiler_ParseInstructionThirdOperand(u32 type_mask, const char *
 void    CScriptJit_CopyCompiledBytecode(void *dst);
 void    CScriptJit_ResetExpressionBuffer(void);
 void   *CAssetLoader_CreateBmapFromResource(const char *filename);
-STRING *CScriptCompiler_ParseStringLiteralOrReference(void);
+AcknexTypesSTRING *CScriptCompiler_ParseStringLiteralOrReference(void);
 void    AcknexApi_Remove(void);
 void    AcknexApi_Sonar(void);
-s32     CAudioMgr_PlaySoundOrPlayLoop(SOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags);
+s32     CAudioMgr_PlaySoundOrPlayLoop(AcknexTypesSOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags);
 void    CAudioMgr_StopSoundImpl(s32 handle);
 void    Acknex_ExecImpl(void);
 u32     Acknex_ParseWDLScriptBufferDeclarations(void *script_buf, s32 flags);

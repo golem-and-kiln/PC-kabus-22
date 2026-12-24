@@ -4,10 +4,10 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <direct.h>
+#include "types/win32_compat.h"
+
 #include <errno.h>
-#include <io.h>
+
 #include <stdio.h>
 #include <string.h>
 
@@ -204,13 +204,13 @@ u32 Acknex_ReadVariablesFromSaveBuffer(void)
 /* Serializes active non-excluded STRING objects into the save buffer. */
 u32 Acknex_SaveScriptStrings(void)
 {
-    const STRING *str_obj;
+    const AcknexTypesSTRING *str_obj;
     s32 total_bytes = Acknex_CalcSavedStringsBufferSize();
 
     CSaveSystem_WriteBufferDword((u32)(total_bytes - 4));
-    for (str_obj = (const STRING *)(uintptr_t)g_scr_state_178;
+    for (str_obj = (const AcknexTypesSTRING *)(uintptr_t)g_scr_state_178;
          str_obj != NULL;
-         str_obj = (const STRING *)str_obj->link.next) {
+         str_obj = (const AcknexTypesSTRING *)str_obj->link.next) {
         if ((str_obj->flags & K22_STR_SAVE_ACTIVE_MASK) != 0 &&
             (str_obj->flags & K22_STR_SKIP_SAVE_MASK) == 0) {
             CSaveSystem_WriteBufferDword((u32)str_obj->link.index);
@@ -264,21 +264,21 @@ u32 Acknex_LoadPortIoLibrary(const char *dll_path)
 /* Serializes all BMAPs flagged with BMPF_SAVE into the save buffer. */
 u32 Acknex_WriteModifiedBitmapsToSaveBuffer(void)
 {
-    const BMAP *bmap;
+    const AcknexTypesBMAP *bmap;
     u32 saved_count = 0U;
 
-    for (bmap = (const BMAP *)(uintptr_t)g_ren_state_46;
+    for (bmap = (const AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
          bmap != NULL;
-         bmap = (const BMAP *)bmap->link.next) {
+         bmap = (const AcknexTypesBMAP *)bmap->link.next) {
         if ((bmap->flags & BMPF_SAVE) != 0) {
             saved_count += 1U;
         }
     }
     CSaveSystem_WriteBufferDword(saved_count);
 
-    for (bmap = (const BMAP *)(uintptr_t)g_ren_state_46;
+    for (bmap = (const AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
          bmap != NULL;
-         bmap = (const BMAP *)bmap->link.next) {
+         bmap = (const AcknexTypesBMAP *)bmap->link.next) {
         if ((bmap->flags & BMPF_SAVE) != 0) {
             u32 pixel_bytes = (u32)(bmap->bytespp * bmap->height * bmap->width);
             CSaveSystem_WriteBufferDword((u32)bmap->link.index);
@@ -350,7 +350,7 @@ u32 Acknex_LoadScriptStrings(void)
 
     while (remaining_bytes > 0) {
         u32 str_id = CSaveSystem_ReadBufferDword();
-        STRING *str_obj = Acknex_FindScriptStringById(str_id);
+        AcknexTypesSTRING *str_obj = Acknex_FindScriptStringById(str_id);
         const char *src_text;
         s32 text_bytes;
 
@@ -509,7 +509,7 @@ u32 Acknex_LoadViewsPanelsAndTextsFromSave(u32 load_flags)
                 text_obj->flags = (s32)CSaveSystem_ReadBufferDword();
                 text_obj->scale_x = (var)CSaveSystem_ReadBufferDword();
                 text_obj->scale_y = (var)CSaveSystem_ReadBufferDword();
-                text_obj->bmap = (BMAP *)(uintptr_t)CSaveSystem_ReadBufferDword();
+                text_obj->bmap = (AcknexTypesBMAP *)(uintptr_t)CSaveSystem_ReadBufferDword();
                 text_obj->material = Acknex_FindMaterialById(CSaveSystem_ReadBufferDword());
                 text_obj->target_string = Acknex_FindScriptStringById(CSaveSystem_ReadBufferDword());
                 for (str_idx = 0; str_idx < text_obj->num_strings; ++str_idx) {

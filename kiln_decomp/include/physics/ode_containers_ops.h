@@ -99,7 +99,7 @@ void               mw_proc_00584810(void *ode_body, f32 force_x, f32 force_y, f3
 void               mw_proc_005848b0(void *ode_body, f32 force_x, f32 force_y, f32 force_z, f32 pos_x, f32 pos_y, f32 pos_z);
 
 /* Cross-module engine prototypes verified in symbol_addrs.txt */
-char              *Acknex_ExecImpl(const STRING *str_obj);
+char              *Acknex_ExecImpl(const AcknexTypesSTRING *str_obj);
 void               Acknex_NoOpPortalHook(f32 *clip_a, f32 *clip_b);
 bool               CMath_IsVectorNearlyZero(const K22Vec3f *vec);
 f32                CMath_NormalizeVector3(K22Vec3f *vec);
@@ -115,7 +115,7 @@ void               CPhysicsOde_SerializeAllPhysicsJointsToStream(u8 **stream_cur
 void K22_THISCALL     CPhysicsOde_PhysicsSetActiveAndPosition(K22PhysicsBody *self, u8 active_flag, f32 force_x, f32 force_y, f32 force_z);
 void                  CPhysicsOde_Copy24ByteElements(const K22Vec3d *first, const K22Vec3d *last, K22Vec3d *dst);
 void K22_THISCALL     CPhysicsOde_DestroyObjectPool100(K22PhysicsContactPool100 *self);
-void K22_THISCALL     CPhysicsOde_PhysicsGetRotationMatrix(K22PhysicsGeom *self, K22TaggedMat3x3 *out_mat);
+void K22_THISCALL     CPhysicsOde_PhysicsGetRotationMatrix(K22PhysicsGeom *self, OdeRigidbodyCoreK22TaggedMat3x3 *out_mat);
 void                  CPhysicsOde_ConvertOdeTransformToMatrix4x4(const K22Vec3f *pos, const f32 *ode_rot, f64 *out_mat);
 u32 K22_COM_CALL      CPhysicsOde_PhysicsThreadWorkerProc(void *thread_arg);
 void *K22_THISCALL    CPhysicsOde_GetScriptTargetByVtbl30(void *target_obj);

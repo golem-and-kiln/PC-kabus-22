@@ -88,18 +88,18 @@ typedef struct K22PolyMassIntegrals {
     f64 prod_moments[3];
 } K22PolyMassIntegrals;
 
-typedef struct K22InertiaCacheEntry {
+typedef struct OdeInertiaCoreK22InertiaCacheEntry {
     K22PolyMassIntegrals integrals;
     const void          *asset;
     u32                  pad_0x54;
-} K22InertiaCacheEntry;
+} OdeInertiaCoreK22InertiaCacheEntry;
 
-typedef struct K22InertiaCacheVec {
+typedef struct OdeInertiaCoreK22InertiaCacheVec {
     u32                   alloc_pad;
-    K22InertiaCacheEntry *first;
-    K22InertiaCacheEntry *last;
-    K22InertiaCacheEntry *end;
-} K22InertiaCacheVec;
+    OdeInertiaCoreK22InertiaCacheEntry *first;
+    OdeInertiaCoreK22InertiaCacheEntry *last;
+    OdeInertiaCoreK22InertiaCacheEntry *end;
+} OdeInertiaCoreK22InertiaCacheVec;
 
 typedef struct K22InertiaTensor3x3 {
     K22Mat3x3 mat;
@@ -123,16 +123,16 @@ K22_ASSERT_X86_LAYOUT(sizeof(K22PolyhedronMeshData) == 0x28, "K22PolyhedronMeshD
 K22_ASSERT_X86_LAYOUT(offsetof(K22PolyhedronMeshData, verts) == 0x08, "K22PolyhedronMeshData.verts mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PolyhedronMeshData, faces) == 0x18, "K22PolyhedronMeshData.faces mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22PolyMassIntegrals) == 0x50, "K22PolyMassIntegrals must be 80 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22InertiaCacheEntry) == 0x58, "K22InertiaCacheEntry must be 88 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22InertiaCacheEntry, asset) == 0x50, "K22InertiaCacheEntry.asset mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22InertiaCacheVec) == 0x10, "K22InertiaCacheVec must be 16 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeInertiaCoreK22InertiaCacheEntry) == 0x58, "K22InertiaCacheEntry must be 88 bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeInertiaCoreK22InertiaCacheEntry, asset) == 0x50, "K22InertiaCacheEntry.asset mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeInertiaCoreK22InertiaCacheVec) == 0x10, "K22InertiaCacheVec must be 16 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22InertiaTensor3x3) == 0x28, "K22InertiaTensor3x3 must be 40 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22InertiaTensor3x3, is_diagonal) == 0x24, "K22InertiaTensor3x3.is_diagonal mismatch");
 
 /* Module functions (physics/ode_inertia_core, 18) */
 void                CPhysicsOde_CatchInsertPolyFace56Vector(void *allocated_buf);
 s32  K22_THISCALL   CPhysicsOde_GetVertex44VectorSize(const K22InertiaVertex44Vec *self);
-s32  K22_THISCALL   CPhysicsOde_GetPolyhedronPropsVectorSize(const K22InertiaCacheVec *self);
+s32  K22_THISCALL   CPhysicsOde_GetPolyhedronPropsVectorSize(const OdeInertiaCoreK22InertiaCacheVec *self);
 void K22_THISCALL   CPhysicsOde_ZeroPolyhedronInertiaAccumulator(K22InertiaTensor3x3 *self);
 s32  K22_THISCALL   CPhysicsOde_GetPolyFace56VectorSize(const K22PolyFace56Vec *self);
 void K22_THISCALL   CPhysicsOde_TidyPolyVector(K22PolyVectorBase *self);
@@ -141,9 +141,9 @@ void                CPhysicsOde_FillVertex44Range(
     K22InertiaVertex44 *last,
     const K22InertiaVertex44 *fill_val);
 void                CPhysicsOde_FillPolyhedronPropsVectorRange(
-    K22InertiaCacheEntry *first,
-    K22InertiaCacheEntry *last,
-    const K22InertiaCacheEntry *fill_val);
+    OdeInertiaCoreK22InertiaCacheEntry *first,
+    OdeInertiaCoreK22InertiaCacheEntry *last,
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val);
 void                CPhysicsOde_FillPolyFace56VectorRange(
     K22PolyFace56 *first,
     K22PolyFace56 *last,
@@ -153,9 +153,9 @@ void                CPhysicsOde_CopyBackwardVertex44Range(
     const K22InertiaVertex44 *last,
     K22InertiaVertex44 *dst_end);
 void                CPhysicsOde_CopyBackwardPolyhedronPropsVectorRange(
-    const K22InertiaCacheEntry *first,
-    const K22InertiaCacheEntry *last,
-    K22InertiaCacheEntry *dst_end);
+    const OdeInertiaCoreK22InertiaCacheEntry *first,
+    const OdeInertiaCoreK22InertiaCacheEntry *last,
+    OdeInertiaCoreK22InertiaCacheEntry *dst_end);
 void                CPhysicsOde_CopyBackwardPolyFace56VectorRange(
     const K22PolyFace56 *first,
     const K22PolyFace56 *last,
@@ -165,20 +165,20 @@ K22InertiaVertex44 *CPhysicsOde_CopyForwardVertex44Range(
     const K22InertiaVertex44 *last,
     K22InertiaVertex44 *dst);
 void K22_THISCALL   CPhysicsOde_DestroyPolyhedronMassVectors(K22PolyhedronMeshData *self);
-K22InertiaCacheEntry **K22_THISCALL CPhysicsOde_EraseInertiaCache88Range(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry **out_iter,
-    K22InertiaCacheEntry *first,
-    K22InertiaCacheEntry *last);
+OdeInertiaCoreK22InertiaCacheEntry **K22_THISCALL CPhysicsOde_EraseInertiaCache88Range(
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry **out_iter,
+    OdeInertiaCoreK22InertiaCacheEntry *first,
+    OdeInertiaCoreK22InertiaCacheEntry *last);
 K22PolyFace56 **K22_THISCALL CPhysicsOde_ErasePolyhedronFacesRange(
     K22PolyFace56Vec *self,
     K22PolyFace56 **out_iter,
     K22PolyFace56 *first,
     K22PolyFace56 *last);
 void                CPhysicsOde_FillInertiaCache88Range(
-    K22InertiaCacheEntry *dst,
+    OdeInertiaCoreK22InertiaCacheEntry *dst,
     u32 count,
-    const K22InertiaCacheEntry *fill_val);
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val);
 void                CPhysicsOde_FillPolyhedronFacesRange(
     K22PolyFace56 *dst,
     u32 count,

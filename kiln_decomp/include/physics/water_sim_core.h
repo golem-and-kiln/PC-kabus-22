@@ -62,7 +62,7 @@ typedef struct K22WaterAssetHeader {
 } K22WaterAssetHeader;
 
 typedef struct K22WaterEntityView {
-    ENTITY               base;
+    AcknexTypesENTITY               base;
     u8                   pad_0x258[0x10];
     u32                  phys_body_id;
     u8                   pad_0x26C[0x21C];

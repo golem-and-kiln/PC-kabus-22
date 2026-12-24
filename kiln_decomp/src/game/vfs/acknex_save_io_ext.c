@@ -1,8 +1,7 @@
 /* Extended save/load orchestration, VFS file loading, plugin auto-loading, and DirectShow streams. */
 
 #include "vfs/acknex_save_io_ext.h"
-
-#include <io.h>
+#include "types/win32_compat.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -567,7 +566,7 @@ u32 Acknex_ReadModifiedBitmapsFromSaveBuffer(void)
     for (idx = 0; idx < bmap_count; ++idx) {
         u32 bmap_id = CSaveSystem_ReadBufferDword();
         u32 pixel_bytes = CSaveSystem_ReadBufferDword();
-        BMAP *bmap = Acknex_FindBmapById(bmap_id);
+        AcknexTypesBMAP *bmap = Acknex_FindBmapById(bmap_id);
 
         if (bmap == NULL) {
             Acknex_AdvanceSaveBufferPointer((s32)pixel_bytes);

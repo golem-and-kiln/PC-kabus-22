@@ -1134,7 +1134,7 @@ extern u32 g_ent_state_79;
 extern u32 g_ent_state_80;
 extern u32 g_ent_state_81;
 extern u32 g_ent_state_82;
-extern ENTITY * g_pEntityListHead;
+extern AcknexTypesENTITY * g_pEntityListHead;
 extern u32 g_ent_state_83;
 extern u32 g_ent_state_84;
 extern u32 g_ent_state_85;

@@ -38,7 +38,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22TraceHitRecord64 {
-    ENTITY   *entity;
+    AcknexTypesENTITY   *entity;
     void     *collider;
     void     *bsp_leaf;
     u8        is_passable_check;
@@ -65,7 +65,7 @@ typedef struct K22TraceQueryWork {
     u8       start_in_solid;
     u8       passable_hit_seen;
     u8       pad_0x62[0x26];
-    ENTITY  *source_entity;
+    AcknexTypesENTITY  *source_entity;
     K22Vec3f bounce_origin;
     u8       pad_0x98[0x14];
     u8       ignore_passable;
@@ -74,15 +74,15 @@ typedef struct K22TraceQueryWork {
     u8       pad_0xaf[0x8D];
 } K22TraceQueryWork;
 
-typedef struct K22Record24 {
+typedef struct OdeContainersExtK22Record24 {
     u32 words[6];
-} K22Record24;
+} OdeContainersExtK22Record24;
 
 typedef struct K22Record24Vec {
     u32          allocator_pad;
-    K22Record24 *first;
-    K22Record24 *last;
-    K22Record24 *end;
+    OdeContainersExtK22Record24 *first;
+    OdeContainersExtK22Record24 *last;
+    OdeContainersExtK22Record24 *end;
 } K22Record24Vec;
 
 typedef struct K22Vec3dVec {
@@ -147,7 +147,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22TraceQueryWork, bounce_origin) == 0x8C, "K22Tr
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceQueryWork, ignore_passable) == 0xAC, "K22TraceQueryWork.ignore_passable mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceQueryWork, ignore_passents) == 0xAD, "K22TraceQueryWork.ignore_passents mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceQueryWork, enable_push_event) == 0xAE, "K22TraceQueryWork.enable_push_event mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22Record24) == 0x18, "K22Record24 must be 24 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeContainersExtK22Record24) == 0x18, "K22Record24 must be 24 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22InertiaCacheEntry) == 0x58, "K22InertiaCacheEntry must be 88 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsBodyJointVecView, attached_joints) == 0x38, "K22PhysicsBodyJointVecView.attached_joints mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ConvexHullBuilder2D, active_pts) == 0x18, "K22ConvexHullBuilder2D.active_pts mismatch");
@@ -250,9 +250,9 @@ void K22_THISCALL CPhysicsOde_InsertVec3DoubleVectorRange(
     const K22Vec3d *value_ptr);
 void K22_THISCALL CPhysicsOde_InsertStruct24VectorRange(
     K22Record24Vec *vec,
-    K22Record24 *where,
+    OdeContainersExtK22Record24 *where,
     u32 count,
-    const K22Record24 *value_ptr);
+    const OdeContainersExtK22Record24 *value_ptr);
 void K22_THISCALL CPhysicsOde_InsertStruct88VectorRange(
     K22InertiaCacheVec *vec,
     K22InertiaCacheEntry *where,
@@ -267,9 +267,9 @@ void K22_THISCALL CPhysicsOde_PushTraceHitResult64(
     const K22TraceHitRecord64 *hit_record);
 void K22_THISCALL CPhysicsOde_VectorInsertElement24(
     K22Record24Vec *vec,
-    K22Record24 **out_iter,
-    K22Record24 *pos,
-    const K22Record24 *item);
+    OdeContainersExtK22Record24 **out_iter,
+    OdeContainersExtK22Record24 *pos,
+    const OdeContainersExtK22Record24 *item);
 void              CPhysicsOde_InitializePhysicsCollisionSystem(void);
 void K22_THISCALL CPhysicsOde_ResizeVec3DoubleVector(
     K22Vec3dVec *vec,

@@ -332,11 +332,11 @@ void K22_THISCALL CPhysicsOde_InsertVec3DoubleVectorRange(
 /* Inserts count copies of *value_ptr at position where inside a 24-byte struct vector. */
 void K22_THISCALL CPhysicsOde_InsertStruct24VectorRange(
     K22Record24Vec *vec,
-    K22Record24 *where,
+    OdeContainersExtK22Record24 *where,
     u32 count,
-    const K22Record24 *value_ptr)
+    const OdeContainersExtK22Record24 *value_ptr)
 {
-    K22Record24 fill_value = *value_ptr;
+    OdeContainersExtK22Record24 fill_value = *value_ptr;
     u32 cur_cap;
     u32 cur_size;
 
@@ -354,15 +354,15 @@ void K22_THISCALL CPhysicsOde_InsertStruct24VectorRange(
     if (cur_cap < (cur_size + count)) {
         u32 half_cap = cur_cap >> 1U;
         u32 new_cap = ((K22_VEC24_MAX_COUNT - half_cap) < cur_cap) ? 0U : (cur_cap + half_cap);
-        K22Record24 *new_buf;
-        K22Record24 *mid_dst;
+        OdeContainersExtK22Record24 *new_buf;
+        OdeContainersExtK22Record24 *mid_dst;
         u32 old_size;
 
         if (new_cap < (cur_size + count)) {
             new_cap = (u32)CPhysicsOde_GetVec3DoubleVectorSize(vec) + count;
         }
 
-        new_buf = (K22Record24 *)crt_operator_new(new_cap * (u32)sizeof(K22Record24));
+        new_buf = (OdeContainersExtK22Record24 *)crt_operator_new(new_cap * (u32)sizeof(OdeContainersExtK22Record24));
         mid_dst = new_buf + (where - vec->first);
         CPhysicsOde_Copy24ByteElements(vec->first, where, new_buf);
         CWorldEntityMgr_CopyElements24(mid_dst, count, &fill_value);
@@ -384,8 +384,8 @@ void K22_THISCALL CPhysicsOde_InsertStruct24VectorRange(
             vec->last += count;
             CPhysicsOde_FillVec3DoubleVectorRange(where, vec->last - count, &fill_value);
         } else {
-            K22Record24 *old_last = vec->last;
-            K22Record24 *split = old_last - count;
+            OdeContainersExtK22Record24 *old_last = vec->last;
+            OdeContainersExtK22Record24 *split = old_last - count;
 
             CPhysicsOde_Copy24ByteElements(split, old_last, old_last);
             vec->last = old_last + count;
@@ -513,9 +513,9 @@ void K22_THISCALL CPhysicsOde_PushTraceHitResult64(
 /* Inserts a single 24-byte record at pos inside vec and writes the new element pointer to *out_iter. */
 void K22_THISCALL CPhysicsOde_VectorInsertElement24(
     K22Record24Vec *vec,
-    K22Record24 **out_iter,
-    K22Record24 *pos,
-    const K22Record24 *item)
+    OdeContainersExtK22Record24 **out_iter,
+    OdeContainersExtK22Record24 *pos,
+    const OdeContainersExtK22Record24 *item)
 {
     ptrdiff_t insert_idx = (vec->first != NULL && vec->last != vec->first)
         ? (pos - vec->first)
@@ -557,12 +557,12 @@ void K22_THISCALL CPhysicsOde_ResizeVec3DoubleVector(
     u32 cur_size = (vec->first == NULL) ? 0U : (u32)(vec->last - vec->first);
 
     if (cur_size < new_size) {
-        K22Record24 fill_raw;
+        OdeContainersExtK22Record24 fill_raw;
 
         memcpy(&fill_raw, &fill_val, sizeof(fill_raw));
         CPhysicsOde_InsertStruct24VectorRange(
             (K22Record24Vec *)(void *)vec,
-            (K22Record24 *)(void *)vec->last,
+            (OdeContainersExtK22Record24 *)(void *)vec->last,
             new_size - cur_size,
             &fill_raw);
         return;

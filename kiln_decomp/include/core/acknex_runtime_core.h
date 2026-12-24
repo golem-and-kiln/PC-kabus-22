@@ -9,9 +9,8 @@
 #include "vfs/wrs_archive.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-#include <objbase.h>
-
+#include "types/win32_compat.h"
+#include "types/win32_compat.h"
 #ifndef K22_COM_CALL
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
@@ -43,7 +42,7 @@ typedef struct K22WaypointNode {
     struct K22WaypointNode *next;
     u32                     reserved_08;
     u32                     reserved_0c;
-    VECTOR                  vec;
+    AcknexTypesVECTOR                  vec;
 } K22WaypointNode;
 
 typedef struct K22ContactRecord20 {
@@ -104,7 +103,7 @@ void               Acknex_InitEngineGlobalPointers(void);
 u32                Acknex_GlobalUnlockAndFree(void *block);
 void               Acknex_CoUninitializeRefCounted(void);
 void              *Acknex_AssignComPointer(void *dst_slot, void *com_obj);
-void               Acknex_CopyWaypointVectors(VECTOR *vecs, s32 count);
+void               Acknex_CopyWaypointVectors(AcknexTypesVECTOR *vecs, s32 count);
 s32                Acknex_ValidateRectBounds(s32 max_w, s32 max_h, s32 rect_x, s32 rect_y, s32 rect_w, s32 rect_h);
 s32                Acknex_XorDecryptBufferAndComputeChecksum(u32 byte_count, u8 *buf, s8 xor_key);
 void               Acknex_InitializeWaitQueues(void);

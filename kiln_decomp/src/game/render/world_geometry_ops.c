@@ -34,7 +34,7 @@ static void wgo_set_tss_cached(K22WgoD3dDevice9 *device, u32 *cache_slot, u32 st
     }
 }
 
-static u32 wgo_pack_particle_rgb(const PARTICLE *particle)
+static u32 wgo_pack_particle_rgb(const AcknexTypesPARTICLE *particle)
 {
     s32 blue_green = ((particle->green & K22_WGO_FIXED_COLOR_BYTE_MASK) |
                       ((particle->blue >> K22_WGO_FIXED_BLUE_PRE_SHIFT) & K22_WGO_FIXED_BLUE_MASK)) >>
@@ -45,7 +45,7 @@ static u32 wgo_pack_particle_rgb(const PARTICLE *particle)
 
 static void wgo_apply_particle_color_alpha(
     K22WgoD3dDevice9 *device,
-    PARTICLE *particle,
+    AcknexTypesPARTICLE *particle,
     u32 bmap_flags)
 {
     K22WgoParticleBmap *part_bmap = (K22WgoParticleBmap *)(void *)particle->bmap;
@@ -60,7 +60,7 @@ static void wgo_apply_particle_color_alpha(
             wgo_set_render_state_cached(device, &g_ren_state_205, K22_WGO_D3DRS_ALPHATESTENABLE, 1U);
         }
 
-        CRenderEngine_SetCachedTextureStage(0, (K22D3dTexDesc *)part_bmap->base.d3dtex);
+        CRenderEngine_SetCachedTextureStage(0, (MaterialsShadersCoreK22D3dTexDesc *)part_bmap->base.d3dtex);
         CRenderEngine_SetTextureStage0Ops(K22_D3DTA_TEXTURE, K22_D3DTA_TEXTURE);
 
         if ((pflags & K22_WGO_PARTICLE_COLORED_WORLD_BIT) != 0U) {
@@ -104,7 +104,7 @@ static void wgo_apply_particle_color_alpha(
         return;
     }
 
-    CRenderEngine_SetCachedTextureStage(0, (K22D3dTexDesc *)(uintptr_t)g_ren_state_250);
+    CRenderEngine_SetCachedTextureStage(0, (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_250);
     g_ren_state_174 = wgo_pack_particle_rgb(particle);
     CRenderEngine_SetTextureStage0Ops(K22_D3DTA_TEXTURE, K22_D3DTA_TEXTURE);
 
@@ -168,7 +168,7 @@ static u32 wgo_compute_guard_outcode(f32 screen_x, f32 screen_y)
     return outcode;
 }
 
-static void wgo_setup_entity_alpha_tex(K22WgoEntity *entity, K22D3dTexDesc *tex_desc)
+static void wgo_setup_entity_alpha_tex(K22WgoEntity *entity, MaterialsShadersCoreK22D3dTexDesc *tex_desc)
 {
     if ((tex_desc->flags & K22_WGO_TEX_DESC_UPLOADED_BIT) == 0U) {
         u32 flags = entity->render_flags;
@@ -183,7 +183,7 @@ static void wgo_setup_entity_alpha_tex(K22WgoEntity *entity, K22D3dTexDesc *tex_
     }
 }
 
-void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle)
+void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(AcknexTypesPARTICLE *particle)
 {
     K22WgoD3dDevice9 *device = (K22WgoD3dDevice9 *)(void *)g_pD3DDevice;
     K22Vec3f world_pos;
@@ -217,7 +217,7 @@ void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle)
         return;
     }
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&particle->x, &world_pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&particle->x, &world_pos);
     if (CRenderEngine_TestPointAgainstClipPlane(&world_pos) != 0) {
         return;
     }
@@ -267,7 +267,7 @@ void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle)
             f32 clipped_len = 0.0f;
             f32 len_ratio = 1.0f;
 
-            Acknex_DrawDispatch_DrawLine((const VECTOR *)&particle->vel_x, &vel_world);
+            Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&particle->vel_x, &vel_world);
             rel_pos.x += vel_world.x;
             rel_pos.y += vel_world.y;
             rel_pos.z += vel_world.z;
@@ -347,7 +347,7 @@ void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle)
 
     if (particle->bmap != NULL) {
         K22WgoParticleBmap *part_bmap = (K22WgoParticleBmap *)(void *)particle->bmap;
-        K22D3dTexDesc *tex_desc = (K22D3dTexDesc *)part_bmap->base.d3dtex;
+        MaterialsShadersCoreK22D3dTexDesc *tex_desc = (MaterialsShadersCoreK22D3dTexDesc *)part_bmap->base.d3dtex;
 
         if (tex_desc == NULL) {
             u32 pflags = (u32)particle->flags;
@@ -610,7 +610,7 @@ void CRenderEngine_RenderProjectedMeshTriangles(void)
 {
     K22WgoD3dDevice9 *device = (K22WgoD3dDevice9 *)(void *)g_pD3DDevice;
     K22WgoEntity *entity = NULL;
-    K22D3dTexDesc *tex_desc = NULL;
+    MaterialsShadersCoreK22D3dTexDesc *tex_desc = NULL;
     const K22WgoModelTri *tris = NULL;
     const K22WgoProjectedVertex *proj_verts = NULL;
     s32 tri_count = 0;
@@ -618,12 +618,12 @@ void CRenderEngine_RenderProjectedMeshTriangles(void)
     s32 tri_idx = 0;
 
     CRenderEngine_SetupAlphaBlendRenderState();
-    tex_desc = Acknex_BmapDispatch_BmapPreload((BMAP *)(uintptr_t)g_ren_state_26, 0);
+    tex_desc = Acknex_BmapDispatch_BmapPreload((AcknexTypesBMAP *)(uintptr_t)g_ren_state_26, 0);
     g_ren_state_160 = (u32)(uintptr_t)tex_desc;
     entity = (K22WgoEntity *)(uintptr_t)g_bsp_state_43;
 
     wgo_setup_entity_alpha_tex(entity, tex_desc);
-    tex_desc = (K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+    tex_desc = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
 
     if (g_ren_state_251 != (u32)(uintptr_t)tex_desc) {
         g_ren_state_251 = (u32)(uintptr_t)tex_desc;
@@ -767,7 +767,7 @@ void CRenderEngine_RenderHardwareIndexedModelMesh(void)
     }
 
     if (g_ren_state_301 != 0U) {
-        K22D3dTexDesc *detail_tex = Acknex_BmapDispatch_BmapPreload((BMAP *)(uintptr_t)g_ren_state_301, 0);
+        MaterialsShadersCoreK22D3dTexDesc *detail_tex = Acknex_BmapDispatch_BmapPreload((AcknexTypesBMAP *)(uintptr_t)g_ren_state_301, 0);
         wgo_set_tss_cached(device, &g_ren_state_213, 1U, K22_WGO_D3DTSS_COLOROP, K22_WGO_D3DTOP_ADDSIGNED);
         wgo_set_tss_cached(device, &g_ren_state_215, 1U, K22_WGO_D3DTSS_ALPHAOP, K22_WGO_D3DTOP_DISABLE);
         if (g_ren_state_252 != (u32)(uintptr_t)detail_tex) {
@@ -834,7 +834,7 @@ void CRenderEngine_RenderHardwareSpriteQuad(void)
 {
     K22WgoD3dDevice9 *device = (K22WgoD3dDevice9 *)(void *)g_pD3DDevice;
     K22WgoEntity *entity = (K22WgoEntity *)(uintptr_t)g_bsp_state_43;
-    const K22D3dTexDesc *tex_desc = NULL;
+    const MaterialsShadersCoreK22D3dTexDesc *tex_desc = NULL;
     const K22WgoSpriteSrcVertex *src_verts = NULL;
     K22WgoSpriteHwVertex *dst_verts = NULL;
     f32 inv_w = 0.0f;
@@ -873,7 +873,7 @@ void CRenderEngine_RenderHardwareSpriteQuad(void)
         CRenderEngine_SetBlendAndDepthStates(g_ren_state_203, K22_WGO_BLEND_MODE_ALPHA_OR_DEPTH);
     }
 
-    tex_desc = (const K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+    tex_desc = (const MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
     inv_w = 1.0f / (f32)tex_desc->width;
     inv_h = 1.0f / (f32)tex_desc->height;
     g_ren_state_163 = wgo_write_bits_f32(inv_w);
@@ -902,7 +902,7 @@ void CRenderEngine_RenderHardwareSpriteQuad(void)
     CCollisionBsp_TestPickRayPolygonFan(dst_verts, 2U);
 
     if (g_pActiveEffect != NULL) {
-        void *preloaded = Acknex_BmapDispatch_BmapPreload((BMAP *)(uintptr_t)g_ren_state_318, 0);
+        void *preloaded = Acknex_BmapDispatch_BmapPreload((AcknexTypesBMAP *)(uintptr_t)g_ren_state_318, 0);
         s32 bind_status = CRenderEngine_BindD3DXEffectSkinsAndConstants(preloaded, 0);
         if (bind_status >= 0) {
             const K22ShaderMaterial *material = (const K22ShaderMaterial *)(uintptr_t)g_ren_state_31;

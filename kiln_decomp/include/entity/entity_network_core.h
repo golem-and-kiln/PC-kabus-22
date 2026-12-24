@@ -111,9 +111,9 @@
 
 typedef struct K22NetEntitySnapshot {
     char  *type;
-    VECTOR pos;
-    ANGLE  angle;
-    VECTOR scale;
+    AcknexTypesVECTOR pos;
+    AcknexTypesANGLE  angle;
+    AcknexTypesVECTOR scale;
     s32    flags;
     var    frame;
     var    nextframe;
@@ -131,10 +131,10 @@ typedef struct K22NetEntityAsset {
     u8                  pad_0x00[0x20];
     u32                 flags;
     u8                  pad_0x24[0x0C];
-    const K22ModelData *model_data;
+    const ModelLoaderK22ModelData *model_data;
     s32                 num_frames;
     u8                  pad_0x38[0x18];
-    MATERIAL           *material;
+    AcknexTypesMATERIAL           *material;
 } K22NetEntityAsset;
 
 typedef struct K22NetEntityRenderBlock {
@@ -175,7 +175,7 @@ typedef struct K22NetEntityRenderBlock {
 } K22NetEntityRenderBlock;
 
 typedef struct K22NetEntityExt {
-    ENTITY                  base;
+    AcknexTypesENTITY                  base;
     u8                      pad_0x258[0xEC];
     K22NetEntitySnapshot    snapshot_a;
     u32                     pad_0x398[4];
@@ -240,10 +240,10 @@ void        CWorldEntityMgr_SendNetEventMessage(void);
 void        CWorldEntityMgr_WriteQuantizedNetByte(CWorldEntityMgr *mgr, var value, f32 max_val);
 void        CWorldEntityMgr_FlushClientSendBuffer(u32 dpnid, u32 send_flags);
 void        CWorldEntityMgr_InitNetworkSubsystem(void);
-void        CWorldEntityMgr_SerializeEntityDeltaPacket(ENTITY *entity);
+void        CWorldEntityMgr_SerializeEntityDeltaPacket(AcknexTypesENTITY *entity);
 void        CWorldEntityMgr_CheckFlushClientBuffer(u32 dpnid, u32 send_flags);
-ENTITY     *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode);
-void        CWorldEntityMgr_UpdateEntityNetworkModel(ENTITY *entity, const char *model_name);
+AcknexTypesENTITY     *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode);
+void        CWorldEntityMgr_UpdateEntityNetworkModel(AcknexTypesENTITY *entity, const char *model_name);
 void        CWorldEntityMgr_TickEntityEventsAndServerSend(void);
 
 /* Cross-module engine prototypes (grounded in config/symbol_addrs.txt) */
@@ -254,15 +254,15 @@ void        CBspCollisionTree_LoadPaletteRawAndBuildGammaTables(void);
 void        CWorldEntityMgr_ResetWorldRenderState(void);
 void        CAssetLoader_CopyStringBounded(char *dst, const char *src, s32 max_len);
 void        CPhysicsOde_InitializePhysicsWorld(void);
-void        CPhysicsOde_RegisterEntityCollider(ENTITY *entity);
+void        CPhysicsOde_RegisterEntityCollider(AcknexTypesENTITY *entity);
 f32         CMath_GetRandomAngleDegUnclamped(f32 angle_deg);
-ENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
-ENTITY     *CCScriptVM_AllocateEntity(s32 entity_id);
+AcknexTypesENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY     *CCScriptVM_AllocateEntity(s32 entity_id);
 void       *CWorldEntityMgr_LoadModelAssetWithLODs(const char *model_name, s32 flags);
-void        CWorldEntityMgr_SetEntityModelAsset(ENTITY *entity, void *asset_desc);
-void        CWorldEntityMgr_UpdateEntityVisualBoundingBox(ENTITY *entity);
+void        CWorldEntityMgr_SetEntityModelAsset(AcknexTypesENTITY *entity, void *asset_desc);
+void        CWorldEntityMgr_UpdateEntityVisualBoundingBox(AcknexTypesENTITY *entity);
 void        CWorldEntityMgr_UpdateWorldBspTree(void *render_block);
-void        CWorldEntityMgr_SyncEntityAssetAndStateChanges(ENTITY *entity, s32 sync_mode);
-void        CWorldEntityMgr_ApplyReceivedEntityStateDelta(ENTITY *entity);
+void        CWorldEntityMgr_SyncEntityAssetAndStateChanges(AcknexTypesENTITY *entity, s32 sync_mode);
+void        CWorldEntityMgr_ApplyReceivedEntityStateDelta(AcknexTypesENTITY *entity);
 
 #endif /* K22_ENTITY_ENTITY_NETWORK_CORE_H */

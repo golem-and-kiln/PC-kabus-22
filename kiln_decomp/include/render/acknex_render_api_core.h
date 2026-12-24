@@ -64,23 +64,23 @@ typedef struct K22AnimFrameHeader {
     u8  pad_0x24[0x14];
 } K22AnimFrameHeader;
 
-typedef struct K22AnimModelData {
+typedef struct AcknexRenderApiK22AnimModelData {
     u32 pad_0x00;
     s32 first_frame_offset;
     u32 pad_0x08;
     s32 frame_stride;
-} K22AnimModelData;
+} AcknexRenderApiK22AnimModelData;
 
 typedef struct K22RenderAssetHeader {
     u8                pad_0x00[0x20];
     u32               flags;
     u8                pad_0x24[0x0C];
-    K22AnimModelData *model_data;
+    AcknexRenderApiK22AnimModelData *model_data;
     s32               num_frames;
 } K22RenderAssetHeader;
 
 typedef struct K22RenderEntityView {
-    ENTITY                base;
+    AcknexTypesENTITY                base;
     u8                    pad_0x258[0x230];
     K22RenderAssetHeader *asset;
 } K22RenderEntityView;
@@ -114,8 +114,8 @@ K22_ASSERT_X86_LAYOUT(sizeof(K22AnimVertex) == 0x20, "K22AnimVertex must be 0x20
 K22_ASSERT_X86_LAYOUT(sizeof(K22AnimFrameHeader) == 0x38, "K22AnimFrameHeader must be 0x38 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22AnimFrameHeader, min_x) == 0x0C, "K22AnimFrameHeader.min_x mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22AnimFrameHeader, max_x) == 0x18, "K22AnimFrameHeader.max_x mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22AnimModelData, first_frame_offset) == 0x04, "K22AnimModelData.first_frame_offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22AnimModelData, frame_stride) == 0x0C, "K22AnimModelData.frame_stride mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(AcknexRenderApiK22AnimModelData, first_frame_offset) == 0x04, "K22AnimModelData.first_frame_offset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(AcknexRenderApiK22AnimModelData, frame_stride) == 0x0C, "K22AnimModelData.frame_stride mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderAssetHeader, flags) == 0x20, "K22RenderAssetHeader.flags mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderAssetHeader, model_data) == 0x30, "K22RenderAssetHeader.model_data mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderAssetHeader, num_frames) == 0x34, "K22RenderAssetHeader.num_frames mismatch");
@@ -207,15 +207,15 @@ s32       Acknex_GetTotalMaterialsBufferSize(void);
 void     *K22_THISCALL Acknex_ComputeMeshVertexAddress(K22MeshColliderProxy *self);
 u32       Acknex_PackFixedPointRgbColor(var *color_vec);
 void      Acknex_DestructVideoRendererFilter(void *self);
-BMAP     *Acknex_FindBmapById(u32 id);
-MATERIAL *Acknex_FindMaterialById(u32 id);
-MATERIAL *Acknex_FindMaterialByName(const char *name);
-void      Acknex_BmapForScreenImpl(BMAP *bmap, s32 pos_x, s32 pos_y);
-void      Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
-void      Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const ENTITY *entity, s32 vert_index);
+AcknexTypesBMAP     *Acknex_FindBmapById(u32 id);
+AcknexTypesMATERIAL *Acknex_FindMaterialById(u32 id);
+AcknexTypesMATERIAL *Acknex_FindMaterialByName(const char *name);
+void      Acknex_BmapForScreenImpl(AcknexTypesBMAP *bmap, s32 pos_x, s32 pos_y);
+void      Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
+void      Acknex_GetEntityVertexPosition(K22Vec3f *out_pos, const AcknexTypesENTITY *entity, s32 vert_index);
 void      Acknex_DrawRectangleBorder(K22Hdc hdc, s32 left, s32 top, s32 right, s32 bottom);
 void      Acknex_InitOverlayRenderCallbacks(void);
-void      Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, ENTITY *entity, s32 vert_index);
+void      Acknex_SetEntityVertexPositionAndUpdateBounds(const K22Vec3f *pos, AcknexTypesENTITY *entity, s32 vert_index);
 void      Acknex_Draw3DBorderRect(K22Hdc hdc, s32 left, s32 top, s32 right, s32 bottom);
 void      Acknex_ClearFullScreenViewport(void);
 s32       Acknex_ResetRenderTargetMetrics(void);

@@ -49,7 +49,7 @@ void              CCollisionBsp_GetWorldBspBoundingBox(K22Aabb *out_bbox);
 void K22_THISCALL CCScriptVM_DestroyEntityColliderAndBroadphaseNode(K22OdeCollider *collider);
 void             *CPhysicsOde_GetPhysicsWorldStateField(void);
 void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction14(K22OdeCollider *self, u8 sync_flag);
-void              CPhysicsOde_UnregisterEntityRigidBody(ENTITY *entity);
+void              CPhysicsOde_UnregisterEntityRigidBody(AcknexTypesENTITY *entity);
 void K22_THISCALL CPhysicsOde_DetachSphereTreeNode(K22SphereTreeNode *node);
 void K22_THISCALL CPhysicsOde_UpdateSphereTreeNodePosition(
     K22SphereTreeNode *node,
@@ -81,7 +81,7 @@ void              CPhysicsOde_SerializeAllEntityCollidersToStream(u8 **stream_cu
 void K22_THISCALL CPhysicsOde_EnqueueSphereTreeNodeForUpdate(
     K22SphereTreeBroadphase *self,
     K22SphereTreeNode *node);
-void              CPhysicsOde_UnregisterPhysicsEntityCollider(ENTITY *entity);
+void              CPhysicsOde_UnregisterPhysicsEntityCollider(AcknexTypesENTITY *entity);
 void K22_THISCALL CPhysicsOde_CreateOdeBodyAndAttachGeom(K22OdeCollisionBody *self);
 u8   K22_THISCALL CPhysicsOde_ClampPhysicsBodyWithinWorldBounds(
     K22OdeCollisionBody *self,

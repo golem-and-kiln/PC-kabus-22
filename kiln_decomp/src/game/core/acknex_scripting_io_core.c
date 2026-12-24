@@ -20,7 +20,7 @@ void Acknex_DestructBaseComObject(K22BaseComObject *self)
 }
 
 /* Returns the underlying C character buffer of a STRING descriptor. */
-char *Acknex_ExecImpl(const STRING *str_obj)
+char *Acknex_ExecImpl(const AcknexTypesSTRING *str_obj)
 {
     return str_obj->chars;
 }
@@ -139,9 +139,9 @@ void Acknex_SetKeyboardRingBufferEnabled(s32 enabled)
 }
 
 /* Searches the registered STRING linked list for an entry matching the lower 20-bit handle ID. */
-STRING *Acknex_FindScriptStringById(u32 handle_id)
+AcknexTypesSTRING *Acknex_FindScriptStringById(u32 handle_id)
 {
-    STRING *node;
+    AcknexTypesSTRING *node;
     u32 target_id;
 
     if ((s32)handle_id < 1) {
@@ -149,9 +149,9 @@ STRING *Acknex_FindScriptStringById(u32 handle_id)
     }
 
     target_id = handle_id & K22_HANDLE_INDEX_MASK;
-    for (node = (STRING *)(uintptr_t)g_scr_state_178;
+    for (node = (AcknexTypesSTRING *)(uintptr_t)g_scr_state_178;
          node != NULL;
-         node = (STRING *)node->link.next) {
+         node = (AcknexTypesSTRING *)node->link.next) {
         if (((u32)node->link.index & K22_HANDLE_INDEX_MASK) == target_id) {
             return node;
         }
@@ -202,7 +202,7 @@ s32 Acknex_ReadInkeyCharFromBuffer(void)
 }
 
 /* Converts a 3-component fixed-point VECTOR into a 3-component float K22Vec3f and returns out_vec. */
-K22Vec3f *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const VECTOR *in_vec)
+K22Vec3f *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const AcknexTypesVECTOR *in_vec)
 {
     out_vec->x = (f32)in_vec->x / ACKNEX_FIXED_SCALE_F;
     out_vec->y = (f32)in_vec->y / ACKNEX_FIXED_SCALE_F;

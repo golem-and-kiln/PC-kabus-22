@@ -61,7 +61,7 @@ K22CollisionShapeProxy *K22_THISCALL Acknex_InitCollisionAABBProxy(K22CollisionS
     return self;
 }
 
-var Acknex_TraceImpl(const VECTOR *from_pos, const VECTOR *to_pos)
+var Acknex_TraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos)
 {
     K22Vec3f start_f;
     K22Vec3f end_f;
@@ -80,7 +80,7 @@ var Acknex_TraceImpl(const VECTOR *from_pos, const VECTOR *to_pos)
     return *g_ack_result;
 }
 
-var Acknex_CSetminmaxImpl(ENTITY *entity)
+var Acknex_CSetminmaxImpl(AcknexTypesENTITY *entity)
 {
     const K22CollidableEntity *coll_ent = (const K22CollidableEntity *)entity;
     const K22EntityColliderPair *collider;
@@ -173,7 +173,7 @@ void K22_THISCALL Acknex_ExportTraceHitResultToScriptVars(const K22CTraceQuery *
             *g_ack_tex_flag8 = ACK_VAR_FROM_INT(1);
         }
 
-        Acknex_SetStringValue((STRING *)(uintptr_t)g_bsp_state_11, query->tex_name);
+        Acknex_SetStringValue((AcknexTypesSTRING *)(uintptr_t)g_bsp_state_11, query->tex_name);
     }
 }
 
@@ -313,20 +313,20 @@ void K22_THISCALL Acknex_CollisionShapeProxyDestructor(K22CollisionShapeProxy *s
 void Acknex_ResolveIterativeCMoveSlideAndBounce(
     const K22Vec3f *move_delta,
     K22Vec3f *pos_inout,
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     u32 trace_flags)
 {
     K22Vec3f slide_dir = *move_delta;
     K22Vec3f orig_dir = *move_delta;
     f32 step_dist;
-    ENTITY *initial_you_entity;
+    AcknexTypesENTITY *initial_you_entity;
     K22CTraceQuery query;
     f32 min_z = K22_COLL_CMOVE_SENTINEL_Z;
     s32 iter;
 
     CMath_NormalizeVector3(&orig_dir);
     step_dist = Acknex_UpdateTraceCollisionMargin(CMath_NormalizeVector3(&slide_dir));
-    initial_you_entity = (ENTITY *)(uintptr_t)g_bsp_state_5;
+    initial_you_entity = (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_5;
 
     memset(&query, 0, sizeof(query));
     query.hit_distance = K22_COLL_TRACE_SENTINEL_DIST;
@@ -397,7 +397,7 @@ void Acknex_ResolveIterativeCMoveSlideAndBounce(
     }
 }
 
-var Acknex_CMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_dist)
+var Acknex_CMoveImpl(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *rel_dist, const AcknexTypesVECTOR *abs_dist)
 {
     const K22CollidableEntity *coll_ent = (const K22CollidableEntity *)entity;
     K22Vec3f orig_pos;
@@ -414,7 +414,7 @@ var Acknex_CMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_d
     *g_ack_in_passable = 0;
     *g_ack_in_solid = 0;
 
-    Acknex_VarVectorToFloatVector(&orig_pos, (const VECTOR *)(const void *)&entity->x);
+    Acknex_VarVectorToFloatVector(&orig_pos, (const AcknexTypesVECTOR *)(const void *)&entity->x);
     cur_pos = orig_pos;
     move_delta.x = 0.0f;
     move_delta.y = 0.0f;
@@ -430,7 +430,7 @@ var Acknex_CMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_d
         K22Vec3f rel_world;
         K22Mat3x3 rot_mat;
 
-        Acknex_VarVectorToFloatVector(&angles_deg, (const VECTOR *)(const void *)&entity->pan);
+        Acknex_VarVectorToFloatVector(&angles_deg, (const AcknexTypesVECTOR *)(const void *)&entity->pan);
         CMath_EulerAnglesToMatrix3x3(&rot_mat, angles_deg.x, angles_deg.y, angles_deg.z);
         Acknex_VarVectorToFloatVector(&rel_vec, rel_dist);
         Acknex_Matrix3x3TransformVector(&rel_world, &rot_mat, &rel_vec);
@@ -499,7 +499,7 @@ s32 Acknex_RemoveSymbol(const char *name, s32 free_obj)
     return -1;
 }
 
-var Acknex_CTraceImpl(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mode)
+var Acknex_CTraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos, var trace_mode)
 {
     K22CTraceQuery query;
     var saved_move_buffer;
@@ -518,8 +518,8 @@ var Acknex_CTraceImpl(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mo
     query.end_pos.y = (f32)to_pos->y / ACKNEX_FIXED_SCALE_F;
     query.end_pos.z = (f32)to_pos->z / ACKNEX_FIXED_SCALE_F;
     query.trace_mode = (u32)(trace_mode >> ACK_FIXED_SHIFT);
-    query.me_entity = (ENTITY *)(uintptr_t)g_bsp_state_4;
-    query.you_entity = (ENTITY *)(uintptr_t)g_bsp_state_5;
+    query.me_entity = (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4;
+    query.you_entity = (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_5;
 
     saved_move_buffer = *g_ack_move_buffer;
     CCollisionBsp_InitCTraceQueryFlagsAndBounds(&query);

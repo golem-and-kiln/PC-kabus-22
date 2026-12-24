@@ -93,21 +93,21 @@ void CCollisionBsp_ExecuteSingleCMoveSweepStep(
 
 void CCollisionBsp_CollideTraceAgainstBspLeaf(K22SweptTraceWork *work, s32 leaf_index)
 {
-    K22BspLeafColliderVector *collider_vec = (K22BspLeafColliderVector *)(void *)(uintptr_t)g_bsp_state_109;
+    BspCollidersExtK22BspLeafColliderVector *collider_vec = (BspCollidersExtK22BspLeafColliderVector *)(void *)(uintptr_t)g_bsp_state_109;
     K22WmbLevelData          *level_data = (K22WmbLevelData *)(void *)(uintptr_t)g_bsp_state_110;
-    K22BspLeafCollider       *leaf_collider = &collider_vec->first[leaf_index];
+    BspCollidersExtK22BspLeafCollider       *leaf_collider = &collider_vec->first[leaf_index];
     K22WmbBspLeaf            *bsp_leaf = &level_data->leaves_as_nodes[leaf_index];
     K22SpatialEntity         *world_ent;
 
     if (leaf_collider->geom_solid != NULL) {
         world_ent = (K22SpatialEntity *)(void *)(uintptr_t)g_bsp_state_13;
-        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (K22WmbSurface *)(void *)bsp_leaf, 0U);
+        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (WmbLoaderK22WmbSurface *)(void *)bsp_leaf, 0U);
         CPhysicsOde_StaticInit_PhysicsContacts_Atexit(leaf_collider->geom_solid, work);
     }
 
     if (work->ignore_passable != 0U && leaf_collider->geom_passable != NULL) {
         world_ent = (K22SpatialEntity *)(void *)(uintptr_t)g_bsp_state_13;
-        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (K22WmbSurface *)(void *)bsp_leaf, 1U);
+        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (WmbLoaderK22WmbSurface *)(void *)bsp_leaf, 1U);
         CPhysicsOde_StaticInit_PhysicsContacts_Atexit(leaf_collider->geom_passable, work);
     }
 }
@@ -229,9 +229,9 @@ void CCollisionBsp_CollideTraceAgainstBspLeafIfAABBOverlaps(
     s32                leaf_index,
     u8                 track_visited)
 {
-    K22BspLeafColliderVector *collider_vec = (K22BspLeafColliderVector *)(void *)(uintptr_t)g_bsp_state_109;
+    BspCollidersExtK22BspLeafColliderVector *collider_vec = (BspCollidersExtK22BspLeafColliderVector *)(void *)(uintptr_t)g_bsp_state_109;
     K22WmbLevelData          *level_data = (K22WmbLevelData *)(void *)(uintptr_t)g_bsp_state_110;
-    K22BspLeafCollider       *leaf_collider = &collider_vec->first[leaf_index];
+    BspCollidersExtK22BspLeafCollider       *leaf_collider = &collider_vec->first[leaf_index];
     K22WmbBspLeaf            *bsp_leaf = &level_data->leaves_as_nodes[leaf_index];
     u8                        solid_added = 0U;
     u8                        test_passable = work->ignore_passable;
@@ -251,7 +251,7 @@ void CCollisionBsp_CollideTraceAgainstBspLeafIfAABBOverlaps(
             solid_added = 1U;
         }
         world_ent = (K22SpatialEntity *)(void *)(uintptr_t)g_bsp_state_13;
-        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (K22WmbSurface *)(void *)bsp_leaf, 0U);
+        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (WmbLoaderK22WmbSurface *)(void *)bsp_leaf, 0U);
         CPhysicsOde_StaticInit_PhysicsContacts_Atexit(leaf_collider->geom_solid, work);
     }
 
@@ -260,7 +260,7 @@ void CCollisionBsp_CollideTraceAgainstBspLeafIfAABBOverlaps(
             CPhysicsOde_PushBackDwordVector((K22BspLeafIdVector *)(void *)&g_physics_and_asset_mgr.sweep_collider_state, &leaf_index);
         }
         world_ent = (K22SpatialEntity *)(void *)(uintptr_t)g_bsp_state_13;
-        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (K22WmbSurface *)(void *)bsp_leaf, 1U);
+        CPhysicsOde_RecordCollisionHitResult(NULL, world_ent, (WmbLoaderK22WmbSurface *)(void *)bsp_leaf, 1U);
         CPhysicsOde_StaticInit_PhysicsContacts_Atexit(leaf_collider->geom_passable, work);
     }
 }
@@ -433,9 +433,9 @@ f32 CCollisionBsp_ExecuteNewCTraceCollisionQuery(K22SweptTraceWork *work)
 }
 
 void CCollisionBsp_ExtractBspFacesIntoTriMeshArrays(
-    K22WmbSurface     **surfaces,
+    WmbLoaderK22WmbSurface     **surfaces,
     s32                 surface_count,
-    K22BspLeafCollider *out_collider,
+    BspCollidersExtK22BspLeafCollider *out_collider,
     s32                 leaf_index)
 {
     K22BspIndexVector edge_vertices;
@@ -452,7 +452,7 @@ void CCollisionBsp_ExtractBspFacesIntoTriMeshArrays(
     edge_vertices.end = NULL;
 
     for (surf_idx = 0; surf_idx < surface_count; surf_idx++) {
-        K22WmbSurface   *surface = surfaces[surf_idx];
+        WmbLoaderK22WmbSurface   *surface = surfaces[surf_idx];
         u8               is_passable = (u8)((surface->texinfo->flags >> 6) & 1U);
         s32              num_edges = surface->numedges;
         s32              first_edge = surface->firstedge;

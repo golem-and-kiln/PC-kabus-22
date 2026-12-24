@@ -93,7 +93,7 @@ K22ModelBoneState *CWorldEntityMgr_GetOrBuildEntityBoneBuffer(K22AnimEntity *ent
 f32 *K22_COM_CALL  mw_proc_0047d309(f32 *out_mat, const f32 *mat_a, const f32 *mat_b);
 
 /* Module functions */
-VIEW *Acknex_AllocateObjectHeader(
+AcknexTypesVIEW *Acknex_AllocateObjectHeader(
     const char *name,
     s32 sym_type,
     u32 type_tag,

@@ -78,12 +78,12 @@ static K22PhysicsBody **get_rigid_body_end(void)
     return (K22PhysicsBody **)(uintptr_t)g_phys_state_43;
 }
 
-static K22PhysicsGeom *select_collider_geom(const K22OdeCollider *collider)
+static K22PhysicsGeom *select_collider_geom(const OdeRigidbodyCoreK22OdeCollider *collider)
 {
     return (collider->use_primary == 0U) ? collider->secondary_geom : collider->primary_geom;
 }
 
-static ENTITY *ensure_collider_entity(K22OdeCollider *collider)
+static AcknexTypesENTITY *ensure_collider_entity(OdeRigidbodyCoreK22OdeCollider *collider)
 {
     if (collider->entity == NULL) {
         collider->entity = CWorldEntityMgr_ResolveEntityHandle(collider->entity_handle);
@@ -97,7 +97,7 @@ void K22_THISCALL CPhysicsOde_ApplyImpulseToRigidBody(K22PhysicsBody *self, cons
     f32 step_dt = delta_time;
     f32 denom;
     K22Vec3f scaled_impulse;
-    K22TaggedMat3x3 rot_mat;
+    OdeRigidbodyCoreK22TaggedMat3x3 rot_mat;
     K22Vec3f local_impulse;
 
     if (step_dt < 0.0f) {
@@ -117,7 +117,7 @@ void K22_THISCALL CPhysicsOde_ApplyImpulseToRigidBody(K22PhysicsBody *self, cons
 /* Synchronizes the ODE geometry transform from the bound entity's position and Euler angles. */
 void K22_THISCALL CPhysicsOde_SyncOdeBodyTransformFromEntity(K22PhysicsGeom *self, u32 unused_a, u32 unused_b)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
     K22Vec3f entity_pos;
     f32 pan_deg;
     f32 tilt_deg;
@@ -160,7 +160,7 @@ void K22_THISCALL CPhysicsOde_SyncOdeBodyTransformFromEntity(K22PhysicsGeom *sel
 /* Queries the world-space position of the rigid body's active geometry wrapper. */
 K22Vec3f *K22_THISCALL CPhysicsOde_DispatchRigidBodyAction1C(K22PhysicsBody *self, K22Vec3f *out_pos)
 {
-    const K22OdeCollider *collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(self);
+    const OdeRigidbodyCoreK22OdeCollider *collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(self);
     K22PhysicsGeom *geom = select_collider_geom(collider);
 
     geom->lpVtbl->get_position(geom, out_pos);
@@ -170,7 +170,7 @@ K22Vec3f *K22_THISCALL CPhysicsOde_DispatchRigidBodyAction1C(K22PhysicsBody *sel
 /* Constructs a rigid body proxy, binds its entity ID, and creates its ODE body and geom. */
 K22PhysicsBody *K22_THISCALL CPhysicsOde_ConstructPhysicsRigidBodyObject(
     K22PhysicsBody *self,
-    const K22OdeCollider *collider)
+    const OdeRigidbodyCoreK22OdeCollider *collider)
 {
     self->lpVtbl = &s_rigid_body_base_vtable;
     self->object_id = g_phys_state_1;
@@ -197,7 +197,7 @@ u8 K22_THISCALL CPhysicsOde_BindEntityAndInitPhysicsBodyState(
     f32 damping,
     u32 hull_type)
 {
-    K22OdeCollider *collider = CPhysicsOde_FindColliderByEntityId(self->entity_id);
+    OdeRigidbodyCoreK22OdeCollider *collider = CPhysicsOde_FindColliderByEntityId(self->entity_id);
     K22Vec3f zero_vel;
 
     if (ensure_collider_entity(collider) == NULL) {
@@ -237,15 +237,15 @@ void CPhysicsOde_ResolveDynamicBodyPenetrations(f32 delta_time)
                 CPhysicsOde_RestitutePenetratingRigidBody(body, delta_time);
                 CPhysicsOde_ClampPhysicsBodyMaxVelocities(body);
                 if (CPhysicsOde_ClampPhysicsBodyWithinWorldBounds(body, 1U) == 0U) {
-                    const K22OdeCollider *collider =
-                        (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+                    const OdeRigidbodyCoreK22OdeCollider *collider =
+                        (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
                     K22PhysicsGeom *geom = select_collider_geom(collider);
                     geom->lpVtbl->set_position(geom, &body->prev_pos);
                     CPhysicsOde_ClampPhysicsBodyWithinWorldBounds(body, 0U);
                 }
             }
             CPhysicsOde_SyncProxyColliderTransform(
-                (K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body));
+                (OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body));
         }
         cursor += 1;
     }
@@ -273,7 +273,7 @@ void CPhysicsOde_UnregisterEntityRigidBody(K22PhysicsEntity *entity)
             entity->phys_body_id = 0U;
 
             if (body->lpVtbl->get_body_kind(body) != K22_PHYS_BODY_KIND_WATER) {
-                K22OdeCollider *collider = (K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+                OdeRigidbodyCoreK22OdeCollider *collider = (OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
                 K22PhysicsGeom *geom;
                 if (collider == NULL) {
                     return;
@@ -297,14 +297,14 @@ void K22_THISCALL CPhysicsOde_TransformWorldPointToEntityLocal(
     K22Vec3f *out_local,
     const K22Vec3f *world_pos)
 {
-    ENTITY *entity_pan = ensure_collider_entity(self->collider);
+    AcknexTypesENTITY *entity_pan = ensure_collider_entity(self->collider);
     f32 pan_deg = (f32)entity_pan->pan / ACKNEX_FIXED_SCALE_F;
-    ENTITY *entity_tilt = ensure_collider_entity(self->collider);
+    AcknexTypesENTITY *entity_tilt = ensure_collider_entity(self->collider);
     f32 tilt_deg = (f32)entity_tilt->tilt / ACKNEX_FIXED_SCALE_F;
-    ENTITY *entity_roll = ensure_collider_entity(self->collider);
+    AcknexTypesENTITY *entity_roll = ensure_collider_entity(self->collider);
     f32 roll_deg = (f32)entity_roll->roll / ACKNEX_FIXED_SCALE_F;
-    K22TaggedMat3x3 rot_mat;
-    ENTITY *entity_origin;
+    OdeRigidbodyCoreK22TaggedMat3x3 rot_mat;
+    AcknexTypesENTITY *entity_origin;
     f32 origin_x;
     f32 origin_y;
     f32 origin_z;
@@ -406,7 +406,7 @@ void CPhysicsOde_StepOdeWorldAndSyncRigidBodies(f32 delta_time)
     for (i = 0; i < body_count; ++i) {
         K22PhysicsBody *body = get_rigid_body_begin()[i];
         if (body->lpVtbl->get_body_kind(body) == K22_PHYS_BODY_KIND_RIGID) {
-            const K22OdeCollider *collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+            const OdeRigidbodyCoreK22OdeCollider *collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
             K22PhysicsGeom *geom = select_collider_geom(collider);
             K22Vec3f pos;
             void *ode_body;
@@ -431,7 +431,7 @@ void CPhysicsOde_StepOdeWorldAndSyncRigidBodies(f32 delta_time)
         }
         body = get_rigid_body_begin()[idx];
         if (body->lpVtbl->get_body_kind(body) == K22_PHYS_BODY_KIND_RIGID) {
-            const K22OdeCollider *collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+            const OdeRigidbodyCoreK22OdeCollider *collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
             void *ode_geom = collider->primary_geom->lpVtbl->get_ode_geom(collider->primary_geom);
             const f32 *rot = mw_proc_005850e0(ode_geom);
             const f32 *pos = mw_proc_005850d0(ode_geom);
@@ -679,7 +679,7 @@ void CPhysicsOde_TickPhysicsAndWaterSimulation(f32 delta_time)
 void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_time)
 {
     K22Aabb world_bbox;
-    const K22OdeCollider *collider;
+    const OdeRigidbodyCoreK22OdeCollider *collider;
     K22PhysicsGeom *geom;
     K22Vec3f cur_pos;
     f32 radius;
@@ -700,11 +700,11 @@ void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_t
     world_bbox.max.z = K22_PHYS_WORLD_BBOX_INIT_NEG;
     CCollisionBsp_GetWorldBspBoundingBox(&world_bbox);
 
-    collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+    collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
     geom = select_collider_geom(collider);
     geom->lpVtbl->get_position(geom, &cur_pos);
 
-    collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+    collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
     geom = select_collider_geom(collider);
     radius = geom->lpVtbl->get_bounding_radius(geom);
 
@@ -724,7 +724,7 @@ void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_t
         zero_vel.z = 0.0f;
         body->lpVtbl->set_angular_vel(body, &zero_vel);
 
-        collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+        collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
         geom = select_collider_geom(collider);
         geom->lpVtbl->set_position(geom, &body->prev_pos);
         return;
@@ -738,8 +738,8 @@ void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_t
     move_sq = delta_x * delta_x + delta_y * delta_y + delta_z * delta_z;
 
     if (move_sq > check_dist_sq) {
-        K22CTraceQuery trace_query;
-        K22OdeCollider *trace_collider;
+        OdeRigidbodyOpsK22CTraceQuery trace_query;
+        OdeRigidbodyCoreK22OdeCollider *trace_collider;
         f32 hit_dist;
         f32 step_dist;
         K22Vec3f new_pos;
@@ -759,7 +759,7 @@ void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_t
         trace_query.start_pos = body->prev_pos;
         trace_query.end_pos = cur_pos;
 
-        trace_collider = (K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+        trace_collider = (OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
         trace_query.ignore_entity = ensure_collider_entity(trace_collider);
         trace_query.trace_mode_flags = K22_PHYS_TRACE_QUERY_FLAGS;
         CCollisionBsp_InitCTraceQueryFlagsAndBounds(&trace_query);
@@ -786,7 +786,7 @@ void CPhysicsOde_RestitutePenetratingRigidBody(K22PhysicsBody *body, f32 delta_t
             new_pos.y = trace_query.start_pos.y + trace_query.hit_dir.y * step_dist;
             new_pos.z = trace_query.start_pos.z + trace_query.hit_dir.z * step_dist;
             if (step_dist != 0.0f) {
-                collider = (const K22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
+                collider = (const OdeRigidbodyCoreK22OdeCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
                 geom = select_collider_geom(collider);
                 geom->lpVtbl->set_position(geom, &new_pos);
             }
@@ -800,7 +800,7 @@ void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction54(
     void *out_mass,
     void *out_inertia)
 {
-    const K22OdeCollider *collider = CPhysicsOde_FindColliderByEntityId(self->entity_id);
+    const OdeRigidbodyCoreK22OdeCollider *collider = CPhysicsOde_FindColliderByEntityId(self->entity_id);
     K22PhysicsGeom *geom = select_collider_geom(collider);
     const K22Vec3f *com_offset = geom->lpVtbl->get_center_of_mass(geom);
 

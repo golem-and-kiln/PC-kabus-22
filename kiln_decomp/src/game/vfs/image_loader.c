@@ -882,7 +882,7 @@ u8 *CAssetLoader_LoadImageBufferFromPcxBmpTgaDds(
 
 /* Loads an image file (with single-file caching) and copies a full or cropped region into bmap. */
 void CAssetLoader_LoadBmapRegionFromImageFile(
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     const char *filename,
     s32 src_x,
     s32 src_y,

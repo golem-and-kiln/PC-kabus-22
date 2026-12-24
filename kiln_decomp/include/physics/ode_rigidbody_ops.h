@@ -8,8 +8,7 @@
 #include "physics/ode_rigidbody_core.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
+#include "types/win32_compat.h"
 #define K22_PHYS_IMPULSE_TIME_DIV        16.0f
 #define K22_PHYS_IMPULSE_MS_SCALE        1000.0f
 #define K22_PHYS_PTR_VEC_MAX_LEN         0x3FFFFFFFU
@@ -33,7 +32,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22PhysicsEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x10];
     u32    phys_body_id;
 } K22PhysicsEntity;
@@ -54,9 +53,9 @@ typedef struct K22OdeBodyVelState {
     K22Vec3f angular_vel;
 } K22OdeBodyVelState;
 
-typedef struct K22CTraceQuery {
+typedef struct OdeRigidbodyOpsK22CTraceQuery {
     u32             trace_flags_00;
-    K22OdeCollider *hit_collider;
+    OdeRigidbodyCoreK22OdeCollider *hit_collider;
     u32             hit_entity_handle_08;
     u8              hit_byte_0c;
     u8              pad_0x0d[3];
@@ -69,7 +68,7 @@ typedef struct K22CTraceQuery {
     K22Vec3f        start_pos;
     K22Vec3f        end_pos;
     u32             trace_mode_flags;
-    ENTITY         *ignore_entity;
+    AcknexTypesENTITY         *ignore_entity;
     u8              pad_0x8c[0x23];
     u8              move_step_enabled;
     u8              use_cached_pvs;
@@ -81,7 +80,7 @@ typedef struct K22CTraceQuery {
     u8              pad_0xcc[0x64];
     u8              extra_pass_disabled;
     u8              pad_0x131[3];
-} K22CTraceQuery;
+} OdeRigidbodyOpsK22CTraceQuery;
 
 #pragma pack(pop)
 
@@ -89,18 +88,18 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22PhysicsEntity, phys_body_id) == 0x268, "K22Phy
 K22_ASSERT_X86_LAYOUT(sizeof(K22PtrVector) == 0x10, "K22PtrVector must be 16 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22Vertex44) == 0x2C, "K22Vertex44 must be 44 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22OdeBodyVelState) == 0x18, "K22OdeBodyVelState must be 24 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, hit_collider) == 0x04, "K22CTraceQuery.hit_collider mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, trace_dist_init) == 0x10, "K22CTraceQuery.trace_dist_init mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, box_extents) == 0x20, "K22CTraceQuery.box_extents mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, has_hit) == 0x44, "K22CTraceQuery.has_hit mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, start_pos) == 0x6C, "K22CTraceQuery.start_pos mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, end_pos) == 0x78, "K22CTraceQuery.end_pos mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, trace_mode_flags) == 0x84, "K22CTraceQuery.trace_mode_flags mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, ignore_entity) == 0x88, "K22CTraceQuery.ignore_entity mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, collision_group) == 0xBC, "K22CTraceQuery.collision_group mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, hit_dir) == 0xC0, "K22CTraceQuery.hit_dir mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CTraceQuery, extra_pass_disabled) == 0x130, "K22CTraceQuery.extra_pass_disabled mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22CTraceQuery) == 0x134, "K22CTraceQuery must be 308 bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, hit_collider) == 0x04, "K22CTraceQuery.hit_collider mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, trace_dist_init) == 0x10, "K22CTraceQuery.trace_dist_init mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, box_extents) == 0x20, "K22CTraceQuery.box_extents mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, has_hit) == 0x44, "K22CTraceQuery.has_hit mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, start_pos) == 0x6C, "K22CTraceQuery.start_pos mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, end_pos) == 0x78, "K22CTraceQuery.end_pos mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, trace_mode_flags) == 0x84, "K22CTraceQuery.trace_mode_flags mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, ignore_entity) == 0x88, "K22CTraceQuery.ignore_entity mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, collision_group) == 0xBC, "K22CTraceQuery.collision_group mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, hit_dir) == 0xC0, "K22CTraceQuery.hit_dir mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeRigidbodyOpsK22CTraceQuery, extra_pass_disabled) == 0x130, "K22CTraceQuery.extra_pass_disabled mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeRigidbodyOpsK22CTraceQuery) == 0x134, "K22CTraceQuery must be 308 bytes");
 
 /* Shared engine globals present in symbol_addrs.txt */
 extern u32 g_level_render_ready;
@@ -133,16 +132,16 @@ void          *crt_proc_005bb0e3(
     u32 *out_thread_id);
 
 /* Cross-module engine prototypes verified in symbol_addrs.txt */
-ENTITY        *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY        *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 void           Acknex_Matrix3x3TransformVector(K22Vec3f *out_vec, const K22Mat3x3 *mat, const K22Vec3f *in_vec);
 void           Acknex_PhSelectgroupImpl(u32 group_mask);
 void           CMath_EulerAnglesToMatrix3x3(K22Mat3x3 *out_mat, f32 pan_deg, f32 tilt_deg, f32 roll_deg);
 void           CMath_EulerAnglesToOdeMatrix3(K22Mat4x3 *out_mat, f32 pan_deg, f32 tilt_deg, f32 roll_deg);
-K22TaggedMat3x3 *CMath_Matrix3x3TransposeInPlace(K22TaggedMat3x3 *mat);
+OdeRigidbodyCoreK22TaggedMat3x3 *CMath_Matrix3x3TransposeInPlace(OdeRigidbodyCoreK22TaggedMat3x3 *mat);
 u32           *CCollisionBsp_UninitializedCopyDwordVectorRange(const u32 *first, const u32 *last, u32 *dst);
 void           CCollisionBsp_GetWorldBspBoundingBox(K22Aabb *out_bbox);
-void K22_THISCALL CCollisionBsp_InitCTraceQueryFlagsAndBounds(K22CTraceQuery *query);
-f32            CCollisionBsp_ExecuteNewCTraceCollisionQuery(K22CTraceQuery *query);
+void K22_THISCALL CCollisionBsp_InitCTraceQueryFlagsAndBounds(OdeRigidbodyOpsK22CTraceQuery *query);
+f32            CCollisionBsp_ExecuteNewCTraceCollisionQuery(OdeRigidbodyOpsK22CTraceQuery *query);
 void           CCollisionBsp_ReleaseGlobalBspColliders(void);
 void           CCollisionBsp_BuildBspWorldCollisionMeshes(void *level_data);
 void K22_THISCALL CCollisionBsp_SyncColliderBodyAndCollisionCategory(K22PhysicsGeom *geom, void *body);
@@ -151,8 +150,8 @@ u8   K22_THISCALL CPhysicsOde_ClampPhysicsBodyWithinWorldBounds(K22PhysicsBody *
 void              CPhysicsOde_SyncAllPhysicsJoints(void);
 void              CPhysicsOde_RemoveJointsForRigidBody(u32 body_id);
 void              CPhysicsOde_DestroyAllPhysicsJoints(void);
-void K22_THISCALL CPhysicsOde_SyncProxyColliderTransform(K22OdeCollider *collider);
-void K22_THISCALL CPhysicsOde_SetEntityCollisionShapeType(K22OdeCollider *collider, u32 shape_type);
+void K22_THISCALL CPhysicsOde_SyncProxyColliderTransform(OdeRigidbodyCoreK22OdeCollider *collider);
+void K22_THISCALL CPhysicsOde_SetEntityCollisionShapeType(OdeRigidbodyCoreK22OdeCollider *collider, u32 shape_type);
 K22PhysicsBody *K22_THISCALL CPhysicsOde_GetScriptTargetByVtbl2C(K22PhysicsGeom *geom);
 void              CPhysicsOde_DetectPhysicsCollisionsAndBuildContactJoints(void);
 void              CPhysicsOde_ThrowContactVectorLengthError(void);
@@ -183,7 +182,7 @@ void K22_THISCALL CPhysicsOde_SyncOdeBodyTransformFromEntity(K22PhysicsGeom *sel
 K22Vec3f *K22_THISCALL CPhysicsOde_DispatchRigidBodyAction1C(K22PhysicsBody *self, K22Vec3f *out_pos);
 K22PhysicsBody *K22_THISCALL CPhysicsOde_ConstructPhysicsRigidBodyObject(
     K22PhysicsBody *self,
-    const K22OdeCollider *collider);
+    const OdeRigidbodyCoreK22OdeCollider *collider);
 u8   K22_THISCALL CPhysicsOde_BindEntityAndInitPhysicsBodyState(
     K22PhysicsBody *self,
     f32 mass,

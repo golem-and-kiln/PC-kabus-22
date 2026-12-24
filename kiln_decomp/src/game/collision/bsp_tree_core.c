@@ -515,10 +515,10 @@ void CBspCollisionTree_InitLevelCollisionTree(void)
 
 u32 K22_FASTCALL CBspCollisionTree_SampleHitSurfaceTextureAndPixel(
     K22WmbLevelData *bsp_data,
-    K22WmbBspNode *leaf_node,
+    WmbLoaderK22WmbBspNode *leaf_node,
     const K22Vec3f *hit_pos)
 {
-    K22WmbSurface *surface;
+    WmbLoaderK22WmbSurface *surface;
     K22WmbTexInfo *last_texinfo;
     K22BspSampledRgb *sampled_rgb;
     s32 surf_idx;
@@ -660,7 +660,7 @@ K22BspTraceResult *CBspCollisionTree_TraceBoxAgainstSingleEntity(
     K22Vec3f local_end;
     K22BspClipPlane *box_planes;
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->base.x, &entity_pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->base.x, &entity_pos);
 
     trace_state = (K22BspTraceGlobalBlock *)(void *)&g_bsp_state_66;
     memset(trace_state, 0, sizeof(K22BspTraceResult));
@@ -701,8 +701,8 @@ K22BspTraceResult *CBspCollisionTree_TraceBoxAgainstSingleEntity(
             K22Vec3f ent_bmin;
             K22Vec3f ent_bmax;
 
-            Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->base.bmin, &ent_bmin);
-            Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->base.bmax, &ent_bmax);
+            Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->base.bmin, &ent_bmin);
+            Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->base.bmax, &ent_bmax);
 
             box_planes = (K22BspClipPlane *)trace_state->box_hull_tree.planes;
             box_planes[0].dist = ent_bmax.x - box_mins->x;
@@ -998,7 +998,7 @@ void K22_FASTCALL CBspCollisionTree_TraceVerticalSectorTreeEntities(
                     CBspCollisionTree *ent_hull;
                     s32 point_contents;
 
-                    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->base.x, &entity_pos);
+                    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->base.x, &entity_pos);
 
                     local_start.x = context->start_pos->x - entity_pos.x;
                     local_start.y = context->start_pos->y - entity_pos.y;

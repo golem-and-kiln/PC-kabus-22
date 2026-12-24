@@ -76,44 +76,44 @@ typedef u32 (*K22VmExtProc1)(s32 p1);
 void    CCScriptVM_CancelTasksByFunction(K22VmScriptFunc *func);
 void    CCScriptVM_PushThreadStackFrame(void);
 u32     CCScriptVM_CancelTasksForObject(void *target_obj, s32 clear_you);
-STRING *CCScriptVM_ExecuteEntityAction(void *net_stream);
+AcknexTypesSTRING *CCScriptVM_ExecuteEntityAction(void *net_stream);
 void    CCScriptVM_ResumeTask(void);
 u32     CCScriptVM_WaitTicks(K22VmScriptFunc *func);
-u32     CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, ENTITY *my_entity, ENTITY *you_entity);
+u32     CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, AcknexTypesENTITY *my_entity, AcknexTypesENTITY *you_entity);
 u32     CCScriptVM_ExecuteFunction(u32 func_ptr);
 void    CCScriptVM_UpdateScheduler(void);
 s32     CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func);
 
 /* Cross-module engine prototypes */
-STRING     *Acknex_FindScriptStringById(u32 id);
+AcknexTypesSTRING     *Acknex_FindScriptStringById(u32 id);
 const char *CWorldEntityMgr_ReadNetBufferString(void *net_stream);
-void        Acknex_SetStringValue(STRING *str_obj, const char *text);
+void        Acknex_SetStringValue(AcknexTypesSTRING *str_obj, const char *text);
 u32         Acknex_WaitOrWaitt(
     K22VmScriptFunc  *func,
     K22VmInstruction *resume_ip,
     K22VmInstruction *prev_ip,
     s32               wait_ticks,
-    ENTITY           *my_entity,
-    ENTITY           *you_entity,
+    AcknexTypesENTITY           *my_entity,
+    AcknexTypesENTITY           *you_entity,
     var               param1,
     var               param2,
     var               param3,
     var               param4
 );
-s32         CAudioMgr_EntPlayloopOrEntPlaysound(ENTITY *entity, SOUND *sound, var volume_or_range, s32 loop_flag);
+s32         CAudioMgr_EntPlayloopOrEntPlaysound(AcknexTypesENTITY *entity, AcknexTypesSOUND *sound, var volume_or_range, s32 loop_flag);
 s32         Acknex_SndTuneImpl(s32 handle, var volume, var balance, s32 unused_zero);
 void        Acknex_VideoSetOrVideoSwitch(var mode, var depth, var screen, s32 unused_a, s32 unused_b);
 u32         Acknex_ProcessPendingLevelAndSaveCommands(void);
 s32         Acknex_FileDispatch_FileCpy(const char *base_name, var slot_num, s32 check_mode, const char *default_ext);
 char       *Acknex_Thunk_strncpy(const char *src_name);
-void        Acknex_BmapForScreenImpl(BMAP *bmap, s32 pos_x, s32 pos_y);
-ENTITY     *Acknex_EntCreateOrEntCreatelocal(const char *filename, const VECTOR *pos, void *action_fn, s32 local_flag);
-var         Acknex_EntMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_dist);
-var         Acknex_EntMorphOrEntMorphskin(const char *filename, ENTITY *entity, s32 morph_flag);
-void        Acknex_EffectOrEffectLocal(void *effect_fn, s32 count, const VECTOR *pos, const VECTOR *vel, s32 local_flag);
-var         Acknex_ScanEntityOrScanPath(const VECTOR *pos, const ANGLE *ang, const VECTOR *cone, s32 scan_mode);
-var         Acknex_TraceImpl(const VECTOR *from_pos, const VECTOR *to_pos);
-var         CWorldEntityMgr_CheckPointContents(ENTITY *entity, const VECTOR *pos);
+void        Acknex_BmapForScreenImpl(AcknexTypesBMAP *bmap, s32 pos_x, s32 pos_y);
+AcknexTypesENTITY     *Acknex_EntCreateOrEntCreatelocal(const char *filename, const AcknexTypesVECTOR *pos, void *action_fn, s32 local_flag);
+var         Acknex_EntMoveImpl(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *rel_dist, const AcknexTypesVECTOR *abs_dist);
+var         Acknex_EntMorphOrEntMorphskin(const char *filename, AcknexTypesENTITY *entity, s32 morph_flag);
+void        Acknex_EffectOrEffectLocal(void *effect_fn, s32 count, const AcknexTypesVECTOR *pos, const AcknexTypesVECTOR *vel, s32 local_flag);
+var         Acknex_ScanEntityOrScanPath(const AcknexTypesVECTOR *pos, const AcknexTypesANGLE *ang, const AcknexTypesVECTOR *cone, s32 scan_mode);
+var         Acknex_TraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos);
+var         CWorldEntityMgr_CheckPointContents(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *pos);
 void        Acknex_SendSkillImpl(var *skill_ptr, s32 flags);
 
 #endif /* K22_SCRIPT_VM_SCHEDULER_H */

@@ -383,7 +383,7 @@ u32 Acknex_BlitDecodedVideoFrameToTexture(
     K22IMediaSample *sample)
 {
     u8 *sample_buf = NULL;
-    K22D3dLockedRect locked_rect;
+    UiPanelsTextK22D3dLockedRect locked_rect;
     u32 copy_height;
     u32 copy_width;
     u8 *src_row;
@@ -591,9 +591,9 @@ void Acknex_RenderPanel(K22Panel *panel)
     }
 
     if (((u32)panel->base.flags & K22_PANEL_VISIBLE_FLAG) != 0U && panel->base.bmap != NULL) {
-        COLOR panel_color;
+        AcknexTypesCOLOR panel_color;
         u32 alpha_mask;
-        BMAP *bmap = panel->base.bmap;
+        AcknexTypesBMAP *bmap = panel->base.bmap;
 
         panel_color.blue = panel->base.blue;
         panel_color.green = panel->base.green;
@@ -623,7 +623,7 @@ void Acknex_RenderPanel(K22Panel *panel)
 /* Draws all button elements on a panel according to their current interaction state. */
 void Acknex_RenderPanelButtons(K22Panel *panel)
 {
-    COLOR panel_color;
+    AcknexTypesCOLOR panel_color;
     u32 alpha_mask;
     K22PanelButton *button;
 
@@ -633,7 +633,7 @@ void Acknex_RenderPanelButtons(K22Panel *panel)
     alpha_mask = Acknex_ComputePanelAlphaMask(panel->base.alpha, &panel_color);
 
     for (button = panel->buttons; button != NULL; button = button->next) {
-        BMAP *bmap = button->bmap_off;
+        AcknexTypesBMAP *bmap = button->bmap_off;
 
         if (button->state > 0) {
             bmap = button->bmap_on;
@@ -722,7 +722,7 @@ u32 Acknex_DestroySplashWindowHandles(
 /* Renders all digits and bar/needle elements attached to a panel. */
 void Acknex_RenderPanelDigitsAndStrings(K22Panel *panel)
 {
-    COLOR panel_color;
+    AcknexTypesCOLOR panel_color;
     u32 alpha_mask;
     K22PanelDigits *digit;
     K22PanelBar *bar;
@@ -907,7 +907,7 @@ u32 Acknex_WriteConsoleWindowText(
 }
 
 /* Case-insensitively searches a TEXT object's strings array for pattern and selects it. */
-void Acknex_SearchTextObjectString(K22Text *text, const STRING *pattern)
+void Acknex_SearchTextObjectString(K22Text *text, const AcknexTypesSTRING *pattern)
 {
     var index_var;
     const char *needle;
@@ -945,7 +945,7 @@ void Acknex_SearchTextObjectString(K22Text *text, const STRING *pattern)
     cur_index = ACK_FIXED_SCALE;
 
     for (i = 0; i < text->length; i += 1) {
-        STRING *entry = text->strings_array[i];
+        AcknexTypesSTRING *entry = text->strings_array[i];
         if (entry != NULL) {
             if (found_index < 0
                 && entry->chars != NULL

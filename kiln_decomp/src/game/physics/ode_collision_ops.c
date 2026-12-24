@@ -221,10 +221,10 @@ void K22_THISCALL CPhysicsOde_EnqueueSphereTreeNodeForUpdate(
 }
 
 /* Unregisters and frees both the rigid body and collider associated with an entity. */
-void CPhysicsOde_UnregisterPhysicsEntityCollider(ENTITY *entity)
+void CPhysicsOde_UnregisterPhysicsEntityCollider(AcknexTypesENTITY *entity)
 {
     if (*g_ack_enable_polycollision != 0) {
-        K22CollidableEntity *coll_ent = (K22CollidableEntity *)entity;
+        OdeCollisionCoreK22CollidableEntity *coll_ent = (OdeCollisionCoreK22CollidableEntity *)entity;
         K22OdeCollider *removed;
 
         if (coll_ent->phys_body_id != 0U) {

@@ -36,7 +36,7 @@ typedef struct K22WmbMipTexture {
     s32                      reserved_0x50;
     struct K22WmbMipTexture *anim_next;
     s32                      reserved_0x58;
-    MATERIAL                *material;
+    AcknexTypesMATERIAL                *material;
 } K22WmbMipTexture;
 
 #pragma pack(pop)

@@ -81,7 +81,7 @@ s32 CScriptCompiler_ParseStringDeclaration(void)
 {
     const char *symbol_name = (const char *)(uintptr_t)g_ren_state_56;
     char *init_token = CScriptCompiler_ParseRequiredParameter(0);
-    STRING *str_obj;
+    AcknexTypesSTRING *str_obj;
 
     if (init_token == NULL) {
         str_obj = CScriptCompiler_CreateOrRegisterStringSymbol(
@@ -109,7 +109,7 @@ s32 CScriptCompiler_ParseStringDeclaration(void)
 }
 
 /* Parses an inline quoted string literal or resolves an existing STRING symbol reference. */
-STRING *CScriptCompiler_ParseStringLiteralOrReference(void)
+AcknexTypesSTRING *CScriptCompiler_ParseStringLiteralOrReference(void)
 {
     const char *token = (const char *)(uintptr_t)g_ren_state_56;
 
@@ -120,7 +120,7 @@ STRING *CScriptCompiler_ParseStringLiteralOrReference(void)
     if (k22_stricmp(token, "NULL") == 0) {
         return NULL;
     }
-    return (STRING *)Acknex_ResolveSymbolObject(token, WDL_TYPE_STRING, 1);
+    return (AcknexTypesSTRING *)Acknex_ResolveSymbolObject(token, WDL_TYPE_STRING, 1);
 }
 
 /* Parses and type-checks a WDL operand (numeric literal, symbol, or object.member). */
@@ -218,7 +218,7 @@ u32 CScriptCompiler_ParseAndValidateWDLOperand(
 /* Parses and binds the second operand slot of the active bytecode instruction. */
 u32 CScriptCompiler_ParseInstructionSecondOperand(s32 expected_type)
 {
-    K22ScriptInstruction *inst = (K22ScriptInstruction *)(uintptr_t)g_scr_state_76;
+    WdlParserOpsK22ScriptInstruction *inst = (WdlParserOpsK22ScriptInstruction *)(uintptr_t)g_scr_state_76;
     K22WdlOperandDesc *desc = (K22WdlOperandDesc *)(void *)&g_scr_state_42;
 
     desc->member_ptr = &inst->op2_val;
@@ -250,7 +250,7 @@ u32 CScriptCompiler_ParseInstructionSecondOperand(s32 expected_type)
 /* Parses and binds the first operand slot of the active bytecode instruction. */
 u32 CScriptCompiler_ParseInstructionFirstOperand(s32 expected_type)
 {
-    K22ScriptInstruction *inst = (K22ScriptInstruction *)(uintptr_t)g_scr_state_76;
+    WdlParserOpsK22ScriptInstruction *inst = (WdlParserOpsK22ScriptInstruction *)(uintptr_t)g_scr_state_76;
     K22WdlOperandDesc *desc = (K22WdlOperandDesc *)(void *)&g_scr_state_51;
 
     desc->member_ptr = &inst->op1_val;
@@ -282,7 +282,7 @@ u32 CScriptCompiler_ParseInstructionFirstOperand(s32 expected_type)
 /* Parses and binds the third operand slot of the active bytecode instruction. */
 u32 CScriptCompiler_ParseInstructionThirdOperand(s32 expected_type, const char *operand_text)
 {
-    K22ScriptInstruction *inst = (K22ScriptInstruction *)(uintptr_t)g_scr_state_76;
+    WdlParserOpsK22ScriptInstruction *inst = (WdlParserOpsK22ScriptInstruction *)(uintptr_t)g_scr_state_76;
     K22WdlOperandDesc *desc = (K22WdlOperandDesc *)(void *)&g_scr_state_14;
 
     desc->member_ptr = &inst->op3_val;

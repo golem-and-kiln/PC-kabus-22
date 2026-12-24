@@ -21,7 +21,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22SonarEntity {
-    ENTITY  base;
+    AcknexTypesENTITY  base;
     u8      pad_0x258[0x230];
     void   *asset;
 } K22SonarEntity;
@@ -41,12 +41,12 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22AudioSlot, channel_handle) == 0x24, "K22AudioS
 K22_ASSERT_X86_LAYOUT(offsetof(K22AudioSlot, sound_obj) == 0x28, "K22AudioSlot.sound_obj mismatch");
 
 /* Cross-module engine prototypes (verified in symbol_addrs.txt) */
-void Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 u32  CCollisionBsp_ExecuteTraceOrSonarQuery(const K22Vec3f *start_pos, const K22Vec3f *end_pos);
-void Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags);
+void Acknex_StrCatImpl(AcknexTypesSTRING *dst, const char *src, s32 length, s32 flags);
 void CAudioMgr_SndStopallImpl(void);
 s32  CAudioMgr_PlayOrUpdateSoundChannel(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     s32 channel_handle,
     var volume,
     const K22Vec3f *pos,
@@ -57,8 +57,8 @@ s32  CAudioMgr_PlayOrUpdateSoundChannel(
 
 /* Module functions (core/acknex_script_api) */
 f32     AcknexApi_CalculateSquareRootFloat(f32 value);
-var     AcknexApi_Sonar(ENTITY *entity, var height);
-STRING *AcknexApi_StrForNum(STRING *str_obj, var value);
+var     AcknexApi_Sonar(AcknexTypesENTITY *entity, var height);
+AcknexTypesSTRING *AcknexApi_StrForNum(AcknexTypesSTRING *str_obj, var value);
 u32     AcknexApi_SndStopall(u32 mode_flags);
 
 #endif /* K22_CORE_ACKNEX_SCRIPT_API_H */

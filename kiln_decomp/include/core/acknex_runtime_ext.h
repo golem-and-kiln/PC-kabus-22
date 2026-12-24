@@ -49,7 +49,7 @@ typedef struct K22ExtMacroNode {
 } K22ExtMacroNode;
 
 typedef struct K22ExtVmScriptFunc {
-    C_LINK  link;
+    AcknexTypesC_LINK  link;
     void   *entry_ip;
     void   *target_ptr;
     u32     reserved_14;
@@ -64,13 +64,13 @@ typedef struct K22ExtVmThread {
     s32                    wait_ticks;
     void                  *resume_ip;
     void                  *prev_ip;
-    ENTITY                *my_entity;
-    ENTITY                *you_entity;
+    AcknexTypesENTITY                *my_entity;
+    AcknexTypesENTITY                *you_entity;
     var                    call_param1;
     var                    call_param2;
     var                    call_param3;
     var                    call_param4;
-    VECTOR                 locals[1];
+    AcknexTypesVECTOR                 locals[1];
 } K22ExtVmThread;
 
 #pragma pack(pop)
@@ -134,14 +134,14 @@ u32                 Acknex_WaitOrWaitt(
     void               *resume_ip,
     void               *prev_ip,
     s32                 wait_ticks,
-    ENTITY             *my_entity,
-    ENTITY             *you_entity,
+    AcknexTypesENTITY             *my_entity,
+    AcknexTypesENTITY             *you_entity,
     var                 param1,
     var                 param2,
     var                 param3,
     var                 param4
 );
-u32                 Acknex_VecRotateImpl(VECTOR *vec, const ANGLE *ang);
+u32                 Acknex_VecRotateImpl(AcknexTypesVECTOR *vec, const AcknexTypesANGLE *ang);
 s32                 Acknex_RegisterBuiltinEngineSkillSymbols(void);
 
 #endif /* K22_CORE_ACKNEX_RUNTIME_EXT_H */

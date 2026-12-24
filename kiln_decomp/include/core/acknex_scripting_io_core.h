@@ -58,7 +58,7 @@ void crt_CxxThrowException_8(void *exception_object, const void *throw_info);
 
 /* Module functions (core/acknex_scripting_io_core) */
 void        Acknex_DestructBaseComObject(K22BaseComObject *self);
-char       *Acknex_ExecImpl(const STRING *str_obj);
+char       *Acknex_ExecImpl(const AcknexTypesSTRING *str_obj);
 void        Acknex_CatchInsertStruct20Vector(void *allocated_buf);
 void        Acknex_ClearInputCaptureState(void);
 f32         Acknex_VarToFloat(var fixed_val);
@@ -70,10 +70,10 @@ void        Acknex_FlushKeyboardRingBuffer(void);
 const char *Acknex_LookupTypeDescriptor(s32 type_id);
 void        Acknex_SetScriptParserCallbacks(void);
 void        Acknex_SetKeyboardRingBufferEnabled(s32 enabled);
-STRING     *Acknex_FindScriptStringById(u32 handle_id);
+AcknexTypesSTRING     *Acknex_FindScriptStringById(u32 handle_id);
 K22View    *Acknex_FindScriptStructureById(u32 handle_id);
 s32         Acknex_ReadInkeyCharFromBuffer(void);
-K22Vec3f   *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const VECTOR *in_vec);
+K22Vec3f   *Acknex_VarVectorToFloatVector(K22Vec3f *out_vec, const AcknexTypesVECTOR *in_vec);
 void        Acknex_SetLastErrorString(const char *msg);
 
 #endif /* K22_CORE_ACKNEX_SCRIPTING_IO_CORE_H */

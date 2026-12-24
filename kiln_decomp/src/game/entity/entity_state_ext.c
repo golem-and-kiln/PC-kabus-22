@@ -36,7 +36,7 @@ void CWorldEntityMgr_ResetWorldRenderState(void)
     planes[0].far_flag = 0U;
 }
 
-ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle)
+AcknexTypesENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle)
 {
     u32 handle_bits = (u32)entity_handle;
     u32 tag;
@@ -54,10 +54,10 @@ ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle)
     index = handle_bits & K22_ENTITY_ID_INDEX_MASK;
     if (tag == K22_HANDLE_TAG_PARTICLE_OR_NODE) {
         u8 *pool_base = (u8 *)(uintptr_t)g_ent_state_83;
-        return (ENTITY *)(pool_base + index * g_ent_state_85);
+        return (AcknexTypesENTITY *)(pool_base + index * g_ent_state_85);
     }
     if (tag == K22_HANDLE_TAG_LOCAL_ENTITY) {
-        ENTITY **local_table = (ENTITY **)(uintptr_t)g_ent_state_86;
+        AcknexTypesENTITY **local_table = (AcknexTypesENTITY **)(uintptr_t)g_ent_state_86;
         return local_table[index];
     }
     if (tag == K22_HANDLE_TAG_LAYER_ENTITY) {
@@ -138,9 +138,9 @@ void CWorldEntityMgr_SetActiveView(K22View *view)
     g_ren_state_549 = (u32)ambient_int;
 }
 
-void CWorldEntityMgr_MedianOfThree64(K22Record64 *first, K22Record64 *mid, K22Record64 *last, K22Record64Pred pred)
+void CWorldEntityMgr_MedianOfThree64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last, K22Record64Pred pred)
 {
-    K22Record64 swap_buf;
+    EntityStateOpsK22Record64 swap_buf;
 
     if (pred(mid, first) != 0U) {
         CWorldEntityMgr_CopyElement64(&swap_buf, mid);
@@ -206,8 +206,8 @@ void CWorldEntityMgr_AttachEntityToParent(K22VmEntityFull *entity, K22VmEntityFu
     }
 
     entity->parent_entity = &parent->base;
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)&entity->base.x, &entity->world_pos_f);
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)&entity->base.pan, &entity->world_angles_f);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)&entity->base.x, &entity->world_pos_f);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)&entity->base.pan, &entity->world_angles_f);
     Acknex_BuildRotationMatrix3x3FromEulerDeg(&parent->world_angles_f, &parent_rot);
     CBspCollisionTree_TransformVectorByMatrix3x3(&entity->world_pos_f, &parent_rot, &entity->world_pos_f);
 
@@ -222,7 +222,7 @@ void CWorldEntityMgr_AttachEntityToParent(K22VmEntityFull *entity, K22VmEntityFu
     CMath_GenerateRandomVector(&entity->world_angles_f, &entity->base.pan);
 }
 
-var CWorldEntityMgr_CheckPointContents(ENTITY *entity, const VECTOR *pos)
+var CWorldEntityMgr_CheckPointContents(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *pos)
 {
     void *hull_tree;
     K22Vec3f pos_f;
@@ -265,7 +265,7 @@ var CWorldEntityMgr_CheckPointContents(ENTITY *entity, const VECTOR *pos)
     return K22_POINT_CONTENT_DEFAULT;
 }
 
-void CWorldEntityMgr_HeapSiftDown(K22Record64 *heap, s32 hole_idx, s32 bottom_idx, K22Record64 item, K22Record64Pred pred)
+void CWorldEntityMgr_HeapSiftDown(EntityStateOpsK22Record64 *heap, s32 hole_idx, s32 bottom_idx, EntityStateOpsK22Record64 item, K22Record64Pred pred)
 {
     s32 top_idx = hole_idx;
     s32 child_idx = hole_idx * 2 + 2;
@@ -290,13 +290,13 @@ void CWorldEntityMgr_HeapSiftDown(K22Record64 *heap, s32 hole_idx, s32 bottom_id
     CWorldEntityMgr_HeapSiftUp(heap, hole_idx, top_idx, item, pred);
 }
 
-void CWorldEntityMgr_LinkEntity(ENTITY *entity)
+void CWorldEntityMgr_LinkEntity(AcknexTypesENTITY *entity)
 {
     K22VmEntityFull *vm_entity = (K22VmEntityFull *)entity;
     K22AreaNode *area_node;
-    K22BspLinkNode *head;
+    EntityStateOpsK22BspLinkNode *head;
 
-    if (entity == (ENTITY *)(uintptr_t)g_bsp_state_13) {
+    if (entity == (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_13) {
         return;
     }
 
@@ -400,7 +400,7 @@ void CWorldEntityMgr_UpdateEntityAmbientJitter(void)
     }
 }
 
-void CWorldEntityMgr_MedianOfMedians64(K22Record64 *first, K22Record64 *mid, K22Record64 *last, K22Record64Pred pred)
+void CWorldEntityMgr_MedianOfMedians64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last, K22Record64Pred pred)
 {
     ptrdiff_t count = last - first;
 
@@ -464,7 +464,7 @@ void CWorldEntityMgr_SyncEntityAssetAndStateChanges(K22VmEntityFull *entity, s32
     }
 
     if (entity->base.material == NULL) {
-        entity->base.material = (MATERIAL *)(uintptr_t)CWorldEntityMgr_GetEntityRenderTechnique(entity);
+        entity->base.material = (AcknexTypesMATERIAL *)(uintptr_t)CWorldEntityMgr_GetEntityRenderTechnique(entity);
     }
 
     saved_entity = g_bsp_state_4;

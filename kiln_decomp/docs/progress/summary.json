@@ -4,7 +4,7 @@
  "platform": "pc",
  "mode": "semantic",
  "verify": "Semantic C99 + Clang Verify",
- "generated": "2026-12-13",
+ "generated": "2026-12-24",
  "measures": {
   "complete_code": 418134,
   "complete_code_percent": 100.0,
@@ -21,6 +21,8 @@
   "named_code": 0,
   "named_functions": 5841,
   "oracle_verified_functions": 1585,
+  "oracle_shadow_functions": 1585,
+  "oracle_trace_only_functions": 0,
   "oracle_shadow_calls": 0,
   "oracle_shadow_mismatches": 0,
   "shadow_verified": false,
@@ -84,7 +86,7 @@
  "authored_c": {
   "files": 121,
   "sdk_files": 0,
-  "lines": 67205,
+  "lines": 67209,
   "functions": 1585,
   "code_bytes": 418134,
   "clean_files": 121,
@@ -93,18 +95,20 @@
   "unresolved_extern_unique": 0,
   "unresolved_externs_sample": [],
   "lint_findings": 0,
-  "lint_by_rule": {}
+  "lint_by_rule": {},
+  "nul_corrupt_files": 0,
+  "nul_corrupt_sample": []
  },
  "readability": {
-  "total_structs": 975,
-  "recovered_structs": 975,
-  "total_fields": 7418,
-  "named_fields": 7418,
+  "total_structs": 1019,
+  "recovered_structs": 1019,
+  "total_fields": 7524,
+  "named_fields": 7524,
   "unnamed_fields": 0,
   "todo_fields": 0,
   "padding_fields": 6,
-  "field_uses": 22173,
-  "named_field_uses": 22173,
+  "field_uses": 22162,
+  "named_field_uses": 22162,
   "bit_ops": 0,
   "named_bit_ops": 0,
   "fn_ptr_casts": 2,
@@ -119,6 +123,7 @@
   "raw_float_constants": 0,
   "local_declarations": 0,
   "local_declarations_in_headers": 0,
+  "local_volatile": 0,
   "total_globals": 2028,
   "named_globals": 2028
  },
@@ -134,11 +139,32 @@
   "max_file_lines": 1398,
   "c_file_count": 121,
   "export_ready": true,
-  "export_dir": "<path/to/kabus-22-decomp>",
+  "export_dir": "exports/kabus-22-decomp",
   "hex_globals_sample": [],
   "shadow_calls": 0,
   "shadow_mismatches": 0,
   "shadow_verified": false
+ },
+ "standards": {
+  "version": "2026-12-24.1",
+  "refuse_total": 0,
+  "refuse_by_rule": {},
+  "flag_total": 9277,
+  "flag_by_rule": {
+   "todo_fields": 0,
+   "trace_only_overrides": 0,
+   "untagged_provenance": 7869,
+   "local_volatile": 0,
+   "raw_case_labels": 11,
+   "plain_pointer_casts": 1397,
+   "partial_files": 0
+  },
+  "exceptions_applied": 0,
+  "provenance": {
+   "tagged_symbols": 0,
+   "untagged_named_symbols": 7869,
+   "by_source": {}
+  }
  },
  "units": [
   {

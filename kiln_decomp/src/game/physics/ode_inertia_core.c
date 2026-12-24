@@ -19,7 +19,7 @@ s32 K22_THISCALL CPhysicsOde_GetVertex44VectorSize(const K22InertiaVertex44Vec *
 }
 
 /* Returns the element count of an 88-byte polyhedron inertia cache vector. */
-s32 K22_THISCALL CPhysicsOde_GetPolyhedronPropsVectorSize(const K22InertiaCacheVec *self)
+s32 K22_THISCALL CPhysicsOde_GetPolyhedronPropsVectorSize(const OdeInertiaCoreK22InertiaCacheVec *self)
 {
     if (self->first == NULL) {
         return 0;
@@ -76,9 +76,9 @@ void CPhysicsOde_FillVertex44Range(
 
 /* Fills [first, last) with copies of fill_val for 88-byte inertia cache entries. */
 void CPhysicsOde_FillPolyhedronPropsVectorRange(
-    K22InertiaCacheEntry *first,
-    K22InertiaCacheEntry *last,
-    const K22InertiaCacheEntry *fill_val)
+    OdeInertiaCoreK22InertiaCacheEntry *first,
+    OdeInertiaCoreK22InertiaCacheEntry *last,
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val)
 {
     while (first != last) {
         *first = *fill_val;
@@ -113,9 +113,9 @@ void CPhysicsOde_CopyBackwardVertex44Range(
 
 /* Copies [first, last) backward to dst_end for 88-byte inertia cache entries. */
 void CPhysicsOde_CopyBackwardPolyhedronPropsVectorRange(
-    const K22InertiaCacheEntry *first,
-    const K22InertiaCacheEntry *last,
-    K22InertiaCacheEntry *dst_end)
+    const OdeInertiaCoreK22InertiaCacheEntry *first,
+    const OdeInertiaCoreK22InertiaCacheEntry *last,
+    OdeInertiaCoreK22InertiaCacheEntry *dst_end)
 {
     while (first != last) {
         last -= 1;
@@ -171,16 +171,16 @@ void K22_THISCALL CPhysicsOde_DestroyPolyhedronMassVectors(K22PolyhedronMeshData
 }
 
 /* Erases [first, last) from an 88-byte inertia cache vector and stores first in *out_iter. */
-K22InertiaCacheEntry **K22_THISCALL CPhysicsOde_EraseInertiaCache88Range(
-    K22InertiaCacheVec *self,
-    K22InertiaCacheEntry **out_iter,
-    K22InertiaCacheEntry *first,
-    K22InertiaCacheEntry *last)
+OdeInertiaCoreK22InertiaCacheEntry **K22_THISCALL CPhysicsOde_EraseInertiaCache88Range(
+    OdeInertiaCoreK22InertiaCacheVec *self,
+    OdeInertiaCoreK22InertiaCacheEntry **out_iter,
+    OdeInertiaCoreK22InertiaCacheEntry *first,
+    OdeInertiaCoreK22InertiaCacheEntry *last)
 {
     if (first != last) {
-        K22InertiaCacheEntry *src = last;
-        K22InertiaCacheEntry *dst = first;
-        K22InertiaCacheEntry *end = self->last;
+        OdeInertiaCoreK22InertiaCacheEntry *src = last;
+        OdeInertiaCoreK22InertiaCacheEntry *dst = first;
+        OdeInertiaCoreK22InertiaCacheEntry *end = self->last;
 
         while (src != end) {
             *dst = *src;
@@ -218,9 +218,9 @@ K22PolyFace56 **K22_THISCALL CPhysicsOde_ErasePolyhedronFacesRange(
 
 /* Initializes count uninitialized 88-byte inertia cache entries at dst from fill_val. */
 void CPhysicsOde_FillInertiaCache88Range(
-    K22InertiaCacheEntry *dst,
+    OdeInertiaCoreK22InertiaCacheEntry *dst,
     u32 count,
-    const K22InertiaCacheEntry *fill_val)
+    const OdeInertiaCoreK22InertiaCacheEntry *fill_val)
 {
     while (count != 0U) {
         if (dst != NULL) {

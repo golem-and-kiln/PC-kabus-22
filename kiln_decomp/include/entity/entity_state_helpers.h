@@ -85,11 +85,11 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22MeshRenderFlags, flags) == 0x20, "K22MeshRende
 /* Module functions */
 void        CWorldEntityMgr_SnapshotEntityState(K22VmEntityFull *entity);
 void        CWorldEntityMgr_BroadcastSessionJoined(void);
-K22Pair64  *CWorldEntityMgr_RasterizeSoftwareSpanOrLightmapBlock(K22Pair64 *out_pair, K22Record64 *first, K22Record64 *last, K22Record64Pred pred);
+K22Pair64  *CWorldEntityMgr_RasterizeSoftwareSpanOrLightmapBlock(K22Pair64 *out_pair, EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, K22Record64Pred pred);
 void        CWorldEntityMgr_ReleaseAttachedResource(K22AttachedResourceNode *node);
 void        CWorldEntityMgr_ApplyReceivedEntityStateDelta(K22VmEntityFull *entity);
-void        CWorldEntityMgr_InsertStruct64VectorRange(K22Vector64 *vec, K22Record64 *pos, u32 count, const K22Record64 *item);
-void        CWorldEntityMgr_ResizeVector64(K22Vector64 *vec, u32 new_size, K22Record64 fill_item);
+void        CWorldEntityMgr_InsertStruct64VectorRange(EntityStateOpsK22Vector64 *vec, EntityStateOpsK22Record64 *pos, u32 count, const EntityStateOpsK22Record64 *item);
+void        CWorldEntityMgr_ResizeVector64(EntityStateOpsK22Vector64 *vec, u32 new_size, EntityStateOpsK22Record64 fill_item);
 void        CWorldEntityMgr_ResetAllEntityPhysics(void);
 void        CWorldEntityMgr_InitSpatialIndex(void);
 void        CWorldEntityMgr_ExecuteEntityRenderEvents(void);
@@ -98,20 +98,20 @@ K22D3dxMeshCom *CWorldEntityMgr_BuildMeshVertexBuffer(void);
 void        CWorldEntityMgr_BuildLightmapAtlases(void);
 
 /* Cross-module engine functions */
-void                   CCScriptVM_UpdateEntitySpatialTransform(ENTITY *entity);
+void                   CCScriptVM_UpdateEntitySpatialTransform(AcknexTypesENTITY *entity);
 void                   CWorldEntityMgr_UpdateEntityVisualBoundingBox(K22VmEntityFull *entity);
 void                   CWorldEntityMgr_WriteNetBufferBytes(void *net_buf, const void *data, u32 byte_count);
 void                   CAudioMgr_ReleaseLoadedSoundSampleIfValid(void *sample);
 void                  *CAudioMgr_ValidateAndResolveSoundHandle(void *sample);
 void                   CWorldEntityMgr_UpdateEntityNetworkModel(K22VmEntityFull *entity, const char *model_name);
 void                   CWorldEntityMgr_UpdateWorldBspTree(void *render_slot);
-void                   CCScriptVM_UpdateEntityDynamicLight(ENTITY *entity);
-void                   CWorldEntityMgr_FindOrAllocEntityMaterialSlot(ENTITY *entity);
+void                   CCScriptVM_UpdateEntityDynamicLight(AcknexTypesENTITY *entity);
+void                   CWorldEntityMgr_FindOrAllocEntityMaterialSlot(AcknexTypesENTITY *entity);
 void                   CPhysicsOde_ThrowVertex44VectorTooLongError(void);
 void                  *crt_operator_new(u32 size_bytes);
-void                   CPhysicsOde_FillBlock64Range(K22Record64 *first, K22Record64 *last, const K22Record64 *value);
-void                   CPhysicsOde_CopyBackwardBlock64Range(K22Record64 *first, K22Record64 *last, K22Record64 *dst_end);
-K22Record64          **CWorldEntityMgr_EraseRange64(K22Vector64 *vec, K22Record64 **out_iter, K22Record64 *first, K22Record64 *last);
+void                   CPhysicsOde_FillBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, const EntityStateOpsK22Record64 *value);
+void                   CPhysicsOde_CopyBackwardBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, EntityStateOpsK22Record64 *dst_end);
+EntityStateOpsK22Record64          **CWorldEntityMgr_EraseRange64(EntityStateOpsK22Vector64 *vec, EntityStateOpsK22Record64 **out_iter, EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last);
 void                   CWorldEntityMgr_CreateTextureMipmaps(void *texture_entry);
 void                  *Acknex_EngineAllocAligned(u32 size_bytes);
 s32                    mw_proc_0048cee1(u32 num_faces, u32 num_vertices, u32 options, u32 fvf, void *d3d_device, K22D3dxMeshCom **out_mesh);

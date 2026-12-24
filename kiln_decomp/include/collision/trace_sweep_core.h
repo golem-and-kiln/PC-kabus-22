@@ -236,7 +236,7 @@ typedef struct K22BoxTraceOutput {
     K22Vec3f          sample_pos;
     u8                pad_0x001C[0x10];
     K22SpatialEntity *hit_entity;
-    K22WmbSurface    *hit_surface;
+    WmbLoaderK22WmbSurface    *hit_surface;
     u32               hit_flags;
     u8                pad_0x0038[0x18];
 } K22BoxTraceOutput;
@@ -359,8 +359,8 @@ extern s32 g_view_scissor_bottom;
 extern void        Acknex_SetStringValue(void *target, const char *src);
 extern u32         CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32 second_arg, s32 event_type);
 extern void        CMath_GenerateRandomVector(const K22Vec3f *src_vec, var *dst_var_vec);
-extern void        Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
-extern ENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+extern void        Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
+extern AcknexTypesENTITY     *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 extern void        CMath_VecCrossProduct(const K22Vec3f *vec_a, const K22Vec3f *vec_b, K22Vec3f *out_cross);
 extern void        CMath_VecNormalize(K22Vec3f *vec);
 extern void        CMath_VecScale(const K22Vec3f *src, K22Vec3f *dst, f32 scale);
@@ -409,14 +409,14 @@ void               CCollisionBsp_InitMousePickRay(void);
 void               CCollisionBsp_UpdateClosestMeshPickHit(const u16 *indices, const K22PickMeshVertex *vertices, u32 face_count);
 void               CCollisionBsp_TestPickRayPolygonFan(const void *verts, u32 tri_count);
 void               CCollisionBsp_TestPickRayIndexedMesh(void *d3dx_mesh);
-void K22_FASTCALL  CCollisionBsp_ClampMovementBBoxToLevelBounds(ENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out);
+void K22_FASTCALL  CCollisionBsp_ClampMovementBBoxToLevelBounds(AcknexTypesENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out);
 void               CCollisionBsp_ApplySurfaceFrictionAndSlide(const K22Vec3f *move_in, const K22Vec3f *normal, K22Vec3f *slide_out);
 void               CCollisionBsp_SlideAndCollideMovingEntity(
     K22Vec3f       *move_vec,
     K22Vec3f       *pos_vec,
     const K22Vec3f *bmin,
     const K22Vec3f *bmax,
-    ENTITY         *entity);
+    AcknexTypesENTITY         *entity);
 u32                CCollisionBsp_ExecuteTraceOrSonarQuery(const K22Vec3f *start_pos, const K22Vec3f *end_pos);
 void               CCollisionBsp_UpdateTraceCollisionExtents(K22SweptTraceWork *work, f32 ray_length);
 u8                 CCollisionBsp_FilterEntityCollisionForTrace(K22TraceTargetNode *target_node, K22SweptTraceWork *work);

@@ -80,7 +80,7 @@ typedef struct K22BspTexHeader {
     u32              turb_stamp;
     struct K22BspTexHeader *anim_next;
     u32              pad_0x58;
-    MATERIAL        *material;
+    AcknexTypesMATERIAL        *material;
 } K22BspTexHeader;
 
 typedef struct K22BspTexDesc {
@@ -97,7 +97,7 @@ typedef struct K22BspTexDesc {
 } K22BspTexDesc;
 
 typedef struct K22BspMaterial {
-    MATERIAL  base;
+    AcknexTypesMATERIAL  base;
     f32       d3d_material_floats[17];
     u8        pad_0x154[0x18];
     void     *d3dx_effect;
@@ -207,8 +207,8 @@ void             CMath_TransformVectorToViewSpace(const K22Vec3f *world_vec, K22
 s32              CMath_CalcLog2(s32 value);
 f32              CMath_MathCos(f32 angle_rad);
 
-K22LightSlot    *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(ENTITY *entity);
-void             CWorldEntityMgr_ReleaseEntityRenderSlot(ENTITY *entity);
+LightingShadowsCoreK22LightSlot    *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(AcknexTypesENTITY *entity);
+void             CWorldEntityMgr_ReleaseEntityRenderSlot(AcknexTypesENTITY *entity);
 void             CWorldEntityMgr_CreateTextureMipmaps(K22BspTexHeader *tex);
 
 void             CCollisionBsp_TestPickRayPolygonFan(const K22BspMeshVertex *verts, s32 tri_count);
@@ -216,7 +216,7 @@ void             CCollisionBsp_TestPickRayPolygonFan(const K22BspMeshVertex *ver
 void             Acknex_NoOpPortalHook(f32 *clip_a, f32 *clip_b);
 
 void             CRenderEngine_RestoreDefaultRenderStates(void);
-void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(PARTICLE *particle);
+void K22_THISCALL CRenderEngine_RenderParticleOrBeamQuad(AcknexTypesPARTICLE *particle);
 void             CRenderEngine_CalculateMaterialTextureUVOffsets(void);
 void K22_FASTCALL CRenderEngine_ApplySamplerFilterState(u32 filter_mode);
 u32              CRenderEngine_ApplyMaterialTextureFilterState(void);
@@ -227,7 +227,7 @@ void K22_FASTCALL CRenderEngine_ApplyMipmapLodBias(var mipmapping, var lod_bias)
 u8              *CRenderEngine_LockTextureLevel(K22BspTexDesc *tex_desc, u32 level);
 void             CRenderEngine_ResetRenderTargetSurface(K22BspTexDesc *tex_desc);
 K22BspTexDesc   *CRenderEngine_EnsureBmapD3DTextureAndAlpha(K22BspTexDesc *tex_desc, s32 alpha_mode);
-MATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(const void *surface_tex, MATERIAL *fallback_mat);
+AcknexTypesMATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(const void *surface_tex, AcknexTypesMATERIAL *fallback_mat);
 void K22_FASTCALL CRenderEngine_SetTextureStage0Ops(s32 color_arg1, s32 alpha_arg1);
 void K22_FASTCALL CRenderEngine_SetCachedTextureStage(s32 stage, K22BspTexDesc *tex_desc);
 void             CRenderEngine_ValidateDirect3DDevice(void);

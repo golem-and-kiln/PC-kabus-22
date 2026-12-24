@@ -16,8 +16,7 @@
 #endif
 
 #define WIN32_LEAN_AND_MEAN
-#include <winsock2.h>
-#include <windows.h>
+#include "types/win32_compat.h"
 
 #include "core/acknex_runtime_core.h"
 #include "core/acknex_runtime_helpers.h"
@@ -119,7 +118,7 @@ typedef struct K22ContactVector20 {
 } K22ContactVector20;
 
 typedef struct K22RuntimeScriptFunc {
-    C_LINK  link;
+    AcknexTypesC_LINK  link;
     void   *entry_ip;
     void   *target_ptr;
     u32     reserved_14;

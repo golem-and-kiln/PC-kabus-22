@@ -4,8 +4,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <io.h>
+#include "types/win32_compat.h"
+
 #include <string.h>
 
 static char *raw_cstr_buf(void *storage)
@@ -98,12 +98,12 @@ s32 Acknex_CalcSavedVarArraysBufferSize(void)
 /* Computes serialized buffer size for modified BMAPs flagged with BMPF_SAVE. */
 s32 Acknex_CalcSavedBmapsBufferSize(void)
 {
-    const BMAP *bmap;
+    const AcknexTypesBMAP *bmap;
     s32 total_bytes = 0;
 
-    for (bmap = (const BMAP *)(uintptr_t)g_ren_state_46;
+    for (bmap = (const AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
          bmap != NULL;
-         bmap = (const BMAP *)bmap->link.next) {
+         bmap = (const AcknexTypesBMAP *)bmap->link.next) {
         if ((bmap->flags & BMPF_SAVE) != 0) {
             total_bytes += 8 + bmap->bytespp * bmap->height * bmap->width;
         }
@@ -138,12 +138,12 @@ s32 Acknex_CalcSavedObjectPositionsBufferSize(void)
 /* Computes serialized buffer size for active non-excluded script STRING objects. */
 s32 Acknex_CalcSavedStringsBufferSize(void)
 {
-    const STRING *str_obj;
+    const AcknexTypesSTRING *str_obj;
     s32 total_bytes = 0;
 
-    for (str_obj = (const STRING *)(uintptr_t)g_scr_state_178;
+    for (str_obj = (const AcknexTypesSTRING *)(uintptr_t)g_scr_state_178;
          str_obj != NULL;
-         str_obj = (const STRING *)str_obj->link.next) {
+         str_obj = (const AcknexTypesSTRING *)str_obj->link.next) {
         if ((str_obj->flags & K22_STR_SAVE_ACTIVE_MASK) != 0 &&
             (str_obj->flags & K22_STR_SKIP_SAVE_MASK) == 0) {
             total_bytes += (s32)strlen(str_obj->chars) + 5;
@@ -293,11 +293,11 @@ void Acknex_FreeSaveBuffer(void)
 /* Restores serialized MATERIAL color/shader parameters from the save buffer. */
 u32 Acknex_LoadMaterialsFromSaveGame(void)
 {
-    MATERIAL *mat;
+    AcknexTypesMATERIAL *mat;
 
-    for (mat = (MATERIAL *)(uintptr_t)g_ren_state_52;
+    for (mat = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
          mat != NULL;
-         mat = (MATERIAL *)mat->link.next) {
+         mat = (AcknexTypesMATERIAL *)mat->link.next) {
         Acknex_ReadFromSaveBuffer(&mat->ambient_blue, K22_SAVED_MATERIAL_BYTES);
     }
     return 0U;

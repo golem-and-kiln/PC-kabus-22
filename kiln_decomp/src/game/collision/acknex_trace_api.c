@@ -27,7 +27,7 @@ void K22_THISCALL AcknexApi_SphereTreeAddChildNode(K22SphereTreeNode *parent, K2
     (void)sqrt((f64)dist_sq);
 }
 
-void AcknexApi_Remove(ENTITY *entity)
+void AcknexApi_Remove(AcknexTypesENTITY *entity)
 {
     u32 handle_tag;
 
@@ -53,7 +53,7 @@ void AcknexApi_Remove(ENTITY *entity)
     CCScriptVM_DestroyEntity(entity, 0);
 }
 
-var AcknexApi_Trace(const VECTOR *from_pos, const VECTOR *to_pos)
+var AcknexApi_Trace(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos)
 {
     g_bsp_state_52 = (u32)(*g_ack_trace_mode >> ACK_FIXED_SHIFT);
     return Acknex_TraceImpl(from_pos, to_pos);

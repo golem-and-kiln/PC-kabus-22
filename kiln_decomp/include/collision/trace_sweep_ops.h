@@ -66,7 +66,7 @@ extern void        CPhysicsOde_ResolveClosestTraceHit(K22SweptTraceWork *work);
 extern void        CPhysicsOde_RecordCollisionHitResult(
     void             *target_node_or_leaf,
     K22SpatialEntity *hit_entity,
-    K22WmbSurface    *hit_surface,
+    WmbLoaderK22WmbSurface    *hit_surface,
     u8                is_passable);
 extern K22TraceTargetNode *CPhysicsOde_FindColliderByEntityId(u32 collider_id);
 extern s32  K22_FASTCALL CBspCollisionTree_TestPointContents(void *bsp_tree, s32 node_idx, const K22Vec3f *point);
@@ -111,9 +111,9 @@ void               CCollisionBsp_CollideTraceAgainstBspLeafIfAABBOverlaps(
 void               CCollisionBsp_CollideSweptTraceAgainstBspPvs(K22SweptTraceWork *work);
 f32                CCollisionBsp_ExecuteNewCTraceCollisionQuery(K22SweptTraceWork *work);
 void               CCollisionBsp_ExtractBspFacesIntoTriMeshArrays(
-    K22WmbSurface     **surfaces,
+    WmbLoaderK22WmbSurface     **surfaces,
     s32                 surface_count,
-    K22BspLeafCollider *out_collider,
+    BspCollidersExtK22BspLeafCollider *out_collider,
     s32                 leaf_index);
 
 #endif /* K22_COLLISION_TRACE_SWEEP_OPS_H */

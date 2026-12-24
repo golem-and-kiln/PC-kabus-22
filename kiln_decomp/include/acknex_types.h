@@ -279,67 +279,67 @@ typedef int32_t var;
  * ------------------------------------------------------------------------- */
 #pragma pack(push, 4)
 
-struct C_LINK;
-struct STRING;
-struct SOUND;
-struct BMAP;
-struct MATERIAL;
-struct ENTITY;
-struct PARTICLE;
-struct FONT;
-struct TEXT;
-struct PANEL;
-struct VIEW;
+struct AcknexTypesC_LINK;
+struct AcknexTypesSTRING;
+struct AcknexTypesSOUND;
+struct AcknexTypesBMAP;
+struct AcknexTypesMATERIAL;
+struct AcknexTypesENTITY;
+struct AcknexTypesPARTICLE;
+struct AcknexTypesFONT;
+struct AcknexTypesTEXT;
+struct AcknexTypesPANEL;
+struct AcknexTypesVIEW;
 
-typedef struct VECTOR {
+typedef struct AcknexTypesVECTOR {
     var x;
     var y;
     var z;
-} VECTOR;
+} AcknexTypesVECTOR;
 
-typedef struct COLOR {
+typedef struct AcknexTypesCOLOR {
     var blue;
     var green;
     var red;
-} COLOR;
+} AcknexTypesCOLOR;
 
-typedef struct COLOR4 {
+typedef struct AcknexTypesCOLOR4 {
     var blue;
     var green;
     var red;
     var alpha;
-} COLOR4;
+} AcknexTypesCOLOR4;
 
-typedef struct ANGLE {
+typedef struct AcknexTypesANGLE {
     var pan;
     var tilt;
     var roll;
-} ANGLE;
+} AcknexTypesANGLE;
 
-typedef struct C_LINK {
+typedef struct AcknexTypesC_LINK {
     int32_t        index;
-    struct C_LINK *next;
+    struct AcknexTypesC_LINK *next;
     char          *name;
-} C_LINK;
+} AcknexTypesC_LINK;
 
 typedef uint8_t *EVENT;
 
-typedef struct STRING {
-    C_LINK  link;
+typedef struct AcknexTypesSTRING {
+    AcknexTypesC_LINK  link;
     char   *chars;
     int32_t length;
     int32_t flags;
-} STRING;
+} AcknexTypesSTRING;
 
-typedef struct SOUND {
-    C_LINK   link;
+typedef struct AcknexTypesSOUND {
+    AcknexTypesC_LINK   link;
     int32_t  length;
     uint8_t *buffer;
     int32_t  type;
-} SOUND;
+} AcknexTypesSOUND;
 
-typedef struct BMAP {
-    C_LINK   link;
+typedef struct AcknexTypesBMAP {
+    AcknexTypesC_LINK   link;
     int32_t  width;
     int32_t  height;
     int32_t  bytespp;
@@ -347,10 +347,10 @@ typedef struct BMAP {
     uint8_t *pixels;
     int32_t  flags;
     void    *d3dtex;
-} BMAP;
+} AcknexTypesBMAP;
 
-typedef struct MATERIAL {
-    C_LINK   link;
+typedef struct AcknexTypesMATERIAL {
+    AcknexTypesC_LINK   link;
     var      ambient_blue;
     var      ambient_green;
     var      ambient_red;
@@ -377,12 +377,12 @@ typedef struct MATERIAL {
     int32_t  flags;
     char    *effect;
     int32_t  unused;
-    BMAP    *skin[4];
+    AcknexTypesBMAP    *skin[4];
     EVENT    event;
-} MATERIAL;
+} AcknexTypesMATERIAL;
 
-typedef struct ENTITY {
-    C_LINK    link;
+typedef struct AcknexTypesENTITY {
+    AcknexTypesC_LINK    link;
     char     *type;
     var       x;
     var       y;
@@ -406,8 +406,8 @@ typedef struct ENTITY {
     var       red;
     int32_t   emask;
     int32_t   eflags;
-    VECTOR    bmin;
-    VECTOR    bmax;
+    AcknexTypesVECTOR    bmin;
+    AcknexTypesVECTOR    bmax;
     var       trigger_range;
     var       push;
     var       floor_dist;
@@ -415,7 +415,7 @@ typedef struct ENTITY {
     int32_t   client_id;
     var       skill[100];
     var       pose;
-    MATERIAL *material;
+    AcknexTypesMATERIAL *material;
     int32_t   intern1[3];
     int32_t   flags2;
     char     *attachname;
@@ -425,10 +425,10 @@ typedef struct ENTITY {
     int32_t   intern2;
     char     *string1;
     char     *string2;
-} ENTITY;
+} AcknexTypesENTITY;
 
-typedef struct PARTICLE {
-    C_LINK  link;
+typedef struct AcknexTypesPARTICLE {
+    AcknexTypesC_LINK  link;
     var     lifespan;
     var     x;
     var     y;
@@ -437,7 +437,7 @@ typedef struct PARTICLE {
     var     vel_y;
     var     vel_z;
     var     size;
-    BMAP   *bmap;
+    AcknexTypesBMAP   *bmap;
     EVENT   event;
     int32_t flags;
     var     skill_x;
@@ -446,25 +446,25 @@ typedef struct PARTICLE {
     var     gravity;
     var     unused;
     var     alpha;
-    ENTITY *creator;
+    AcknexTypesENTITY *creator;
     var     blue;
     var     green;
     var     red;
     var     skill[4];
-} PARTICLE;
+} AcknexTypesPARTICLE;
 
-typedef struct FONT {
-    C_LINK  link;
+typedef struct AcknexTypesFONT {
+    AcknexTypesC_LINK  link;
     int32_t dx;
     int32_t dy;
     int32_t num;
     int32_t cpl;
     char   *type;
-    BMAP    bmap;
-} FONT;
+    AcknexTypesBMAP    bmap;
+} AcknexTypesFONT;
 
-typedef struct TEXT {
-    C_LINK   link;
+typedef struct AcknexTypesTEXT {
+    AcknexTypesC_LINK   link;
     int32_t  type;
     var      layer;
     var      pos_x;
@@ -473,26 +473,26 @@ typedef struct TEXT {
     var      alpha;
     var      offset_y;
     var      size_y;
-    FONT    *font;
+    AcknexTypesFONT    *font;
     int32_t  length;
-    STRING **string;
+    AcknexTypesSTRING **string;
     var      scale_x;
     var      scale_y;
     var      blue;
     var      green;
     var      red;
     var      strings;
-} TEXT;
+} AcknexTypesTEXT;
 
-typedef struct PANEL {
-    C_LINK  link;
+typedef struct AcknexTypesPANEL {
+    AcknexTypesC_LINK  link;
     int32_t type;
     var     layer;
     var     pos_x;
     var     pos_y;
     int32_t flags;
     var     alpha;
-    BMAP   *bmap;
+    AcknexTypesBMAP   *bmap;
     var     scale_x;
     var     scale_y;
     var     blue;
@@ -501,10 +501,10 @@ typedef struct PANEL {
     var     size_x;
     var     size_y;
     var     angle;
-} PANEL;
+} AcknexTypesPANEL;
 
-typedef struct VIEW {
-    C_LINK       link;
+typedef struct AcknexTypesVIEW {
+    AcknexTypesC_LINK       link;
     int32_t      type;
     var          layer;
     var          pos_x;
@@ -534,12 +534,12 @@ typedef struct VIEW {
     var          fog_start;
     var          fog_end;
     var          unused;
-    ENTITY      *genius;
-    struct VIEW *portal;
-    BMAP        *bmap;
+    AcknexTypesENTITY      *genius;
+    struct AcknexTypesVIEW *portal;
+    AcknexTypesBMAP        *bmap;
     var          clip_near;
     var          clip_far;
-} VIEW;
+} AcknexTypesVIEW;
 
 #pragma pack(pop)
 
@@ -548,30 +548,30 @@ typedef struct VIEW {
  * ------------------------------------------------------------------------- */
 #if defined(__i386__) || defined(_M_IX86)
 DECOMP_STATIC_ASSERT(sizeof(var) == 4, "Acknex var must be 4 bytes");
-DECOMP_STATIC_ASSERT(sizeof(VECTOR) == 0x0C, "VECTOR must be 0x0C bytes");
-DECOMP_STATIC_ASSERT(sizeof(COLOR) == 0x0C, "COLOR must be 0x0C bytes");
-DECOMP_STATIC_ASSERT(sizeof(COLOR4) == 0x10, "COLOR4 must be 0x10 bytes");
-DECOMP_STATIC_ASSERT(sizeof(ANGLE) == 0x0C, "ANGLE must be 0x0C bytes");
-DECOMP_STATIC_ASSERT(sizeof(C_LINK) == 0x0C, "C_LINK must be 0x0C bytes");
-DECOMP_STATIC_ASSERT(sizeof(STRING) == 0x18, "STRING must be 0x18 bytes");
-DECOMP_STATIC_ASSERT(sizeof(SOUND) == 0x18, "SOUND must be 0x18 bytes");
-DECOMP_STATIC_ASSERT(sizeof(BMAP) == 0x28, "BMAP must be 0x28 bytes");
-DECOMP_STATIC_ASSERT(sizeof(MATERIAL) == 0x110, "MATERIAL must be 0x110 bytes");
-DECOMP_STATIC_ASSERT(sizeof(ENTITY) == 0x258, "ENTITY must be 0x258 bytes");
-DECOMP_STATIC_ASSERT(sizeof(PARTICLE) == 0x70, "PARTICLE must be 0x70 bytes");
-DECOMP_STATIC_ASSERT(sizeof(FONT) == 0x48, "FONT must be 0x48 bytes");
-DECOMP_STATIC_ASSERT(sizeof(TEXT) == 0x50, "TEXT must be 0x50 bytes");
-DECOMP_STATIC_ASSERT(sizeof(PANEL) == 0x48, "PANEL must be 0x48 bytes");
-DECOMP_STATIC_ASSERT(sizeof(VIEW) == 0x94, "VIEW must be 0x94 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesVECTOR) == 0x0C, "VECTOR must be 0x0C bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesCOLOR) == 0x0C, "COLOR must be 0x0C bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesCOLOR4) == 0x10, "COLOR4 must be 0x10 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesANGLE) == 0x0C, "ANGLE must be 0x0C bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesC_LINK) == 0x0C, "C_LINK must be 0x0C bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesSTRING) == 0x18, "STRING must be 0x18 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesSOUND) == 0x18, "SOUND must be 0x18 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesBMAP) == 0x28, "BMAP must be 0x28 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesMATERIAL) == 0x110, "MATERIAL must be 0x110 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesENTITY) == 0x258, "ENTITY must be 0x258 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesPARTICLE) == 0x70, "PARTICLE must be 0x70 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesFONT) == 0x48, "FONT must be 0x48 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesTEXT) == 0x50, "TEXT must be 0x50 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesPANEL) == 0x48, "PANEL must be 0x48 bytes");
+DECOMP_STATIC_ASSERT(sizeof(AcknexTypesVIEW) == 0x94, "VIEW must be 0x94 bytes");
 
-DECOMP_STATIC_ASSERT(offsetof(ENTITY, flags) == 0x34, "ENTITY.flags offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(ENTITY, skill) == 0x94, "ENTITY.skill offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(ENTITY, flags2) == 0x238, "ENTITY.flags2 offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(ENTITY, string2) == 0x254, "ENTITY.string2 offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(VIEW, flags) == 0x1C, "VIEW.flags offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(VIEW, arc) == 0x48, "VIEW.arc offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(VIEW, bmap) == 0x88, "VIEW.bmap offset mismatch");
-DECOMP_STATIC_ASSERT(offsetof(VIEW, clip_far) == 0x90, "VIEW.clip_far offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesENTITY, flags) == 0x34, "ENTITY.flags offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesENTITY, skill) == 0x94, "ENTITY.skill offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesENTITY, flags2) == 0x238, "ENTITY.flags2 offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesENTITY, string2) == 0x254, "ENTITY.string2 offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesVIEW, flags) == 0x1C, "VIEW.flags offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesVIEW, arc) == 0x48, "VIEW.arc offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesVIEW, bmap) == 0x88, "VIEW.bmap offset mismatch");
+DECOMP_STATIC_ASSERT(offsetof(AcknexTypesVIEW, clip_far) == 0x90, "VIEW.clip_far offset mismatch");
 #endif
 
 #ifdef __cplusplus

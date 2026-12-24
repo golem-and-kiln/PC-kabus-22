@@ -42,7 +42,7 @@ typedef struct K22RigidBodyProxyVtbl K22RigidBodyProxyVtbl;
 
 typedef struct K22ColliderSpriteData {
     u8    pad_0x00[0x10];
-    BMAP *bmap;
+    AcknexTypesBMAP *bmap;
 } K22ColliderSpriteData;
 
 typedef struct K22ColliderAsset {
@@ -53,7 +53,7 @@ typedef struct K22ColliderAsset {
 } K22ColliderAsset;
 
 typedef struct K22ColliderEntityView {
-    ENTITY            base;
+    AcknexTypesENTITY            base;
     u8                pad_0x258[0x230];
     K22ColliderAsset *asset;
 } K22ColliderEntityView;
@@ -94,8 +94,8 @@ struct K22ColliderProxyVtbl {
     s32              (K22_THISCALL *get_shape_type)(K22ColliderProxy *self);
     void            *reserved_60[2];
     u8               (K22_THISCALL *is_passable)(K22ColliderProxy *self);
-    ENTITY          *(K22_THISCALL *get_entity_alt)(K22ColliderProxy *self);
-    ENTITY          *(K22_THISCALL *get_entity)(K22ColliderProxy *self);
+    AcknexTypesENTITY          *(K22_THISCALL *get_entity_alt)(K22ColliderProxy *self);
+    AcknexTypesENTITY          *(K22_THISCALL *get_entity)(K22ColliderProxy *self);
     void            *reserved_74[3];
     s32              (K22_THISCALL *get_tri_count)(K22ColliderProxy *self);
     void            *reserved_84[3];
@@ -205,7 +205,7 @@ void  mw_proc_0058b710(void *ode_space, void *ode_geom);
 void  mw_proc_0058b720(void *ode_space, void *ode_geom);
 
 /* Module functions (collision/bsp_colliders_core) */
-K22WmbBspNode *CCollisionBsp_GetActiveBspColliderNode(void);
+WmbLoaderK22WmbBspNode *CCollisionBsp_GetActiveBspColliderNode(void);
 void          *K22_THISCALL CCollisionBsp_GetColliderByIndex(const K22TerrainCollider *self, s32 index);
 void          *K22_THISCALL CCollisionBsp_QueryActiveColliderGeometry(K22ColliderProxy *self);
 void           K22_THISCALL CCollisionBsp_EnsureColliderShapeTypeMatches(K22ColliderProxy *self, s32 shape_type);

@@ -89,15 +89,15 @@ K22JointStdLogicError *CRT_ScalarDeletingDtor_StdString(K22JointStdLogicError *e
 void                  CRT_FreeStdStringStorage(K22JointStdLogicError *exc);
 K22Pair64            *CWorldEntityMgr_RasterizeSoftwareSpanOrLightmapBlock(
     K22Pair64 *out_pair,
-    K22Record64 *first,
-    K22Record64 *last,
+    EntityStateOpsK22Record64 *first,
+    EntityStateOpsK22Record64 *last,
     K22Record64Pred pred);
-void                  CWorldEntityMgr_InsertionSort64(K22Record64 *first, K22Record64 *last, K22Record64Pred pred);
+void                  CWorldEntityMgr_InsertionSort64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, K22Record64Pred pred);
 void                  CPhysicsOde_HeapSort64Range(
-    K22Record64 *first,
-    K22Record64 *last,
+    EntityStateOpsK22Record64 *first,
+    EntityStateOpsK22Record64 *last,
     K22Record64Pred pred);
-void                  CPhysicsOde_HeapPushOrBuild64(K22Record64 *first, K22Record64 *last, K22Record64Pred pred);
+void                  CPhysicsOde_HeapPushOrBuild64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, K22Record64Pred pred);
 
 /* Module functions (physics/ode_joints_ops) */
 void K22_THISCALL  CPhysicsOde_DeserializePhysicsJointFromStream(K22PhysicsJoint *self, const u8 **stream_cursor);
@@ -122,8 +122,8 @@ void *K22_THISCALL CPhysicsOde_ScalarDeletingDtor_PhysicsJoint(K22PhysicsJoint *
 void               CPhysicsOde_ThrowJointVectorLengthError(void);
 void               CPhysicsOde_ThrowContactVectorLengthError(void);
 void               CPhysicsOde_IntrosortContactRecords64(
-    K22Record64 *first,
-    K22Record64 *last,
+    EntityStateOpsK22Record64 *first,
+    EntityStateOpsK22Record64 *last,
     s32 depth_limit,
     K22Record64Pred pred);
 void K22_THISCALL  CPhysicsOde_ReserveJointVector(K22PtrVector *self, u32 new_cap);

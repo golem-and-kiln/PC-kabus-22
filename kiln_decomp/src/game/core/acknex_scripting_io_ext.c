@@ -359,7 +359,7 @@ s32 Acknex_ParseVarInitializers(u32 script_var_flags)
 
 /* Inserts count copies of *value before pos in a std::vector<K22ContactRecord20>. */
 void Acknex_InsertStruct20VectorRange(
-    K22ContactVector20 *vec,
+    AcknexScriptingIoK22ContactVector20 *vec,
     K22ContactRecord20 *pos,
     u32 count,
     const K22ContactRecord20 *value)
@@ -948,7 +948,7 @@ void Acknex_UpdateMousePositionAndHitTest(void)
 }
 
 /* Initializes or assigns a STRING object's backing buffer, flags, and newline line count. */
-void Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags)
+void Acknex_StrCatImpl(AcknexTypesSTRING *dst, const char *src, s32 length, s32 flags)
 {
     K22ScriptStringObj *ext_str = (K22ScriptStringObj *)dst;
     const char *cursor;
@@ -986,9 +986,9 @@ void Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags)
 /* Registers the 14 built-in engine system STRING symbols (MESSAGE, TEX_NAME, APP_NAME, WORK_DIR, etc.). */
 void Acknex_RegisterBuiltinSystemStrings(void)
 {
-    STRING *tex_name_str;
-    STRING *debug_str;
-    STRING *watch_str;
+    AcknexTypesSTRING *tex_name_str;
+    AcknexTypesSTRING *debug_str;
+    AcknexTypesSTRING *watch_str;
 
     g_ent_state_27 = (u32)(uintptr_t)CScriptCompiler_CreateOrRegisterStringSymbol(
         NULL, "MESSAGE", 0x100, 0x20U);

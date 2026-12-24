@@ -116,11 +116,11 @@ static void write_mesh_entry_list(const K22MeshStateEntry *entry)
 /* Serializes MATERIAL color/shader parameters for all active materials into the save buffer. */
 void Acknex_SaveMaterialsToSaveGame(void)
 {
-    const MATERIAL *mat;
+    const AcknexTypesMATERIAL *mat;
 
-    for (mat = (const MATERIAL *)(uintptr_t)g_ren_state_52;
+    for (mat = (const AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
          mat != NULL;
-         mat = (const MATERIAL *)mat->link.next) {
+         mat = (const AcknexTypesMATERIAL *)mat->link.next) {
         CSaveSystem_WriteBufferBytes(&mat->ambient_blue, K22_SAVED_MATERIAL_BYTES);
     }
 }

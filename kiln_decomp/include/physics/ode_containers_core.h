@@ -74,9 +74,9 @@ void               CPhysicsOde_FillDwordVectorRange(u32 *first, u32 *last, const
 s32 K22_THISCALL   CPhysicsOde_GetVec3DoubleVectorSize(const K22Vec3dVector *self);
 void K22_THISCALL  CPhysicsOde_FreeStdStringStorage(K22PhysicsStdString *self);
 void K22_THISCALL  CPhysicsOde_DestroyCollisionMeshProxy(K22PhysicsGeom *self);
-void               CPhysicsOde_FillBlock64Range(K22Record64 *first, K22Record64 *last, const K22Record64 *value);
+void               CPhysicsOde_FillBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, const EntityStateOpsK22Record64 *value);
 u32               *CPhysicsOde_FillDwordRange(u32 *dst, u32 count, const u32 *value_ptr);
-void               CPhysicsOde_CopyBackwardBlock64Range(K22Record64 *first, K22Record64 *last, K22Record64 *dst_end);
+void               CPhysicsOde_CopyBackwardBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, EntityStateOpsK22Record64 *dst_end);
 void               CPhysicsOde_FillNVec3DoubleVectorRange(K22Vec3d *dst, u32 count, const K22Vec3d *value);
 void               CPhysicsOde_RecordCollisionHitResult(void *target_node_or_leaf, void *hit_entity, const void *hit_surface, u8 is_passable);
 void               CPhysicsOde_CopyVec3DoubleVectorRange(const K22Vec3d *first, const K22Vec3d *last, K22Vec3d *dst);

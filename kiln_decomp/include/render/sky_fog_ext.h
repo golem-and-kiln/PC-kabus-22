@@ -350,7 +350,7 @@ f32                CRenderEngine_AppendScreenProjectedVertex(f32 sx, f32 sy, s32
 void               CRenderEngine_SetupOverbrightModulate2xStates(void);
 void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(void *bmap, s32 flags);
 u32  K22_FASTCALL  CRenderEngine_PackGammaRgbColor(s32 red, s32 green, s32 blue, s32 apply_gamma);
-void               CWorldEntityMgr_SnapshotEntityState(ENTITY *entity);
+void               CWorldEntityMgr_SnapshotEntityState(AcknexTypesENTITY *entity);
 u32  K22_THISCALL  CWorldEntityMgr_GetEntityRenderTechnique(const void *entity);
 void               CRenderEngine_CalculateViewViewportRect(K22View *view);
 void               CWorldEntityMgr_SetActiveView(K22View *view);
@@ -361,7 +361,7 @@ void               CRenderEngine_OrientClipAndRenderSpriteEntity(void);
 void               CWorldEntityMgr_UpdateEntityAmbientJitter(void);
 u8                 CRenderEngine_PrepareModelFrameBoundsAndLOD(void);
 void               CWorldEntityMgr_RenderModelEntity(void);
-void               CRenderEngine_RenderSkyBackdropEntity(ENTITY *entity);
+void               CRenderEngine_RenderSkyBackdropEntity(AcknexTypesENTITY *entity);
 void               CRenderEngine_SetD3DUserClipPlane3(s32 far_mode);
 void               CRenderEngine_RenderModelMeshWithTransform(
     s32 face_index,
@@ -375,7 +375,7 @@ void               CRenderEngine_RenderModelMeshWithTransform(
 /* Module functions (4) */
 void CRenderEngine_RenderSpecialOrSkyBspSurface(void);
 void CRenderEngine_RenderCurvedSkyDomeLayer(s32 alpha);
-void CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer);
-void CRenderEngine_RenderScrollingSkyCloudLayer(ENTITY *entity, s32 layer_idx);
+void CRenderEngine_RenderSkyEntityLayers(AcknexTypesENTITY *sky_entity, var layer);
+void CRenderEngine_RenderScrollingSkyCloudLayer(AcknexTypesENTITY *entity, s32 layer_idx);
 
 #endif /* K22_RENDER_SKY_FOG_EXT_H */

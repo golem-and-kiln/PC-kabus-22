@@ -50,7 +50,7 @@ static void destroy_leaf_collider_range_and_rethrow(
 }
 
 /* Returns the root BSP collision node of the active level model, or NULL if unloaded. */
-K22WmbBspNode *CCollisionBsp_GetActiveBspColliderNode(void)
+WmbLoaderK22WmbBspNode *CCollisionBsp_GetActiveBspColliderNode(void)
 {
     const K22WmbLevelData *level_data = (const K22WmbLevelData *)(uintptr_t)g_bsp_state_110;
 
@@ -215,7 +215,7 @@ s32 *CCollisionBsp_FindBspLeafForPointInModel(const void *point, s32 level_asset
     const f32 *coords = (const f32 *)point;
     const K22BspLevelAsset *asset = (const K22BspLevelAsset *)(uintptr_t)level_asset;
     const K22WmbLevelData *level_data = asset->level_data;
-    K22WmbBspNode *node = level_data->bsp_nodes;
+    WmbLoaderK22WmbBspNode *node = level_data->bsp_nodes;
     s32 axis;
 
     if (node == NULL) {
@@ -276,7 +276,7 @@ s32 *K22_THISCALL CCollisionBsp_FindBspLeafForPoint(
     void *unused_trace)
 {
     const K22WmbLevelData *level_data = self->lpVtbl->get_level_data(self);
-    K22WmbBspNode *node = level_data->bsp_nodes;
+    WmbLoaderK22WmbBspNode *node = level_data->bsp_nodes;
     s32 axis;
 
     (void)unused_trace;
@@ -364,18 +364,18 @@ void K22_THISCALL CCollisionBsp_GetSpriteColliderCornerVertex(
 {
     const K22ColliderEntityView *entity = (const K22ColliderEntityView *)self->lpVtbl->get_entity(self);
     const K22ColliderSpriteData *sprite_data = (const K22ColliderSpriteData *)entity->asset->model_data;
-    const BMAP *bmap = sprite_data->bmap;
+    const AcknexTypesBMAP *bmap = sprite_data->bmap;
     f32 half_w = (f32)bmap->width * K22_COLLIDER_HALF_EXTENT_SCALE;
     f32 half_h = (f32)bmap->height * K22_COLLIDER_HALF_EXTENT_SCALE;
     f32 neg_half_w = -half_w;
     f32 neg_half_h = -half_h;
     f32 min_x = -K22_COLLIDER_DEFAULT_HALF_X;
     f32 max_x = K22_COLLIDER_DEFAULT_HALF_X;
-    const ENTITY *flags_entity = self->lpVtbl->get_entity(self);
+    const AcknexTypesENTITY *flags_entity = self->lpVtbl->get_entity(self);
     u32 is_facing = ((u32)flags_entity->flags >> K22_ENTITY_FLAG_FACING_BIT) & 1U;
 
     if (is_facing == 0U) {
-        const ENTITY *orient_entity = self->lpVtbl->get_entity(self);
+        const AcknexTypesENTITY *orient_entity = self->lpVtbl->get_entity(self);
         u32 is_oriented = ((u32)orient_entity->flags >> K22_ENTITY_FLAG_ORIENTED_BIT) & 1U;
 
         if (is_oriented == 0U) {
@@ -383,7 +383,7 @@ void K22_THISCALL CCollisionBsp_GetSpriteColliderCornerVertex(
             max_x = half_w;
         }
     } else {
-        const ENTITY *facing_entity = self->lpVtbl->get_entity(self);
+        const AcknexTypesENTITY *facing_entity = self->lpVtbl->get_entity(self);
 
         if ((((u32)facing_entity->flags >> K22_ENTITY_FLAG_FACING_BIT) & 1U) != 0U) {
             max_x = (half_w <= half_h) ? half_h : half_w;

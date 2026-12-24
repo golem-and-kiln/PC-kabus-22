@@ -12,7 +12,7 @@ f32 AcknexApi_CalculateSquareRootFloat(f32 value)
 }
 
 /* Traces downward from an entity's position by height and stores the hit distance in result. */
-var AcknexApi_Sonar(ENTITY *entity, var height)
+var AcknexApi_Sonar(AcknexTypesENTITY *entity, var height)
 {
     K22SonarEntity *ext = (K22SonarEntity *)entity;
     K22Vec3f start_pos;
@@ -23,7 +23,7 @@ var AcknexApi_Sonar(ENTITY *entity, var height)
         return 0;
     }
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->x, &start_pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->x, &start_pos);
     end_pos.x = start_pos.x;
     end_pos.y = start_pos.y;
     end_pos.z = start_pos.z - ((f32)height / ACKNEX_FIXED_SCALE_F);
@@ -35,7 +35,7 @@ var AcknexApi_Sonar(ENTITY *entity, var height)
 }
 
 /* Formats a fixed-point var into a STRING buffer as an integer or 3-decimal float. */
-STRING *AcknexApi_StrForNum(STRING *str_obj, var value)
+AcknexTypesSTRING *AcknexApi_StrForNum(AcknexTypesSTRING *str_obj, var value)
 {
     char text_buf[20];
     s32 max_copy;

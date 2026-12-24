@@ -14,7 +14,7 @@
 typedef struct K22RigidBody {
     void    *ode_body;
     void    *ode_geom;
-    ENTITY  *entity;
+    AcknexTypesENTITY  *entity;
     s32      body_type;
     K22Vec3f mass_center;
     f32      mass;

@@ -33,7 +33,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22EntitySoundSlot, entity_render_slot) == 0x2C, 
 extern s32 g_render_freeze_flag;
 
 /* Module functions */
-void CCScriptVM_DestroyEntity(ENTITY *entity, s32 skip_unlink);
+void CCScriptVM_DestroyEntity(AcknexTypesENTITY *entity, s32 skip_unlink);
 void CCScriptVM_InvokeScriptCallbackDirect(void *callback);
 void CCScriptVM_InvokeScriptCallbackWithOneArg(void *callback, s32 first_arg);
 void CCScriptVM_InvokeScriptCallbackWithTwoArgs(void *callback, s32 first_arg, s32 second_arg);
@@ -44,7 +44,7 @@ u32  CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32
 u32  CCScriptVM_CancelTasksForObject(void *target_obj, s32 clear_you);
 s32  CCScriptVM_DispatchFunctionCall(void *callback);
 s32  CAudioMgr_PlayOrUpdateSoundChannel(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     s32 channel_handle,
     var volume,
     const K22Vec3f *pos,
@@ -52,8 +52,8 @@ s32  CAudioMgr_PlayOrUpdateSoundChannel(
     f32 max_distance,
     u32 sound_flags
 );
-void Acknex_Thunk_StrForNumImpl(ENTITY *entity);
-void CWorldEntityMgr_UnlinkEntityNode(ENTITY *entity);
-void CPhysicsOde_UnregisterPhysicsEntityCollider(ENTITY *entity);
+void Acknex_Thunk_StrForNumImpl(AcknexTypesENTITY *entity);
+void CWorldEntityMgr_UnlinkEntityNode(AcknexTypesENTITY *entity);
+void CPhysicsOde_UnregisterPhysicsEntityCollider(AcknexTypesENTITY *entity);
 
 #endif /* K22_SCRIPT_VM_RUNTIME_OPS_H */

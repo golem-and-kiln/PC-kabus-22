@@ -92,7 +92,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22EntCollisionInfo {
-    ENTITY  *hit_entity;
+    AcknexTypesENTITY  *hit_entity;
     u8       pad_0x04[0x28];
     K22Vec3f normal;
     u8       pad_0x38[0x08];
@@ -101,7 +101,7 @@ typedef struct K22EntCollisionInfo {
 } K22EntCollisionInfo;
 
 typedef struct K22EntPhysEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x10];
     u32    phys_body_id;
 } K22EntPhysEntity;
@@ -176,27 +176,27 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22EntPhysBodyVtbl, SetEnabled) == 0x74, "K22EntP
 
 /* Shared cross-module globals present in symbol_addrs.txt */
 extern s32      g_level_render_ready;
-extern ENTITY  *g_mouse_picked_entity;
+extern AcknexTypesENTITY  *g_mouse_picked_entity;
 extern K22View *g_active_view;
 
 /* Cross-module engine prototypes present in symbol_addrs.txt */
 void               CCollisionBsp_SyncTraceHitAndBounceVectorsToScriptGlobals(K22Vec3f normal, const K22Vec3f *hit_pos);
 K22EntPhysBodyObj *CPhysicsOde_LookupRigidBodyProxyByEntity(u32 phys_body_id);
-void K22_FASTCALL  CCollisionBsp_ClampMovementBBoxToLevelBounds(ENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out);
+void K22_FASTCALL  CCollisionBsp_ClampMovementBBoxToLevelBounds(AcknexTypesENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out);
 void               CCollisionBsp_SlideAndCollideMovingEntity(
     K22Vec3f *move_vec,
     K22Vec3f *pos_vec,
     const K22Vec3f *bmin,
     const K22Vec3f *bmax,
-    ENTITY *entity);
-void               CWorldEntityMgr_LinkEntity(ENTITY *entity);
+    AcknexTypesENTITY *entity);
+void               CWorldEntityMgr_LinkEntity(AcknexTypesENTITY *entity);
 void               CWorldEntityMgr_CheckFlushClientBuffer(u32 client_id, u32 flags);
 void               CWorldEntityMgr_CheckFlushBroadcastBuffer(u32 flags);
 void               Acknex_Thunk_WriteNetBufferBytes(void *net_buf, const char *text);
 void               CWorldEntityMgr_WriteNetBufferInt24(CWorldEntityMgr *mgr, s32 value);
-ENTITY            *CWorldEntityMgr_CreateEntityInstance(
+AcknexTypesENTITY            *CWorldEntityMgr_CreateEntityInstance(
     const char *filename,
-    const VECTOR *pos,
+    const AcknexTypesVECTOR *pos,
     void *action_fn,
     u32 client_id,
     u32 is_server_owned,
@@ -210,18 +210,18 @@ void               Acknex_InsertStruct20VectorRange(
     const K22EntContactRecord *value);
 void               Acknex_ErrorDispatch_Error(s32 error_code, const char *detail_a, s32 detail_b);
 void              *CWorldEntityMgr_LoadModelAssetWithLODs(const char *filename, u32 load_flags);
-void               CWorldEntityMgr_SetEntityModelAsset(ENTITY *entity, K22EntAssetHeader *asset);
+void               CWorldEntityMgr_SetEntityModelAsset(AcknexTypesENTITY *entity, K22EntAssetHeader *asset);
 K22EntBoneState   *CWorldEntityMgr_GetOrBuildEntityBoneBuffer(K22EntRuntimeRecord *entity);
 void               CCScriptVM_UpdateScheduler(void);
 u32                CCScriptVM_ExecuteFunction(u32 func_ptr);
 s32                CCScriptVM_DispatchFunctionCall(void *callback);
 
 /* Module functions (entity/acknex_entity_api_ops) */
-void               Acknex_DispatchEntityCollisionEvents(const K22EntCollisionInfo *hit_info, ENTITY *entity, const K22Vec3f *hit_pos);
-var                Acknex_EntMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_dist);
-var                Acknex_EntCycleOrEntFrame(ENTITY *entity, const char *scene_name, var percent_var, var blend_percent, u32 mode_flags);
+void               Acknex_DispatchEntityCollisionEvents(const K22EntCollisionInfo *hit_info, AcknexTypesENTITY *entity, const K22Vec3f *hit_pos);
+var                Acknex_EntMoveImpl(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *rel_dist, const AcknexTypesVECTOR *abs_dist);
+var                Acknex_EntCycleOrEntFrame(AcknexTypesENTITY *entity, const char *scene_name, var percent_var, var blend_percent, u32 mode_flags);
 s32                Acknex_FlushClientSkillBuffer(void *entity_ptr, u32 flags);
-ENTITY            *Acknex_EntCreateOrEntCreatelocal(const char *filename, const VECTOR *pos, void *action_fn, s32 local_flag);
+AcknexTypesENTITY            *Acknex_EntCreateOrEntCreatelocal(const char *filename, const AcknexTypesVECTOR *pos, void *action_fn, s32 local_flag);
 u32                Acknex_UpdateKeyboardAndMovementAxes(void);
 void K22_THISCALL  Acknex_Vector20InsertElement(
     K22EntContactVector *vec,
@@ -229,7 +229,7 @@ void K22_THISCALL  Acknex_Vector20InsertElement(
     K22EntContactRecord *pos,
     const K22EntContactRecord *item);
 void               Acknex_LinkBspTreeNodeParents(K22WmbBspNode *node, K22WmbBspNode *parent);
-var                Acknex_EntMorphOrEntMorphskin(const char *filename, ENTITY *entity, s32 morph_flag);
+var                Acknex_EntMorphOrEntMorphskin(const char *filename, AcknexTypesENTITY *entity, s32 morph_flag);
 var  K22_FASTCALL  Acknex_EntDispatch_EntAnimate(K22EntRuntimeRecord *entity, s32 mode);
 void               Acknex_TickScriptSchedulerAndKeyEvents(void);
 void               Acknex_RegisterBuiltinEngineMapAndEntitySymbols(void);

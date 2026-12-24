@@ -21,8 +21,8 @@ typedef struct K22ScriptThread {
     void                   *func_ptr;
     s32                     pc;
     var                     wait_ticks;
-    ENTITY                 *my_entity;
-    ENTITY                 *you_entity;
+    AcknexTypesENTITY                 *my_entity;
+    AcknexTypesENTITY                 *you_entity;
 } K22ScriptThread;
 
 #pragma pack(pop)

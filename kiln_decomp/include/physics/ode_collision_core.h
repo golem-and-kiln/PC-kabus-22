@@ -27,7 +27,7 @@
 
 #pragma pack(push, 4)
 
-typedef struct K22SphereTreeNode K22SphereTreeNode;
+typedef struct OdeCollisionCoreK22SphereTreeNode K22SphereTreeNode;
 typedef struct K22SphereTreePool K22SphereTreePool;
 typedef struct K22SphereTreeFifo K22SphereTreeFifo;
 typedef struct K22SphereTreeBroadphase K22SphereTreeBroadphase;
@@ -38,7 +38,7 @@ typedef struct K22OdeCollisionBody K22OdeCollisionBody;
 typedef struct K22OdeCollisionBodyVtbl K22OdeCollisionBodyVtbl;
 typedef struct K22OdeCollider K22OdeCollider;
 
-struct K22SphereTreeNode {
+struct OdeCollisionCoreK22SphereTreeNode {
     K22Vec3f           center;
     f32                radius;
     f32                radius_sq;
@@ -175,15 +175,15 @@ struct K22OdeCollider {
     u32                  shape_param;
     u32                  shape_type;
     K22SphereTreeNode   *broadphase_node;
-    ENTITY              *entity;
+    AcknexTypesENTITY              *entity;
 };
 
-typedef struct K22CollidableEntity {
-    ENTITY base;
+typedef struct OdeCollisionCoreK22CollidableEntity {
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x10];
     u32    phys_body_id;
     u32    collider_id;
-} K22CollidableEntity;
+} OdeCollisionCoreK22CollidableEntity;
 
 #pragma pack(pop)
 
@@ -208,7 +208,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollisionBody, entity_id) == 0x30, "K22OdeC
 K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollisionBody, ode_body) == 0x34, "K22OdeCollisionBody.ode_body mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22OdeCollisionBody, inertia_begin) == 0x3C, "K22OdeCollisionBody.inertia_begin mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22OdeCollider) == 0x28, "K22OdeCollider must be 0x28 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22CollidableEntity, collider_id) == 0x26C, "K22CollidableEntity.collider_id mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeCollisionCoreK22CollidableEntity, collider_id) == 0x26C, "K22CollidableEntity.collider_id mismatch");
 
 /* Quarantined ODE / CRT prototypes verified in symbol_addrs.txt */
 void              mw_proc_005846d0(void *ode_body);
@@ -267,6 +267,6 @@ void K22_THISCALL CPhysicsOde_SerializeEntityColliderToStream(
 void K22_THISCALL CPhysicsOde_FreeSphereTreeNode(
     K22SphereTreePool *self,
     K22SphereTreeNode *node);
-K22OdeCollider   *CPhysicsOde_UnregisterEntityCollider(const K22CollidableEntity *entity);
+K22OdeCollider   *CPhysicsOde_UnregisterEntityCollider(const OdeCollisionCoreK22CollidableEntity *entity);
 
 #endif /* K22_PHYSICS_ODE_COLLISION_CORE_H */

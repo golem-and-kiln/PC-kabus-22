@@ -79,46 +79,46 @@ void                CWorldEntityMgr_AllocNetSyncBuffers(s32 entry_count);
 
 /* Cross-module engine prototypes (grounded in config/symbol_addrs.txt) */
 f32           CMath_GetRandomSignedAngleDeg(f32 angle_deg);
-void          CMath_GenerateRandomVector(const K22Vec3f *src_vec, VECTOR *dst_vec);
+void          CMath_GenerateRandomVector(const K22Vec3f *src_vec, AcknexTypesVECTOR *dst_vec);
 void          CWorldEntityMgr_CheckFlushBroadcastBuffer(u32 flags);
 void          CWorldEntityMgr_FlushBroadcastSendBuffer(u32 send_flags);
 u32           CWorldEntityMgr_ValidateRingBufferBounds(void *net_stream, s32 min_bytes);
-ENTITY       *CWorldEntityMgr_CreateEntityInstance(
+AcknexTypesENTITY       *CWorldEntityMgr_CreateEntityInstance(
     const char *model_name,
-    const VECTOR *pos,
+    const AcknexTypesVECTOR *pos,
     void *callback,
     s32 client_id,
     s32 local_flag,
     s32 eflags
 );
-ENTITY       *CWorldEntityMgr_FindEntityById(s32 id);
-u32           CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, ENTITY *my_entity, ENTITY *you_entity);
-void          AcknexApi_Remove(ENTITY *entity);
+AcknexTypesENTITY       *CWorldEntityMgr_FindEntityById(s32 id);
+u32           CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, AcknexTypesENTITY *my_entity, AcknexTypesENTITY *you_entity);
+void          AcknexApi_Remove(AcknexTypesENTITY *entity);
 K22ScriptVar *CCScriptVM_ReadArrayValues(void *net_stream);
-STRING       *CCScriptVM_ExecuteEntityAction(void *net_stream);
-void          CCScriptVM_SetEntityProperty(void *net_stream, ENTITY *entity, s32 is_vector);
+AcknexTypesSTRING       *CCScriptVM_ExecuteEntityAction(void *net_stream);
+void          CCScriptVM_SetEntityProperty(void *net_stream, AcknexTypesENTITY *entity, s32 is_vector);
 u8            CCScriptVM_ReadByteFromRingBuffer(void *net_stream);
 s32           CCScriptVM_ReadInt16(void *net_stream);
 s32           CCScriptVM_ReadInt24(void *net_stream);
 s32           CCScriptVM_ReadInt32(void *net_stream);
 u32           CCScriptVM_ProcessInputBitmask(u32 mask);
 void          CCScriptVM_ParseSmoothedFloatToken(void);
-void          CCScriptVM_SetEntityFrameIndex(ENTITY *entity, var frame_val, var next_frame_val);
+void          CCScriptVM_SetEntityFrameIndex(AcknexTypesENTITY *entity, var frame_val, var next_frame_val);
 void          Acknex_BlendEntityAnimationFrames(
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     s32 frame_val,
     s32 next_frame_val,
     s32 unused_a,
     s32 unused_b
 );
-void          CCScriptVM_UpdateEntityDynamicLight(ENTITY *entity);
-void          CCScriptVM_SyncEntityLightColor(ENTITY *entity);
+void          CCScriptVM_UpdateEntityDynamicLight(AcknexTypesENTITY *entity);
+void          CCScriptVM_SyncEntityLightColor(AcknexTypesENTITY *entity);
 void          CWorldEntityMgr_RegisterObjectHandle(void *handle_table, void *object, u32 handle_id);
-void          CCScriptVM_DestroyEntity(ENTITY *entity, s32 skip_unlink);
-C_LINK       *CCScriptVM_FindObjectByHandleId(s32 handle_id);
+void          CCScriptVM_DestroyEntity(AcknexTypesENTITY *entity, s32 skip_unlink);
+AcknexTypesC_LINK       *CCScriptVM_FindObjectByHandleId(s32 handle_id);
 void          CAudioMgr_PlayEntitySoundChannel(
     void *entity_render_slot,
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     f32 volume_or_range,
     s32 channel_handle
 );
@@ -126,7 +126,7 @@ void          CParticlePoolMgr_SpawnParticles(
     void *effect_fn,
     s32 count,
     const K22Vec3f *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *vel,
     void *particle_mgr_param
 );
 

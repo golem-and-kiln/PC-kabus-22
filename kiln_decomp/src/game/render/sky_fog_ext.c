@@ -846,7 +846,7 @@ void CRenderEngine_RenderCurvedSkyDomeLayer(s32 alpha)
 }
 
 /* Dispatches rendering for sky/scene entities (dome clouds, horizon backdrop, skybox cube, models, sprites). */
-void CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer)
+void CRenderEngine_RenderSkyEntityLayers(AcknexTypesENTITY *sky_entity, var layer)
 {
     K22SkyExtEntity *ent = (K22SkyExtEntity *)sky_entity;
     const K22Vec3f *cam_pos = (const K22Vec3f *)(const void *)&g_ren_state_458;
@@ -1018,7 +1018,7 @@ void CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer)
 }
 
 /* Sets UV scrolling, color tint, blend states, and renders a single scrolling sky cloud layer. */
-void CRenderEngine_RenderScrollingSkyCloudLayer(ENTITY *entity, s32 layer_idx)
+void CRenderEngine_RenderScrollingSkyCloudLayer(AcknexTypesENTITY *entity, s32 layer_idx)
 {
     K22SkyExtD3dDevice9 *device = *(K22SkyExtD3dDevice9 **)(void *)&g_pD3DDevice;
     K22SkyExtEntity *sky_ent = (K22SkyExtEntity *)entity;

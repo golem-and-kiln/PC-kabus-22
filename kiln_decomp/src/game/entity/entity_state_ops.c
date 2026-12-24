@@ -16,7 +16,7 @@ static f32 read_f32_state_bits(u32 state_bits)
     return value;
 }
 
-static void copy_record64_fields(K22Record64 *dst, const K22Record64 *src)
+static void copy_record64_fields(EntityStateOpsK22Record64 *dst, const EntityStateOpsK22Record64 *src)
 {
     dst->dw_00 = src->dw_00;
     dst->dw_04 = src->dw_04;
@@ -65,7 +65,7 @@ u32 CWorldEntityMgr_GetEntityRenderTechnique(const K22VmEntityFull *entity)
         return 0U;
     }
 
-    technique = (u32)((const ENTITY *)asset)->lightrange;
+    technique = (u32)((const AcknexTypesENTITY *)asset)->lightrange;
     if (technique != 0U) {
         return technique;
     }
@@ -77,7 +77,7 @@ u32 CWorldEntityMgr_GetEntityRenderTechnique(const K22VmEntityFull *entity)
         return g_ren_state_33;
     }
 
-    asset_flags = (u32)((const ENTITY *)asset)->tilt;
+    asset_flags = (u32)((const AcknexTypesENTITY *)asset)->tilt;
     if ((asset_flags & K22_TECHNIQUE_TILT_BIT7_MASK) != 0U) {
         return g_ent_state_17;
     }
@@ -91,7 +91,7 @@ u32 CWorldEntityMgr_GetEntityRenderTechnique(const K22VmEntityFull *entity)
     return 0U;
 }
 
-void CWorldEntityMgr_ReleaseEntityRenderSlot(ENTITY *entity)
+void CWorldEntityMgr_ReleaseEntityRenderSlot(AcknexTypesENTITY *entity)
 {
     K22DynamicLightSlot *slots = (K22DynamicLightSlot *)(uintptr_t)g_ren_state_89;
     s32 slot_count = (s32)g_ren_state_21;
@@ -127,13 +127,13 @@ void CWorldEntityMgr_CalcEntityCameraVector(void)
     write_f32_state_bits(&g_ren_state_477, read_f32_state_bits(g_ren_state_460) - pos_z);
 }
 
-K22Record64 *CWorldEntityMgr_CopyElement64(K22Record64 *dst, const K22Record64 *src)
+EntityStateOpsK22Record64 *CWorldEntityMgr_CopyElement64(EntityStateOpsK22Record64 *dst, const EntityStateOpsK22Record64 *src)
 {
     copy_record64_fields(dst, src);
     return dst;
 }
 
-void CWorldEntityMgr_HeapSiftUp(K22Record64 *heap, s32 hole_idx, s32 top_idx, K22Record64 item, K22Record64Pred pred)
+void CWorldEntityMgr_HeapSiftUp(EntityStateOpsK22Record64 *heap, s32 hole_idx, s32 top_idx, EntityStateOpsK22Record64 item, K22Record64Pred pred)
 {
     s32 parent_idx = (hole_idx - 1) / 2;
 
@@ -146,7 +146,7 @@ void CWorldEntityMgr_HeapSiftUp(K22Record64 *heap, s32 hole_idx, s32 top_idx, K2
     heap[hole_idx] = item;
 }
 
-void CWorldEntityMgr_CopyElements64(K22Record64 *dst, u32 count, const K22Record64 *src)
+void CWorldEntityMgr_CopyElements64(EntityStateOpsK22Record64 *dst, u32 count, const EntityStateOpsK22Record64 *src)
 {
     u32 remaining = count;
 
@@ -159,7 +159,7 @@ void CWorldEntityMgr_CopyElements64(K22Record64 *dst, u32 count, const K22Record
     }
 }
 
-K22Record64 *CWorldEntityMgr_CopyRange64(const K22Record64 *first, const K22Record64 *last, K22Record64 *dst)
+EntityStateOpsK22Record64 *CWorldEntityMgr_CopyRange64(const EntityStateOpsK22Record64 *first, const EntityStateOpsK22Record64 *last, EntityStateOpsK22Record64 *dst)
 {
     while (first != last) {
         if (dst != NULL) {
@@ -231,13 +231,13 @@ u32 CWorldEntityMgr_CullEntityFrustum(void)
     return clip_mask;
 }
 
-void CWorldEntityMgr_RotateRange64(K22Record64 *first, K22Record64 *mid, K22Record64 *last)
+void CWorldEntityMgr_RotateRange64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last)
 {
     ptrdiff_t total = last - first;
     ptrdiff_t shift = mid - first;
     ptrdiff_t cycle_count = total;
     ptrdiff_t remainder = shift;
-    K22Record64 *start_elem;
+    EntityStateOpsK22Record64 *start_elem;
 
     while (remainder != 0) {
         ptrdiff_t next_rem = cycle_count % remainder;
@@ -251,9 +251,9 @@ void CWorldEntityMgr_RotateRange64(K22Record64 *first, K22Record64 *mid, K22Reco
 
     start_elem = first + cycle_count;
     while (cycle_count != 0) {
-        K22Record64 held_record = *start_elem;
-        K22Record64 *hole = start_elem;
-        K22Record64 *next = (start_elem + shift == last) ? first : (start_elem + shift);
+        EntityStateOpsK22Record64 held_record = *start_elem;
+        EntityStateOpsK22Record64 *hole = start_elem;
+        EntityStateOpsK22Record64 *next = (start_elem + shift == last) ? first : (start_elem + shift);
 
         while (next != hole) {
             ptrdiff_t tail_dist;
@@ -282,7 +282,7 @@ void CWorldEntityMgr_ForwardToPhysicsMgr(K22Vec3f *vec)
 
 void CWorldEntityMgr_MarkEntryDirtyById(u32 entry_id)
 {
-    K22ActiveEntry44 *entry = CWorldEntityMgr_FindActiveEntryById(entry_id);
+    EntityStateOpsK22ActiveEntry44 *entry = CWorldEntityMgr_FindActiveEntryById(entry_id);
 
     if (entry != NULL) {
         entry->flags |= K22_ACTIVE_ENTRY_DIRTY_FLAG;
@@ -305,13 +305,13 @@ void *CWorldEntityMgr_AppendVertexData44(void *dst, u32 count, const void *src)
     return dst_bytes + count * 0x2CU;
 }
 
-K22Record64 *CWorldEntityMgr_Thunk_CopyElements64(K22Record64 *dst, u32 count, const K22Record64 *src)
+EntityStateOpsK22Record64 *CWorldEntityMgr_Thunk_CopyElements64(EntityStateOpsK22Record64 *dst, u32 count, const EntityStateOpsK22Record64 *src)
 {
     CWorldEntityMgr_CopyElements64(dst, count, src);
     return dst + count;
 }
 
-void CWorldEntityMgr_TriggerEntityBatchUpdate(const ENTITY *entity)
+void CWorldEntityMgr_TriggerEntityBatchUpdate(const AcknexTypesENTITY *entity)
 {
     u32 raw_index = (u32)entity->link.index & K22_ENTITY_ID_INDEX_MASK;
 

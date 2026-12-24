@@ -69,7 +69,7 @@ typedef struct K22Vertex44Vector {
     K22Vertex44 *end;
 } K22Vertex44Vector;
 
-typedef struct K22OdeContactRecord44 {
+typedef struct OdeJointsExtK22OdeContactRecord44 {
     K22Vec3f pos;
     u32      pad_0x0c;
     K22Vec3f normal;
@@ -77,7 +77,7 @@ typedef struct K22OdeContactRecord44 {
     f32      depth;
     void    *geom_a;
     void    *geom_b;
-} K22OdeContactRecord44;
+} OdeJointsExtK22OdeContactRecord44;
 
 typedef struct K22OdeContactEntry104 {
     u32                   surface_mode;
@@ -86,7 +86,7 @@ typedef struct K22OdeContactEntry104 {
     f32                   bounce;
     f32                   bounce_vel;
     u32                   pad_0x14[6];
-    K22OdeContactRecord44 contact;
+    OdeJointsExtK22OdeContactRecord44 contact;
     u32                   pad_0x58[4];
 } K22OdeContactEntry104;
 
@@ -159,7 +159,7 @@ typedef struct K22PhysicsMgrTraceView {
 } K22PhysicsMgrTraceView;
 
 typedef struct K22JointEntityView {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x10];
     u32    phys_body_id;
 } K22JointEntityView;
@@ -238,9 +238,9 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22TraceHit64, hit_pos) == 0x20, "K22TraceHit64.h
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceHit64, hit_normal) == 0x2C, "K22TraceHit64.hit_normal mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceHit64, depth) == 0x38, "K22TraceHit64.depth mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22TraceHit64, geom_or_tri) == 0x3C, "K22TraceHit64.geom_or_tri mismatch");
-K22_ASSERT_X86_LAYOUT(sizeof(K22OdeContactRecord44) == 0x2C, "K22OdeContactRecord44 must be 44 bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeContactRecord44, geom_a) == 0x24, "K22OdeContactRecord44.geom_a mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22OdeContactRecord44, geom_b) == 0x28, "K22OdeContactRecord44.geom_b mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(OdeJointsExtK22OdeContactRecord44) == 0x2C, "K22OdeContactRecord44 must be 44 bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeJointsExtK22OdeContactRecord44, geom_a) == 0x24, "K22OdeContactRecord44.geom_a mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(OdeJointsExtK22OdeContactRecord44, geom_b) == 0x28, "K22OdeContactRecord44.geom_b mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22OdeContactEntry104) == 0x68, "K22OdeContactEntry104 must be 104 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22OdeContactEntry104, contact) == 0x2C, "K22OdeContactEntry104.contact mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22ContactClusterHeader) == 0x3C, "K22ContactClusterHeader must be 60 bytes");

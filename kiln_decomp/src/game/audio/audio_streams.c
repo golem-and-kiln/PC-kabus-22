@@ -302,7 +302,7 @@ u32 CAudioMgr_DecodeVorbisStreamToPcm(
     void *vorbis_file,
     const void *ogg_data,
     u32 ogg_size,
-    K22WaveFormatEx *wave_fmt,
+    AudioDsoundK22WaveFormatEx *wave_fmt,
     u8 **out_pcm_buf,
     u32 *out_pcm_size)
 {
@@ -379,7 +379,7 @@ u32 CAudioMgr_DecodeVorbisStreamToPcm(
 u32 CAudioMgr_ParseRiffWaveHeaderAndDataChunk(
     const u8 *wav_data,
     s32 wav_size,
-    K22WaveFormatEx *out_fmt,
+    AudioDsoundK22WaveFormatEx *out_fmt,
     const u8 **out_pcm_data,
     u32 *out_pcm_size)
 {
@@ -627,7 +627,7 @@ s32 CAudioMgr_LoadRiffWaveBufferToSoundSample(
     u32 flags)
 {
     K22DsBufferDesc *ds_desc;
-    K22WaveFormatEx *wave_fmt;
+    AudioDsoundK22WaveFormatEx *wave_fmt;
     const u8 *pcm_src = NULL;
     u8 *pcm_dst;
 
@@ -652,7 +652,7 @@ s32 CAudioMgr_LoadRiffWaveBufferToSoundSample(
     }
 
     ds_desc = (K22DsBufferDesc *)Acknex_AllocZeroMemory((u32)sizeof(K22DsBufferDesc));
-    wave_fmt = (K22WaveFormatEx *)Acknex_AllocZeroMemory((u32)sizeof(K22WaveFormatEx));
+    wave_fmt = (AudioDsoundK22WaveFormatEx *)Acknex_AllocZeroMemory((u32)sizeof(AudioDsoundK22WaveFormatEx));
     if (ds_desc == NULL || wave_fmt == NULL) {
         sample->flags |= K22_SND_FLAG_ERROR;
         g_aud_state_26 = K22_AUD_ERR_DSOUND_FAIL;
@@ -710,7 +710,7 @@ s32 CAudioMgr_DecodeOggVorbisBufferToSoundSample(
     K22OggCallbacks callbacks;
     K22OggVorbisFile vorbis_file;
     K22DsBufferDesc *ds_desc;
-    K22WaveFormatEx *wave_fmt;
+    AudioDsoundK22WaveFormatEx *wave_fmt;
     u8 *pcm_buf = NULL;
     s32 status;
 
@@ -752,7 +752,7 @@ s32 CAudioMgr_DecodeOggVorbisBufferToSoundSample(
     }
 
     ds_desc = (K22DsBufferDesc *)Acknex_AllocZeroMemory((u32)sizeof(K22DsBufferDesc));
-    wave_fmt = (K22WaveFormatEx *)Acknex_AllocZeroMemory((u32)sizeof(K22WaveFormatEx));
+    wave_fmt = (AudioDsoundK22WaveFormatEx *)Acknex_AllocZeroMemory((u32)sizeof(AudioDsoundK22WaveFormatEx));
     if (ds_desc == NULL || wave_fmt == NULL) {
         sample->flags |= K22_SND_FLAG_ERROR;
         g_aud_state_26 = K22_AUD_ERR_DSOUND_FAIL;
@@ -794,7 +794,7 @@ s32 CAudioMgr_DecodeOggVorbisBufferToSoundSample(
 /* Reaps finished transient audio streams, clamps volume vars, and syncs CD mixer volume. */
 void CAudioMgr_UpdateAudioStreamsAndVolume(void)
 {
-    SOUND **stream_sounds = (SOUND **)(void *)&g_aud_state_12;
+    AcknexTypesSOUND **stream_sounds = (AcknexTypesSOUND **)(void *)&g_aud_state_12;
     const s32 *stream_handles = (const s32 *)(const void *)&g_aud_state_11;
     var *sound_vol_var = (var *)(uintptr_t)g_aud_state_10;
     s32 slot_idx;
@@ -803,7 +803,7 @@ void CAudioMgr_UpdateAudioStreamsAndVolume(void)
     for (slot_idx = 0; slot_idx < K22_AUD_ACTIVE_STREAM_SLOTS; ++slot_idx) {
         if (stream_sounds[slot_idx] != NULL &&
             CAudioMgr_IsSoundChannelPlaying(stream_handles[slot_idx]) < 0) {
-            SOUND *sound_obj = stream_sounds[slot_idx];
+            AcknexTypesSOUND *sound_obj = stream_sounds[slot_idx];
 
             if (sound_obj->buffer != NULL) {
                 K22SoundSample *sample = (K22SoundSample *)sound_obj->buffer;

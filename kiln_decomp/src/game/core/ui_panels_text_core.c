@@ -1,8 +1,7 @@
 /* Core UI overlay state, GDI/D3DX font helpers, splash window registration, message pumping, and DirectShow texture filter init. */
 
 #include "core/ui_panels_text_core.h"
-
-#include <objbase.h>
+#include "types/win32_compat.h"
 #include <string.h>
 
 static const GUID k_clsid_video_texture_renderer = {
@@ -100,7 +99,7 @@ void Acknex_HideWindowNoResize(K22Hwnd hwnd)
 }
 
 /* Counts newline-delimited lines in a STRING object and stores the count in ext_state. */
-void Acknex_CountTextLines(STRING *str_obj)
+void Acknex_CountTextLines(AcknexTypesSTRING *str_obj)
 {
     K22ScriptStringObj *ext_str = (K22ScriptStringObj *)str_obj;
     const char *cursor = ext_str->base.chars;
@@ -225,7 +224,7 @@ void Acknex_PumpPendingWindowsMessages(void)
 }
 
 /* Converts a 0..100 fixed-point alpha to an ARGB alpha mask and optionally packs color into g_core_state_77. */
-u32 Acknex_ComputePanelAlphaMask(var alpha, const COLOR *color)
+u32 Acknex_ComputePanelAlphaMask(var alpha, const AcknexTypesCOLOR *color)
 {
     s32 clamped_alpha = (alpha < 0) ? 0 : alpha;
     s64 scaled = (s64)clamped_alpha * K22_ALPHA_SCALE_FIXED;
@@ -236,7 +235,7 @@ u32 Acknex_ComputePanelAlphaMask(var alpha, const COLOR *color)
         alpha_byte = K22_ALPHA_BYTE_MAX;
     }
     if (color != NULL) {
-        VECTOR color_vec;
+        AcknexTypesVECTOR color_vec;
         s32 packed_rgb;
 
         color_vec.x = color->blue;

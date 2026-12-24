@@ -1,7 +1,7 @@
 /* Save-game binary snapshot LZSS compression and buffered file decompression. */
 
 #include "vfs/save_lzss.h"
-#include <io.h>
+#include "types/win32_compat.h"
 #include <string.h>
 
 s32         g_save_lzss_lchild[SAVE_LZSS_RING_SIZE + 1];
@@ -447,12 +447,12 @@ s32 CSaveSystem_SavePackFile(const char *filepath)
 /* Computes the serialized byte size needed to snapshot all active dynamic world entities. */
 s32 CSaveSystem_CalculateEntityStatePacketSize(void)
 {
-    const K22Entity *entity;
+    const SaveLzssK22Entity *entity;
     s32 total_bytes = 8;
 
-    for (entity = (const K22Entity *)g_pEntityListHead;
+    for (entity = (const SaveLzssK22Entity *)g_pEntityListHead;
          entity != NULL;
-         entity = (const K22Entity *)entity->base.link.next) {
+         entity = (const SaveLzssK22Entity *)entity->base.link.next) {
         if (entity->base.emask != 0 &&
             ((u32)entity->base.link.index & SAVE_ENTITY_HANDLE_PREFIX_MASK) != SAVE_ENTITY_LEVEL_HANDLE_TAG) {
             total_bytes += SAVE_ENTITY_BASE_PACKET_BYTES;
@@ -467,11 +467,11 @@ s32 CSaveSystem_CalculateEntityStatePacketSize(void)
 /* Serializes all active dynamic world entities and their link references into g_save_buffer. */
 u32 CSaveSystem_SaveAllWorldEntitiesToStream(void)
 {
-    const K22Entity *entity;
+    const SaveLzssK22Entity *entity;
 
-    for (entity = (const K22Entity *)g_pEntityListHead;
+    for (entity = (const SaveLzssK22Entity *)g_pEntityListHead;
          entity != NULL;
-         entity = (const K22Entity *)entity->base.link.next) {
+         entity = (const SaveLzssK22Entity *)entity->base.link.next) {
         s32 event_id;
 
         if (entity->base.emask == 0 ||

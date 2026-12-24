@@ -5,14 +5,14 @@
 /* Purges active entities, resets ODE physics colliders, and restores saved dynamic entities. */
 s32 CCScriptVM_DeserializeGameEntities(void)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
     s32 entity_id;
 
     CCScriptVM_PurgeAllEntities();
     CPhysicsOde_ShutdownPhysicsWorld();
     CPhysicsOde_InitializePhysicsWorld();
 
-    for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+    for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
         if (entity->emask == 0 && CCScriptVM_IsEntityRenderable(entity) != 0U) {
             CPhysicsOde_RegisterEntityCollider(entity);
         }
@@ -20,7 +20,7 @@ s32 CCScriptVM_DeserializeGameEntities(void)
 
     entity_id = (s32)CSaveSystem_ReadBufferDword();
     while (entity_id != -1) {
-        K22Entity *loaded = (K22Entity *)CCScriptVM_AllocateAndInitSavedEntity((u32)entity_id);
+        SaveLzssK22Entity *loaded = (SaveLzssK22Entity *)CCScriptVM_AllocateAndInitSavedEntity((u32)entity_id);
         s32 event_id;
 
         Acknex_ReadFromSaveBuffer(&loaded->base.type, K22_ENTITY_CORE_SLICE_BYTES);

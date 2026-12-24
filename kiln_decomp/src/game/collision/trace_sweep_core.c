@@ -302,7 +302,7 @@ void CCollisionBsp_TestPickRayIndexedMesh(void *d3dx_mesh)
     mesh->lpVtbl->UnlockVertexBuffer(mesh);
 }
 
-void K22_FASTCALL CCollisionBsp_ClampMovementBBoxToLevelBounds(ENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out)
+void K22_FASTCALL CCollisionBsp_ClampMovementBBoxToLevelBounds(AcknexTypesENTITY *entity, K22Vec3f *bmin_out, K22Vec3f *bmax_out)
 {
     K22SpatialEntity          *spatial = (K22SpatialEntity *)entity;
     const K22SpatialAssetDesc *asset;
@@ -356,7 +356,7 @@ void CCollisionBsp_SlideAndCollideMovingEntity(
     K22Vec3f       *pos_vec,
     const K22Vec3f *bmin,
     const K22Vec3f *bmax,
-    ENTITY         *entity)
+    AcknexTypesENTITY         *entity)
 {
     K22SpatialEntity *spatial = (K22SpatialEntity *)entity;
     K22Vec3f          orig_move = *move_vec;
@@ -729,11 +729,11 @@ u32 CCollisionBsp_ExecuteTraceOrSonarQuery(const K22Vec3f *start_pos, const K22V
                 u32 hit_flags = trace_out.hit_entity->asset->flags;
                 if ((hit_flags & K22_TRACE_ENT_FLAG_IS_WORLD) != 0U) {
                     if (hull_kind == 1U) {
-                        Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)narrow_min, &src_bmin);
-                        Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)g_ack_hull_narrowmax, &src_bmax);
+                        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)narrow_min, &src_bmin);
+                        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)g_ack_hull_narrowmax, &src_bmax);
                     } else if (hull_kind == 2U || hull_kind == 3U) {
-                        Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)fat_min, &src_bmin);
-                        Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)g_ack_hull_fatmax, &src_bmax);
+                        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)fat_min, &src_bmin);
+                        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)g_ack_hull_fatmax, &src_bmax);
                     }
                 } else if ((hit_flags & K22_TRACE_ENT_FLAG_HAS_TERRAIN) != 0U) {
                     if (hull_kind == 1U) {

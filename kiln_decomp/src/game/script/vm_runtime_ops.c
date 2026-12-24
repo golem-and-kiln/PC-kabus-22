@@ -3,10 +3,10 @@
 #include "script/vm_runtime_ops.h"
 
 /* Tears down an entity's physics collider, tasks, render/audio slots, and handle tag. */
-void CCScriptVM_DestroyEntity(ENTITY *entity, s32 skip_unlink)
+void CCScriptVM_DestroyEntity(AcknexTypesENTITY *entity, s32 skip_unlink)
 {
     K22VmEntity *ext = (K22VmEntity *)entity;
-    ENTITY *sentinel = (ENTITY *)&g_ent_state_48;
+    AcknexTypesENTITY *sentinel = (AcknexTypesENTITY *)&g_ent_state_48;
     u32 handle_tag = (u32)entity->link.index & K22_HANDLE_PREFIX_MASK;
 
     if (entity == sentinel || handle_tag == K22_LEVEL_ENTITY_TYPE_TAG) {

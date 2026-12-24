@@ -51,21 +51,21 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22ParticleBspData, surfaces) == 0x60, "K22Partic
 K22_ASSERT_X86_LAYOUT(offsetof(K22ParticleAssetDesc, bsp_data) == 0x30, "K22ParticleAssetDesc.bsp_data mismatch");
 
 /* Module functions */
-PARTICLE *CParticlePoolMgr_FreeParticleToPool(CParticlePoolMgr *pool, PARTICLE *prev, PARTICLE *particle);
+AcknexTypesPARTICLE *CParticlePoolMgr_FreeParticleToPool(CParticlePoolMgr *pool, AcknexTypesPARTICLE *prev, AcknexTypesPARTICLE *particle);
 void      CParticlePoolMgr_ResetParticlePoolSlots(CParticlePoolMgr *pool);
 void      CParticlePoolMgr_AllocAndInitParticlePool(void);
 void      CParticlePoolMgr_SpawnParticles(
     void *effect_fn,
     s32 count,
     const K22Vec3f *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *vel,
     void *particle_mgr_param);
 void      CParticlePoolMgr_TickAllParticlesAndEvents(void);
 void      CParticlePoolMgr_RenderParticleBatches(void *asset_ptr);
 
 /* Cross-module engine functions */
 void   *CRenderEngine_AllocLevelMemory(u32 size_bytes);
-ENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
+AcknexTypesENTITY *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
 void    CMath_GenerateRandomVector(const K22Vec3f *src_vec, var *dst_var_vec);
 u32     CCScriptVM_ExecuteFunction(u32 func_ptr);
 void    Acknex_RenderBspSurfacePolygon(K22ParticleBspSurface *surface);

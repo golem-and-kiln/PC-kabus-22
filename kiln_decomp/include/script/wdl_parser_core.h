@@ -80,7 +80,7 @@ typedef struct K22WdlOperandDesc {
 } K22WdlOperandDesc;
 
 typedef struct K22ScriptStringObj {
-    STRING base;
+    AcknexTypesSTRING base;
     s32    ext_state;
     s32    ext_index;
 } K22ScriptStringObj;
@@ -126,7 +126,7 @@ u32   CScriptCompiler_ExpectParameterToken(void);
 s32   CScriptCompiler_ParseFixedPointNumber(s32 mode);
 u32   CScriptCompiler_ParseFloatParameter(void);
 void  CScriptCompiler_ConcatenateStringTokens(void);
-STRING *CScriptCompiler_CreateOrRegisterStringSymbol(
+AcknexTypesSTRING *CScriptCompiler_CreateOrRegisterStringSymbol(
     const char *init_text,
     const char *symbol_name,
     s32 length,
@@ -167,6 +167,6 @@ s32   Acknex_DefineGlobalScriptVarOrArray(
     const var *init_values
 );
 s32   Acknex_RegisterSymbol(const char *name, s32 sym_type, void *obj_ptr, s32 flags);
-void  Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags);
+void  Acknex_StrCatImpl(AcknexTypesSTRING *dst, const char *src, s32 length, s32 flags);
 
 #endif /* K22_SCRIPT_WDL_PARSER_CORE_H */

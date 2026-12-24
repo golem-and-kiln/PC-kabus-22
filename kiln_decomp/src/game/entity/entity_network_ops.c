@@ -27,12 +27,12 @@ static void reset_broadcast_ring(K22VmRingBuffer *ring)
     ring->flags = 0U;
 }
 
-static ENTITY *resolve_replica_target(s32 has_level)
+static AcknexTypesENTITY *resolve_replica_target(s32 has_level)
 {
     s32 ent_id = CCScriptVM_ReadInt16(&g_cscript_vm);
 
     if (has_level != 0) {
-        ENTITY *resolved = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
+        AcknexTypesENTITY *resolved = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
 
         if (resolved != NULL) {
             return resolved;
@@ -42,7 +42,7 @@ static ENTITY *resolve_replica_target(s32 has_level)
             g_ent_state_77 = (next_skip < 0) ? 0U : (u32)next_skip;
         }
     }
-    return (ENTITY *)(void *)&g_ent_state_48;
+    return (AcknexTypesENTITY *)(void *)&g_ent_state_48;
 }
 
 static void interpolate_entity_position(K22NetEntityExt *ext)
@@ -83,7 +83,7 @@ static void interpolate_entity_position(K22NetEntityExt *ext)
     }
 
     if (pos_moved != 0) {
-        CMath_GenerateRandomVector(&ext->render.world_pos_f, (VECTOR *)&ext->base.x);
+        CMath_GenerateRandomVector(&ext->render.world_pos_f, (AcknexTypesVECTOR *)&ext->base.x);
         ext->snapshot_a.pos.x = ext->base.x;
         ext->snapshot_a.pos.y = ext->base.y;
         ext->snapshot_a.pos.z = ext->base.z;
@@ -130,7 +130,7 @@ static void interpolate_entity_angles(K22NetEntityExt *ext)
     }
 
     if (ang_moved != 0) {
-        CMath_GenerateRandomVector(&ext->render.world_angles_f, (VECTOR *)&ext->base.pan);
+        CMath_GenerateRandomVector(&ext->render.world_angles_f, (AcknexTypesVECTOR *)&ext->base.pan);
         ext->snapshot_a.angle.pan = ext->base.pan;
         ext->snapshot_a.angle.tilt = ext->base.tilt;
         ext->snapshot_a.angle.roll = ext->base.roll;
@@ -140,7 +140,7 @@ static void interpolate_entity_angles(K22NetEntityExt *ext)
 
 static void interpolate_entity_frames(K22NetEntityExt *ext)
 {
-    const K22ModelData *model_data;
+    const ModelLoaderK22ModelData *model_data;
     const u8 *model_bytes;
     f32 frame_alpha;
 
@@ -191,7 +191,7 @@ static void interpolate_entity_frames(K22NetEntityExt *ext)
 static void apply_client_delta_group_a(u8 mask_tag)
 {
     s32 replica_mode = (~((s32)mask_tag * 2)) & K22_NET_OPS_ALLOC_EXIST_MODE;
-    ENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(replica_mode);
+    AcknexTypesENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(replica_mode);
     K22NetEntityExt *ext = (K22NetEntityExt *)entity;
 
     if ((mask_tag & K22_NET_BIT_0) != 0U) {
@@ -215,7 +215,7 @@ static void apply_client_delta_group_a(u8 mask_tag)
         }
         ext->render.internal_flags |= K22_NET_ENTITY_ANGLE_DIRTY;
         CWorldEntityMgr_UpdateWorldBspTree(&ext->render);
-        CMath_GenerateRandomVector(&ext->render.world_scale_f, (VECTOR *)&entity->scale_x);
+        CMath_GenerateRandomVector(&ext->render.world_scale_f, (AcknexTypesVECTOR *)&entity->scale_x);
     }
     if ((mask_tag & K22_NET_BIT_2) != 0U) {
         u32 skin_byte = (u32)CCScriptVM_ReadByteFromRingBuffer(&g_cscript_vm);
@@ -243,7 +243,7 @@ static void apply_client_delta_group_a(u8 mask_tag)
 
 static void apply_client_delta_group_b(u8 mask_tag, s32 has_level)
 {
-    ENTITY *entity = resolve_replica_target(has_level);
+    AcknexTypesENTITY *entity = resolve_replica_target(has_level);
     K22NetEntityExt *ext = (K22NetEntityExt *)entity;
     const K22NetClockBlock *clocks = (const K22NetClockBlock *)(const void *)&g_ent_state_52;
 
@@ -267,7 +267,7 @@ static void apply_client_delta_group_b(u8 mask_tag, s32 has_level)
         ext->render.pos_curr[0] = ext->render.world_pos_f.x;
         ext->render.pos_curr[1] = ext->render.world_pos_f.y;
         ext->render.pos_curr[2] = ext->render.world_pos_f.z;
-        CMath_GenerateRandomVector(&ext->render.world_pos_f, (VECTOR *)&entity->x);
+        CMath_GenerateRandomVector(&ext->render.world_pos_f, (AcknexTypesVECTOR *)&entity->x);
     }
 
     if ((mask_tag & K22_NET_BIT_1) != 0U) {
@@ -359,7 +359,7 @@ static void apply_client_delta_group_b(u8 mask_tag, s32 has_level)
 
 static void apply_client_delta_group_c(u8 mask_tag, s32 has_level)
 {
-    ENTITY *entity = resolve_replica_target(has_level);
+    AcknexTypesENTITY *entity = resolve_replica_target(has_level);
     K22NetEntityExt *ext = (K22NetEntityExt *)entity;
 
     if ((mask_tag & K22_NET_BIT_0) != 0U) {
@@ -409,7 +409,7 @@ static void dispatch_client_packet_opcode(u8 opcode)
         break;
     }
     case K22_NET_PKT_REMOVE: {
-        ENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
+        AcknexTypesENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
 
         if (entity != NULL && g_bsp_state_14 != 0U) {
             CCScriptVM_DestroyEntity(entity, 0);
@@ -428,7 +428,7 @@ static void dispatch_client_packet_opcode(u8 opcode)
         }
         channel_handle = CCScriptVM_ReadInt32(&g_cscript_vm);
         if (g_bsp_state_14 != 0U) {
-            SOUND *sound = (SOUND *)CCScriptVM_FindObjectByHandleId(sound_id);
+            AcknexTypesSOUND *sound = (AcknexTypesSOUND *)CCScriptVM_FindObjectByHandleId(sound_id);
             CAudioMgr_PlayEntitySoundChannel(&ext->render, sound, range, channel_handle);
         }
         break;
@@ -438,7 +438,7 @@ static void dispatch_client_packet_opcode(u8 opcode)
         void *effect_fn = CWorldEntityMgr_FindEntityById(fn_id);
         s32 count = CCScriptVM_ReadInt16(&g_cscript_vm);
         K22Vec3f pos;
-        VECTOR vel;
+        AcknexTypesVECTOR vel;
 
         pos.x = (f32)((f64)CCScriptVM_ReadInt24(&g_cscript_vm) / K22_NET_OPS_POS_LOWRES_DIV);
         pos.y = (f32)((f64)CCScriptVM_ReadInt24(&g_cscript_vm) / K22_NET_OPS_POS_LOWRES_DIV);
@@ -473,7 +473,7 @@ static void dispatch_client_packet_opcode(u8 opcode)
         }
         break;
     case K22_NET_PKT_SET_SKILL: {
-        ENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
+        AcknexTypesENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
         s32 field_offset = CCScriptVM_ReadInt16(&g_cscript_vm);
         s32 skill_val = CCScriptVM_ReadInt32(&g_cscript_vm);
 
@@ -494,12 +494,12 @@ static void dispatch_client_packet_opcode(u8 opcode)
         break;
     }
     case K22_NET_PKT_SET_SKILL_VEC: {
-        ENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
+        AcknexTypesENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
         CCScriptVM_SetEntityProperty(&g_cscript_vm, entity, 1);
         break;
     }
     case K22_NET_PKT_SET_LOCAL_FN: {
-        ENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
+        AcknexTypesENTITY *entity = CWorldEntityMgr_AllocNetReplicaEntity(K22_NET_OPS_ALLOC_EXIST_MODE);
         s32 fn_id = CCScriptVM_ReadInt16(&g_cscript_vm);
         K22VmScriptFunc *func = (K22VmScriptFunc *)(void *)CWorldEntityMgr_FindEntityById(fn_id);
 
@@ -514,7 +514,7 @@ static void dispatch_client_packet_opcode(u8 opcode)
 
         if (g_bsp_state_14 != 0U &&
             CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG) == NULL) {
-            ENTITY *entity = CCScriptVM_AllocateEntity(ent_id);
+            AcknexTypesENTITY *entity = CCScriptVM_AllocateEntity(ent_id);
             K22NetEntityExt *ext = (K22NetEntityExt *)entity;
 
             entity->emask |= DYNAMIC;
@@ -533,7 +533,7 @@ void CWorldEntityMgr_InterpolateClientEntitiesAndSendUpdate(void)
     K22NetClockBlock *clocks = (K22NetClockBlock *)(void *)&g_ent_state_52;
     K22VmRingBuffer *client_in_ring = (K22VmRingBuffer *)(void *)&g_cscript_vm;
     K22VmRingBuffer *broadcast_ring = (K22VmRingBuffer *)(void *)&g_ent_state_61;
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
     if (g_render_freeze_flag != K22_NET_CLIENT_MODE_CL) {
         return;
@@ -551,7 +551,7 @@ void CWorldEntityMgr_InterpolateClientEntitiesAndSendUpdate(void)
 
     *(f32 *)(void *)&g_ren_state_87 = (f32)(g_sim_clock_seconds * K22_NET_OPS_TIME_REN_SCALE);
 
-    for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+    for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
         K22NetEntityExt *ext = (K22NetEntityExt *)entity;
 
         if ((entity->eflags & K22_NET_EFLAG_LOCAL_REMOVE) == 0 &&
@@ -700,7 +700,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
                     CWorldEntityMgr_CheckFlushClientBuffer(g_ent_state_80, SEND_UNRELIABLE);
                     CWorldEntityMgr_SendNetEventMessage();
                     CWorldEntityMgr_FlushClientSendBuffer((u32)rec->client_id, SEND_UNRELIABLE);
-                    Acknex_SetStringValue((STRING *)(uintptr_t)g_ent_state_27, player_name);
+                    Acknex_SetStringValue((AcknexTypesSTRING *)(uintptr_t)g_ent_state_27, player_name);
                     CCScriptVM_TriggerEntityEventCallback(
                         (void *)(uintptr_t)g_ent_state_13,
                         K22_NET_EVENT_CLIENT_JOIN,
@@ -714,7 +714,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
         case K22_NET_OPS_PKT_SPAWN_REQ: {
             K22NetClientRecord *rec;
             const char *model_name;
-            VECTOR spawn_pos;
+            AcknexTypesVECTOR spawn_pos;
             s32 action_id;
             s32 create_flags;
 
@@ -732,7 +732,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
             action_id = CCScriptVM_ReadInt16(broadcast_ring);
             create_flags = CCScriptVM_ReadInt16(broadcast_ring);
             if (rec != NULL) {
-                ENTITY *spawned = CWorldEntityMgr_CreateEntityInstance(
+                AcknexTypesENTITY *spawned = CWorldEntityMgr_CreateEntityInstance(
                     model_name,
                     &spawn_pos,
                     NULL,
@@ -760,7 +760,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
         }
         case K22_NET_OPS_PKT_REMOVE_REQ: {
             s32 ent_id = CCScriptVM_ReadInt16(broadcast_ring);
-            ENTITY *entity = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
+            AcknexTypesENTITY *entity = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
 
             AcknexApi_Remove(entity);
             break;
@@ -777,11 +777,11 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
             if (rec != NULL && (broadcast_ring->flags & K22_RING_FLAG_UNDERFLOW) == 0U) {
                 if (k22_stricmp(client_level, (const char *)(const void *)&g_ent_state_31) == 0) {
                     if (*g_ack_dplay_entupdate > K22_NET_OPS_ENTUPDATE_MIN && *g_ack_dplay_entrate >= 0) {
-                        ENTITY *entity;
+                        AcknexTypesENTITY *entity;
 
                         CWorldEntityMgr_CheckFlushClientBuffer((u32)rec->client_id, SEND_UNRELIABLE);
                         CWorldEntityMgr_SendNetEventMessage();
-                        for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+                        for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
                             if (entity->emask != 0 &&
                                 (entity->eflags & K22_NET_EFLAG_LOCAL_REMOVE) == 0 &&
                                 (entity->smask & NOSEND) == 0) {
@@ -790,7 +790,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
                                 CCScriptVM_ProcessInputBitmask((u32)entity->smask);
                                 CWorldEntityMgr_SerializeEntityDeltaPacket(entity);
                                 if (entity->local != NULL) {
-                                    const C_LINK *local_fn = (const C_LINK *)entity->local;
+                                    const AcknexTypesC_LINK *local_fn = (const AcknexTypesC_LINK *)entity->local;
 
                                     CWorldEntityMgr_WriteNetBufferByte(&g_world_entity_mgr, K22_NET_PKT_SET_LOCAL_FN);
                                     CWorldEntityMgr_WriteNetBufferInt16(
@@ -837,7 +837,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
             break;
         case K22_NET_OPS_PKT_SKILL_REQ:
             if (CWorldEntityMgr_ValidateRingBufferBounds(broadcast_ring, K22_NET_OPS_VALIDATE_SKILL_REQ) == 0U) {
-                ENTITY *entity;
+                AcknexTypesENTITY *entity;
                 s32 ent_id;
                 s32 field_offset;
                 s32 skill_val;
@@ -866,7 +866,7 @@ void CWorldEntityMgr_ProcessServerAndClientNetPackets(void)
         case K22_NET_OPS_PKT_SKILL_VEC_REQ:
             if (CWorldEntityMgr_ValidateRingBufferBounds(broadcast_ring, K22_NET_OPS_VALIDATE_SKILL_VEC_REQ) == 0U) {
                 s32 ent_id;
-                ENTITY *entity;
+                AcknexTypesENTITY *entity;
 
                 CWorldEntityMgr_ConnectNetPlayerById((s32)g_ent_state_80);
                 ent_id = CCScriptVM_ReadInt16(broadcast_ring);

@@ -64,8 +64,8 @@ extern K22Vec3f g_view_eye_pos;
 /* Cross-module prototypes present in symbol_addrs.txt */
 void            CMath_VecScale(const K22Vec3f *src, K22Vec3f *dst, f32 scale);
 s32             CRenderEngine_TestPointAgainstClipPlane(const K22Vec3f *point);
-void            CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer);
-void            CWorldEntityMgr_SnapshotEntityState(ENTITY *entity);
+void            CRenderEngine_RenderSkyEntityLayers(AcknexTypesENTITY *sky_entity, var layer);
+void            CWorldEntityMgr_SnapshotEntityState(AcknexTypesENTITY *entity);
 K22TraceResult *CBspCollisionTree_TraceBoxAgainstSingleEntity(
     K22TraceResult *out_result,
     const K22SpatialEntity *entity,

@@ -467,7 +467,7 @@ void CScriptCompiler_ConcatenateStringTokens(void)
 }
 
 /* Allocates or updates a named/anonymous script STRING object and links it into the global list. */
-STRING *CScriptCompiler_CreateOrRegisterStringSymbol(
+AcknexTypesSTRING *CScriptCompiler_CreateOrRegisterStringSymbol(
     const char *init_text,
     const char *symbol_name,
     s32 length,
@@ -504,7 +504,7 @@ STRING *CScriptCompiler_CreateOrRegisterStringSymbol(
     } else {
         str_obj->base.link.index = head->base.link.index + 1;
     }
-    str_obj->base.link.next = (C_LINK *)head;
+    str_obj->base.link.next = (AcknexTypesC_LINK *)head;
     g_scr_state_178 = (u32)(uintptr_t)str_obj;
 
     if (k22_stricmp(symbol_name, " ") == 0) {

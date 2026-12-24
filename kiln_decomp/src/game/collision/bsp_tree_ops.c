@@ -46,7 +46,7 @@ static bool should_test_sector_entity(
         return false;
     }
     if (context->trace_flags == K22_TRACE_QUERY_PUSH && (trace_flags & IGNORE_PUSH) != 0U) {
-        const ENTITY *self_entity = (const ENTITY *)(uintptr_t)g_bsp_state_4;
+        const AcknexTypesENTITY *self_entity = (const AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4;
         if (self_entity != NULL && entity->base.push < self_entity->push) {
             return false;
         }
@@ -214,7 +214,7 @@ void K22_FASTCALL CBspCollisionTree_QueryPointCollisionResult(
 
 void CBspCollisionTree_AllocateBoxCollisionNodes(s32 plane_count)
 {
-    K22WmbBspNode *root_node = (K22WmbBspNode *)(void *)&g_bsp_state_47;
+    WmbLoaderK22WmbBspNode *root_node = (WmbLoaderK22WmbBspNode *)(void *)&g_bsp_state_47;
     CBspCollisionTree *box_tree = (CBspCollisionTree *)(void *)&g_bsp_state_87;
     K22BspClipNode *nodes;
     s32 node_idx;

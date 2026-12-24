@@ -333,8 +333,8 @@ void CPhysicsOde_ThrowContactVectorLengthError(void)
 
 /* Sorts 64-byte trace/contact records in [first, last) using introsort with heapsort/insertion fallback. */
 void CPhysicsOde_IntrosortContactRecords64(
-    K22Record64 *first,
-    K22Record64 *last,
+    EntityStateOpsK22Record64 *first,
+    EntityStateOpsK22Record64 *last,
     s32 depth_limit,
     K22Record64Pred pred)
 {

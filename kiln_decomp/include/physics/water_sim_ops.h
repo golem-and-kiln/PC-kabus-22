@@ -23,7 +23,7 @@ s32     CPhysicsOde_GetRigidBodyHeaderConstant45(void);
 void    K22_THISCALL CPhysicsOde_SerializePhysicsColliderState(const void *self, u8 **stream_cursor);
 void    K22_THISCALL CPhysicsOde_DeserializeOdeBodyHeader(void *self, const u8 **stream_cursor);
 void   *K22_THISCALL CPhysicsOde_LookupRigidBodyByContextId(void *self);
-ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 
 /* Module functions (physics/water_sim_ops) */
 s32  K22_THISCALL CWaterSim_CalcWaterRippleSerializeSize(const K22WaterSim *self);

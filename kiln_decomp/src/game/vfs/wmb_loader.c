@@ -59,18 +59,18 @@ static void update_wmb_bounds(f32 vec_x, f32 vec_y, f32 vec_z, f32 *min_bounds, 
     }
 }
 
-void CAssetLoader_ConvertBspNodePointersToIndices(K22WmbBspNode *node, K22RuntimeBspNode *out_entry)
+void CAssetLoader_ConvertBspNodePointersToIndices(WmbLoaderK22WmbBspNode *node, K22RuntimeBspNode *out_entry)
 {
     K22WmbLevelData *bsp = (K22WmbLevelData *)(uintptr_t)g_bsp_state_102;
     s32 axis;
 
     out_entry->node_ptr = node;
     for (axis = 0; axis < 2; ++axis) {
-        K22WmbBspNode *child = node->children[axis];
+        WmbLoaderK22WmbBspNode *child = node->children[axis];
         if (child->contents < 0) {
             out_entry->child_index[axis] = child->contents;
         } else {
-            out_entry->child_index[axis] = (s32)((const u8 *)child - (const u8 *)bsp->bsp_nodes) / (s32)sizeof(K22WmbBspNode);
+            out_entry->child_index[axis] = (s32)((const u8 *)child - (const u8 *)bsp->bsp_nodes) / (s32)sizeof(WmbLoaderK22WmbBspNode);
         }
     }
 }
@@ -125,7 +125,7 @@ void CAssetLoader_LinkAnimatedWmbTextureSequences(void)
 void CAssetLoader_BuildBspRuntimeNodeTable(void)
 {
     K22WmbLevelData *bsp = (K22WmbLevelData *)(uintptr_t)g_bsp_state_102;
-    K22WmbBspNode *src_node = bsp->bsp_nodes;
+    WmbLoaderK22WmbBspNode *src_node = bsp->bsp_nodes;
     s32 node_count = bsp->num_bsp_nodes;
     K22RuntimeBspNode *dst_entry;
     s32 idx;
@@ -174,7 +174,7 @@ void CAssetLoader_ConstructEmptyWmbLevel(char *level_name_out, const char *sky_n
     CAssetLoader_LoadWmbLevelBspFile((K22AssetDesc *)level_name_out, empty_wmb);
 }
 
-u32 CAssetLoader_CalcSurfaceLightmapExtents(K22WmbSurface *surface)
+u32 CAssetLoader_CalcSurfaceLightmapExtents(WmbLoaderK22WmbSurface *surface)
 {
     K22WmbLevelData *bsp = (K22WmbLevelData *)(uintptr_t)g_bsp_state_102;
     f32 uv_min[2];
@@ -229,7 +229,7 @@ void CAssetLoader_LoadWmbFacesAndBuildSurfaces(const K22WmbLumpRef *lump)
     s32 wmb_version = (s32)g_bsp_state_103;
     s32 face_stride;
     s32 face_count;
-    K22WmbSurface *surfaces;
+    WmbLoaderK22WmbSurface *surfaces;
     s32 face_idx;
 
     if (lump_size == 0) {
@@ -247,12 +247,12 @@ void CAssetLoader_LoadWmbFacesAndBuildSurfaces(const K22WmbLumpRef *lump)
     }
 
     face_count = (s32)(lump_size / (u32)face_stride);
-    surfaces = (K22WmbSurface *)CRenderEngine_AllocLevelMemory((u32)(face_count * (s32)sizeof(K22WmbSurface)));
+    surfaces = (WmbLoaderK22WmbSurface *)CRenderEngine_AllocLevelMemory((u32)(face_count * (s32)sizeof(WmbLoaderK22WmbSurface)));
     bsp->num_surfaces = face_count;
     bsp->surfaces = surfaces;
 
     for (face_idx = 0; face_idx < face_count; ++face_idx) {
-        K22WmbSurface *surf = &surfaces[face_idx];
+        WmbLoaderK22WmbSurface *surf = &surfaces[face_idx];
         s32 plane_num;
         s16 side;
         s32 firstedge;
@@ -407,7 +407,7 @@ void CAssetLoader_LoadWmbEdgesLump(const K22WmbLumpRef *lump)
     u32 lump_size = (u32)lump->size;
     s32 wmb_version = (s32)g_bsp_state_103;
     s32 edge_count;
-    K22WmbEdge *dst_edges;
+    WmbLoaderK22WmbEdge *dst_edges;
     s32 idx;
 
     if (lump_size == 0) {
@@ -426,7 +426,7 @@ void CAssetLoader_LoadWmbEdgesLump(const K22WmbLumpRef *lump)
         edge_count = (s32)(lump_size >> 3);
     }
 
-    dst_edges = (K22WmbEdge *)CRenderEngine_AllocLevelMemory((u32)(edge_count * (s32)sizeof(K22WmbEdge) + 8));
+    dst_edges = (WmbLoaderK22WmbEdge *)CRenderEngine_AllocLevelMemory((u32)(edge_count * (s32)sizeof(WmbLoaderK22WmbEdge) + 8));
     bsp->edges = dst_edges;
     bsp->num_edges = edge_count;
 
@@ -437,7 +437,7 @@ void CAssetLoader_LoadWmbEdgesLump(const K22WmbLumpRef *lump)
             dst_edges[idx].v[1] = (u32)edges_v2[idx].v[1];
         }
     } else {
-        const K22WmbEdge *edges_v3 = (const K22WmbEdge *)src;
+        const WmbLoaderK22WmbEdge *edges_v3 = (const WmbLoaderK22WmbEdge *)src;
         for (idx = 0; idx < edge_count; ++idx) {
             dst_edges[idx].v[0] = edges_v3[idx].v[0];
             dst_edges[idx].v[1] = edges_v3[idx].v[1];
@@ -665,7 +665,7 @@ void CAssetLoader_LoadWmbBspLeaves(const K22WmbLumpRef *lump)
     s32 wmb_version = (s32)g_bsp_state_103;
     s32 node_stride;
     s32 node_count;
-    K22WmbBspNode *dst_nodes;
+    WmbLoaderK22WmbBspNode *dst_nodes;
     s32 idx;
 
     if (lump_size == 0) {
@@ -678,12 +678,12 @@ void CAssetLoader_LoadWmbBspLeaves(const K22WmbLumpRef *lump)
     }
 
     node_count = (s32)(lump_size / (u32)node_stride);
-    dst_nodes = (K22WmbBspNode *)CRenderEngine_AllocLevelMemory((u32)(node_count * (s32)sizeof(K22WmbBspNode)));
+    dst_nodes = (WmbLoaderK22WmbBspNode *)CRenderEngine_AllocLevelMemory((u32)(node_count * (s32)sizeof(WmbLoaderK22WmbBspNode)));
     bsp->bsp_nodes = dst_nodes;
     bsp->num_bsp_nodes = node_count;
 
     for (idx = 0; idx < node_count; ++idx) {
-        K22WmbBspNode *dst = &dst_nodes[idx];
+        WmbLoaderK22WmbBspNode *dst = &dst_nodes[idx];
         s32 planenum;
         const s16 *mins_src;
         const s16 *maxs_src;
@@ -730,7 +730,7 @@ void CAssetLoader_LoadWmbBspLeaves(const K22WmbLumpRef *lump)
         for (axis = 0; axis < 2; ++axis) {
             s32 child = child_idx[axis];
             if (child < 0) {
-                dst->children[axis] = (K22WmbBspNode *)(bsp->leaves_as_nodes + (-1 - child));
+                dst->children[axis] = (WmbLoaderK22WmbBspNode *)(bsp->leaves_as_nodes + (-1 - child));
             } else {
                 dst->children[axis] = &bsp->bsp_nodes[child];
             }

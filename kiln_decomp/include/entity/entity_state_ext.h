@@ -85,7 +85,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22ColliderCopyState {
-    K22Record64 head;
+    EntityStateOpsK22Record64 head;
     u8          hit_found;
     u8          pad_41[3];
     u32         words_44[7];
@@ -113,41 +113,41 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22ColliderCopyState, trailing_state_b) == 0x138,
 
 /* Module functions */
 void                  CWorldEntityMgr_ResetWorldRenderState(void);
-ENTITY               *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY               *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 void                  CWorldEntityMgr_ClearDynamicTextures(void);
 K22TextureCacheEntry *CWorldEntityMgr_FindOrRegisterTexture(const char *path);
 void                  CWorldEntityMgr_SetActiveView(K22View *view);
-void                  CWorldEntityMgr_MedianOfThree64(K22Record64 *first, K22Record64 *mid, K22Record64 *last, K22Record64Pred pred);
+void                  CWorldEntityMgr_MedianOfThree64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last, K22Record64Pred pred);
 void                  CWorldEntityMgr_ComputeMeshVertexNormals(K22D3dxMeshCom *mesh, K22MeshVertex52 *verts);
 void                  CWorldEntityMgr_AttachEntityToParent(K22VmEntityFull *entity, K22VmEntityFull *parent);
-var                   CWorldEntityMgr_CheckPointContents(ENTITY *entity, const VECTOR *pos);
-void                  CWorldEntityMgr_HeapSiftDown(K22Record64 *heap, s32 hole_idx, s32 bottom_idx, K22Record64 item, K22Record64Pred pred);
-void                  CWorldEntityMgr_LinkEntity(ENTITY *entity);
+var                   CWorldEntityMgr_CheckPointContents(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *pos);
+void                  CWorldEntityMgr_HeapSiftDown(EntityStateOpsK22Record64 *heap, s32 hole_idx, s32 bottom_idx, EntityStateOpsK22Record64 item, K22Record64Pred pred);
+void                  CWorldEntityMgr_LinkEntity(AcknexTypesENTITY *entity);
 K22ColliderCopyState *CWorldEntityMgr_InitFields(K22ColliderCopyState *dst, const K22ColliderCopyState *src);
 void                  CWorldEntityMgr_ResetPhysicsState(void);
 void                  CWorldEntityMgr_FlushBroadcastSendBuffer(u32 flags);
 void                  CWorldEntityMgr_UpdateEntityAmbientJitter(void);
-void                  CWorldEntityMgr_MedianOfMedians64(K22Record64 *first, K22Record64 *mid, K22Record64 *last, K22Record64Pred pred);
+void                  CWorldEntityMgr_MedianOfMedians64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last, K22Record64Pred pred);
 void                  CWorldEntityMgr_SyncEntityAssetAndStateChanges(K22VmEntityFull *entity, s32 mode);
 void                  CWorldEntityMgr_CheckFlushBroadcastBuffer(u32 flags);
 
 /* Cross-module engine functions */
 void             CMath_BuildTrigLookupTable(void);
-ENTITY          *CWorldEntityMgr_FindNodeDataById(u32 handle_id);
+AcknexTypesENTITY          *CWorldEntityMgr_FindNodeDataById(u32 handle_id);
 void             CWorldEntityMgr_ClearSpatialGrid(void);
 const char      *CWorldEntityMgr_ExtractFileNameFromPath(const char *path);
 void             crt_proc_005b86da(char *str);
 void             CRenderEngine_AccumulateVertexTangentFromTriangleUV(K22MeshVertex52 *v0, const K22MeshVertex52 *v1, const K22MeshVertex52 *v2);
 K22Vec3f        *mw_proc_0047c654(K22Vec3f *out_vec, const K22Vec3f *in_vec);
-void             Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void             Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 void             Acknex_BuildRotationMatrix3x3FromEulerDeg(const K22Vec3f *angles_deg, K22Mat3x3 *out_mat);
 void             CBspCollisionTree_TransformVectorByMatrix3x3(const K22Vec3f *in_vec, const K22Mat3x3 *mat, K22Vec3f *out_vec);
 void             CMath_GenerateRandomVector(const K22Vec3f *src_vec, var *dst_var_vec);
 s32  K22_FASTCALL CBspCollisionTree_TestPointContents(void *bsp_tree, s32 node_index, const K22Vec3f *pos);
-void             CWorldEntityMgr_UnlinkEntityNode(ENTITY *entity);
+void             CWorldEntityMgr_UnlinkEntityNode(AcknexTypesENTITY *entity);
 void             CWorldEntityMgr_ResetParticlePoolAndCount(void);
 void             CDPlayNetMgr_SendEntityNetPacket(u32 dpnid, void *data, u32 size, u8 flags);
-void             CCScriptVM_SetEntityFrameIndex(ENTITY *entity, var frame_val, var next_frame_val);
+void             CCScriptVM_SetEntityFrameIndex(AcknexTypesENTITY *entity, var frame_val, var next_frame_val);
 K22EntAssetDesc *CWorldEntityMgr_LoadModelAssetWithLODs(const char *name, s32 flags);
 void             CWorldEntityMgr_SetEntityModelAsset(K22VmEntityFull *entity, K22EntAssetDesc *asset);
 u32              CCScriptVM_ExecuteFunction(u32 func_ptr);

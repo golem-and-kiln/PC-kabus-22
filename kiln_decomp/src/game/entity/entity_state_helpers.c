@@ -15,9 +15,9 @@ static s32 scale_alpha_to_byte(var alpha)
     return rounded >> ACK_FIXED_SHIFT;
 }
 
-static void swap_record64(K22Record64 *lhs, K22Record64 *rhs)
+static void swap_record64(EntityStateOpsK22Record64 *lhs, EntityStateOpsK22Record64 *rhs)
 {
-    K22Record64 swap_copy = *lhs;
+    EntityStateOpsK22Record64 swap_copy = *lhs;
 
     *lhs = *rhs;
     *rhs = swap_copy;
@@ -73,14 +73,14 @@ void CWorldEntityMgr_BroadcastSessionJoined(void)
 
 K22Pair64 *CWorldEntityMgr_RasterizeSoftwareSpanOrLightmapBlock(
     K22Pair64 *out_pair,
-    K22Record64 *first,
-    K22Record64 *last,
+    EntityStateOpsK22Record64 *first,
+    EntityStateOpsK22Record64 *last,
     K22Record64Pred pred)
 {
-    K22Record64 *pfirst = first + (last - first) / 2;
-    K22Record64 *plast;
-    K22Record64 *gfirst;
-    K22Record64 *glast;
+    EntityStateOpsK22Record64 *pfirst = first + (last - first) / 2;
+    EntityStateOpsK22Record64 *plast;
+    EntityStateOpsK22Record64 *gfirst;
+    EntityStateOpsK22Record64 *glast;
 
     CWorldEntityMgr_MedianOfMedians64(first, pfirst, last - 1, pred);
     plast = pfirst + 1;
@@ -108,7 +108,7 @@ K22Pair64 *CWorldEntityMgr_RasterizeSoftwareSpanOrLightmapBlock(
         }
 
         for (; first < glast; glast -= 1) {
-            K22Record64 *probe = glast - 1;
+            EntityStateOpsK22Record64 *probe = glast - 1;
 
             if (pred(probe, pfirst) != 0U) {
                 continue;
@@ -170,7 +170,7 @@ void CWorldEntityMgr_ApplyReceivedEntityStateDelta(K22VmEntityFull *entity)
             CWorldEntityMgr_UpdateEntityNetworkModel(entity, entity->base.type);
         }
         if ((flags_c & K22_DELTA_C_SCALE) != 0U) {
-            Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)&entity->base.scale_x, &entity->world_scale_f);
+            Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)&entity->base.scale_x, &entity->world_scale_f);
             entity->internal_flags |= K22_INTFLAG_ANGLE_DIRTY;
             CWorldEntityMgr_UpdateEntityVisualBoundingBox(entity);
             CWorldEntityMgr_UpdateWorldBspTree(&entity->prev_asset);
@@ -185,7 +185,7 @@ void CWorldEntityMgr_ApplyReceivedEntityStateDelta(K22VmEntityFull *entity)
 
     if (flags_b != 0U) {
         if ((flags_b & K22_DELTA_B_POS) != 0U) {
-            Acknex_DrawDispatch_DrawLine((const VECTOR *)(const void *)&entity->base.x, &entity->world_pos_f);
+            Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)(const void *)&entity->base.x, &entity->world_pos_f);
             CWorldEntityMgr_UpdateWorldBspTree(&entity->prev_asset);
             entity->internal_flags |= K22_INTFLAG_POS_DIRTY;
             entity->interp_prev_time = entity->interp_curr_time;
@@ -244,9 +244,9 @@ void CWorldEntityMgr_ApplyReceivedEntityStateDelta(K22VmEntityFull *entity)
     }
 }
 
-void CWorldEntityMgr_InsertStruct64VectorRange(K22Vector64 *vec, K22Record64 *pos, u32 count, const K22Record64 *item)
+void CWorldEntityMgr_InsertStruct64VectorRange(EntityStateOpsK22Vector64 *vec, EntityStateOpsK22Record64 *pos, u32 count, const EntityStateOpsK22Record64 *item)
 {
-    K22Record64 copied_item;
+    EntityStateOpsK22Record64 copied_item;
     u32 size;
     u32 capacity;
 
@@ -264,14 +264,14 @@ void CWorldEntityMgr_InsertStruct64VectorRange(K22Vector64 *vec, K22Record64 *po
 
     if (capacity < size + count) {
         u32 new_capacity = (K22_VEC64_MAX_ELEMENTS - (capacity >> 1) < capacity) ? 0U : (capacity + (capacity >> 1));
-        K22Record64 *new_buf;
-        K22Record64 *mid_dst;
+        EntityStateOpsK22Record64 *new_buf;
+        EntityStateOpsK22Record64 *mid_dst;
 
         if (new_capacity < size + count) {
             new_capacity = size + count;
         }
 
-        new_buf = (K22Record64 *)crt_operator_new(new_capacity * (u32)sizeof(K22Record64));
+        new_buf = (EntityStateOpsK22Record64 *)crt_operator_new(new_capacity * (u32)sizeof(EntityStateOpsK22Record64));
         mid_dst = CWorldEntityMgr_CopyRange64(vec->first, pos, new_buf);
         CWorldEntityMgr_CopyElements64(mid_dst, count, &copied_item);
         CWorldEntityMgr_CopyRange64(pos, vec->last, mid_dst + count);
@@ -297,8 +297,8 @@ void CWorldEntityMgr_InsertStruct64VectorRange(K22Vector64 *vec, K22Record64 *po
     }
 
     {
-        K22Record64 *old_last = vec->last;
-        K22Record64 *pivot = old_last - count;
+        EntityStateOpsK22Record64 *old_last = vec->last;
+        EntityStateOpsK22Record64 *pivot = old_last - count;
 
         vec->last = CWorldEntityMgr_CopyRange64(pivot, old_last, old_last);
         CPhysicsOde_CopyBackwardBlock64Range(pos, pivot, old_last);
@@ -306,7 +306,7 @@ void CWorldEntityMgr_InsertStruct64VectorRange(K22Vector64 *vec, K22Record64 *po
     }
 }
 
-void CWorldEntityMgr_ResizeVector64(K22Vector64 *vec, u32 new_size, K22Record64 fill_item)
+void CWorldEntityMgr_ResizeVector64(EntityStateOpsK22Vector64 *vec, u32 new_size, EntityStateOpsK22Record64 fill_item)
 {
     u32 current_size = (vec->first == NULL) ? 0U : (u32)(vec->last - vec->first);
 
@@ -316,7 +316,7 @@ void CWorldEntityMgr_ResizeVector64(K22Vector64 *vec, u32 new_size, K22Record64 
     }
 
     if (vec->first != NULL && new_size < current_size) {
-        K22Record64 *erase_iter = NULL;
+        EntityStateOpsK22Record64 *erase_iter = NULL;
         CWorldEntityMgr_EraseRange64(vec, &erase_iter, vec->first + new_size, vec->last);
     }
 }
@@ -343,13 +343,13 @@ void CWorldEntityMgr_InitSpatialIndex(void)
 
 void CWorldEntityMgr_ExecuteEntityRenderEvents(void)
 {
-    MATERIAL *mtl;
+    AcknexTypesMATERIAL *mtl;
 
     if (*g_ack_debug_mode >= 1) {
         return;
     }
 
-    for (mtl = (MATERIAL *)(uintptr_t)g_ren_state_52; mtl != NULL; mtl = (MATERIAL *)mtl->link.next) {
+    for (mtl = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52; mtl != NULL; mtl = (AcknexTypesMATERIAL *)mtl->link.next) {
         g_ren_state_31 = (u32)(uintptr_t)mtl;
         if (mtl->event != NULL && ((u32)mtl->flags & ENABLE_VIEW) != 0U) {
             CCScriptVM_ExecuteFunction((u32)(uintptr_t)mtl->event);
@@ -367,7 +367,7 @@ void CWorldEntityMgr_InitSurfaceLightmaps(void)
     }
 
     for (surf_idx = 0; surf_idx < level->num_surfaces; ++surf_idx) {
-        K22WmbSurface *surf = &level->surfaces[surf_idx];
+        WmbLoaderK22WmbSurface *surf = &level->surfaces[surf_idx];
 
         if ((surf->flags & K22_LMAP_SURF_SKIP_MASK) == 0U) {
             surf->lightmap_y = 0U;
@@ -425,7 +425,7 @@ void CWorldEntityMgr_BuildLightmapAtlases(void)
     }
 
     for (surf_idx = 0; surf_idx < level->num_surfaces; ++surf_idx) {
-        K22WmbSurface *surf = &level->surfaces[surf_idx];
+        WmbLoaderK22WmbSurface *surf = &level->surfaces[surf_idx];
 
         if (surf->lightmap_pixels != NULL && (surf->flags & K22_LMAP_SURF_SKIP_MASK) == 0U) {
             s32 rect_w = (surf->extents[0] >> K22_LMAP_ATLAS_TILE_SHIFT) + 1;

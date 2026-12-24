@@ -672,7 +672,7 @@ void CRenderEngine_BuildViewFrustumClipPlanes(void)
 }
 
 /* Sets blend, alpha test, and filter states for a panoramic sky backdrop entity and draws it. */
-void CRenderEngine_RenderSkyBackdropEntity(ENTITY *entity)
+void CRenderEngine_RenderSkyBackdropEntity(AcknexTypesENTITY *entity)
 {
     K22SkyCoreD3dDevice9 *device = *(K22SkyCoreD3dDevice9 **)(void *)&g_pD3DDevice;
     K22SkyEntity *sky_ent = (K22SkyEntity *)entity;

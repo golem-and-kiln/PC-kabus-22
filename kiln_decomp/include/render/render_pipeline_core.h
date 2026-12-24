@@ -87,8 +87,8 @@ struct K22RenderD3dxEffect {
 #pragma pack(push, 4)
 
 typedef struct K22RenderFont {
-    C_LINK link;
-    BMAP   bmap;
+    AcknexTypesC_LINK link;
+    AcknexTypesBMAP   bmap;
     u8     pad_0x0034[0x38];
     s32    dx;
     s32    dy;
@@ -97,13 +97,13 @@ typedef struct K22RenderFont {
 } K22RenderFont;
 
 typedef struct K22RenderMaterialNode {
-    C_LINK                       link;
+    AcknexTypesC_LINK                       link;
     u8                           pad_0x000C[0x160];
     K22RenderD3dxEffect         *effect;
 } K22RenderMaterialNode;
 
 typedef struct K22RenderPanel {
-    PANEL base;
+    AcknexTypesPANEL base;
     u32   reserved_48;
     var   prev_pos_x;
     var   prev_pos_y;
@@ -129,7 +129,7 @@ typedef struct K22EntityRenderSlot {
 
 typedef struct K22BspSurfaceMatSlot {
     u8        pad_0x0000[0x5C];
-    MATERIAL *material;
+    AcknexTypesMATERIAL *material;
 } K22BspSurfaceMatSlot;
 
 #pragma pack(pop)
@@ -161,7 +161,7 @@ extern s32 g_stat_surface_tex_bytes;
 /* Module functions (18) */
 s32       CRenderEngine_GetDynamicBufferSize(void);
 void      CRenderEngine_ResetRenderCounters(void);
-MATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(const K22BspSurfaceMatSlot *surface, MATERIAL *fallback_mat);
+AcknexTypesMATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(const K22BspSurfaceMatSlot *surface, AcknexTypesMATERIAL *fallback_mat);
 void      K22_FASTCALL CRenderEngine_DrawDynamicTriangleStrip(s32 vertex_count, u32 vertex_stride);
 void      CRenderEngine_BroadcastDeviceLost(void);
 void      CRenderEngine_BroadcastDeviceReset(void);

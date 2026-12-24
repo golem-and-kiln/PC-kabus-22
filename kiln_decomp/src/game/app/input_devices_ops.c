@@ -1,3 +1,4 @@
+#include "app/d3d9_device_core.h"
 /* High-level input polling, focus tracking, joystick axis/force scaling, and hardware cursor updates. */
 
 #include "app/input_devices_ops.h"
@@ -372,8 +373,8 @@ void CAcknexApp_UpdateHardwareCursor(void)
             (u32)g_ack_mouse_spot[0] != g_app_state_121 ||
             (u32)g_ack_mouse_spot[1] != g_app_state_122 ||
             g_app_state_111 != 0U) {
-            K22D3dTexDesc *tex_desc = (K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
-                (BMAP *)(uintptr_t)g_app_state_22,
+            InputDevicesCoreK22D3dTexDesc *tex_desc = (InputDevicesCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload(
+                (AcknexTypesBMAP *)(uintptr_t)g_app_state_22,
                 1
             );
             K22IDirect3DSurface9 *cursor_surface = NULL;

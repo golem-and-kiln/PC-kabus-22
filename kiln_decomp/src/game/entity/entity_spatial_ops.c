@@ -58,7 +58,7 @@ void CWorldEntityMgr_CollectAndDepthSortVisibleEntities(void)
     memcpy(&clip_far, &g_ren_state_468, sizeof(clip_far));
     clip_far_sq = clip_far * clip_far;
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)g_ack_d3d_lodfactor, &lod_factors);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)g_ack_d3d_lodfactor, &lod_factors);
     CWorldEntityMgr_MultiplyVec3ComponentWise(&lod_factors, &lod_factors, &lod_factors);
     CMath_VecScale(&lod_factors, &lod_factors, K22_LOD_FACTOR_INV_SCALE);
 

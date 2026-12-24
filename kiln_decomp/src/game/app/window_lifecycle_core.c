@@ -39,7 +39,7 @@ static u32 select_vertex_processing_flags(const K22AcknexAppState *app)
 }
 
 /* Releases the backing storage owned by a CArrayList descriptor. */
-void CAcknexApp_FreeBufferDescriptorData(K22ArrayList *self)
+void CAcknexApp_FreeBufferDescriptorData(WindowLifecycleCoreK22ArrayList *self)
 {
     if (self->data != NULL) {
         free(self->data);
@@ -47,7 +47,7 @@ void CAcknexApp_FreeBufferDescriptorData(K22ArrayList *self)
 }
 
 /* Returns the address of element index in either value or reference mode. */
-void *CAcknexApp_GetBufferElementAddress(K22ArrayList *self, s32 index)
+void *CAcknexApp_GetBufferElementAddress(WindowLifecycleCoreK22ArrayList *self, s32 index)
 {
     if (self->type == K22_ARRAYLIST_VALUE) {
         u8 *base_bytes = (u8 *)self->data;
@@ -59,7 +59,7 @@ void *CAcknexApp_GetBufferElementAddress(K22ArrayList *self, s32 index)
 }
 
 /* Initializes a CArrayList descriptor for inline values or 4-byte references. */
-void CAcknexApp_InitBufferDescriptor(K22ArrayList *self, s32 type, u32 entry_bytes)
+void CAcknexApp_InitBufferDescriptor(WindowLifecycleCoreK22ArrayList *self, s32 type, u32 entry_bytes)
 {
     u32 stride = (type == K22_ARRAYLIST_REFERENCE) ? (u32)sizeof(void *) : entry_bytes;
 
@@ -139,7 +139,7 @@ char *CAcknexApp_GetDriverErrorString(s32 error_code)
 }
 
 /* Returns 1 if entry_data is already present in the CArrayList, otherwise 0. */
-u8 CAcknexApp_VectorContains(K22ArrayList *self, const void *entry_data)
+u8 CAcknexApp_VectorContains(WindowLifecycleCoreK22ArrayList *self, const void *entry_data)
 {
     u32 index;
 
@@ -267,7 +267,7 @@ void CAcknexApp_CalculateWindowScale(K22Hwnd hwnd, s32 width, s32 height)
 }
 
 /* Appends entry_data to the CArrayList, doubling backing capacity when full. */
-s32 CAcknexApp_VectorPushBack(K22ArrayList *self, const void *entry_data)
+s32 CAcknexApp_VectorPushBack(WindowLifecycleCoreK22ArrayList *self, const void *entry_data)
 {
     if (self->bytes_per_entry == 0U) {
         return K22_HRESULT_FAIL;
@@ -302,11 +302,11 @@ s32 CAcknexApp_VectorPushBack(K22ArrayList *self, const void *entry_data)
 }
 
 /* Walks and frees every node in a singly linked engine allocation chain. */
-void CAcknexApp_FreeLinkedNodeChain(K22LinkedNode **head_ptr)
+void CAcknexApp_FreeLinkedNodeChain(WindowLifecycleCoreK22LinkedNode **head_ptr)
 {
     while (*head_ptr != NULL) {
-        K22LinkedNode *node = *head_ptr;
-        K22LinkedNode *next_node = node->next;
+        WindowLifecycleCoreK22LinkedNode *node = *head_ptr;
+        WindowLifecycleCoreK22LinkedNode *next_node = node->next;
         Acknex_StrForNumImpl(node);
         *head_ptr = next_node;
     }

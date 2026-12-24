@@ -385,7 +385,7 @@ void CRenderEngine_ReleaseDynamicBuffers(void)
 }
 
 /* Routes trace ray queries through either AcknexApi_Trace or Acknex_CTraceImpl depending on trace_floor. */
-var K22_FASTCALL CRenderEngine_DispatchTraceRay(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mode)
+var K22_FASTCALL CRenderEngine_DispatchTraceRay(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos, var trace_mode)
 {
     if (*g_ack_trace_floor <= K22_PIPE_TRACE_FLOOR_FAST_LIMIT) {
         *g_ack_trace_mode = (s32)trace_mode;

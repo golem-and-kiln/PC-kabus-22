@@ -62,7 +62,7 @@ void K22_THISCALL CPhysicsOde_DestroyObjectPool100(K22PhysicsContactPool100 *sel
 }
 
 /* Reads the ODE 3x4 rotation matrix from a geom into a 3x3 tagged matrix and clears its dirty flag. */
-void K22_THISCALL CPhysicsOde_PhysicsGetRotationMatrix(K22PhysicsGeom *self, K22TaggedMat3x3 *out_mat)
+void K22_THISCALL CPhysicsOde_PhysicsGetRotationMatrix(K22PhysicsGeom *self, OdeRigidbodyCoreK22TaggedMat3x3 *out_mat)
 {
     const f32 *ode_rot = mw_proc_005850e0(self->lpVtbl->get_ode_geom_alt(self));
 
@@ -129,7 +129,7 @@ u32 K22_COM_CALL CPhysicsOde_PhysicsThreadWorkerProc(void *thread_arg)
 void *K22_THISCALL CPhysicsOde_GetScriptTargetByVtbl30(void *target_obj)
 {
     K22PhysicsGeom *geom = (K22PhysicsGeom *)target_obj;
-    const STRING *str_obj = (const STRING *)geom->lpVtbl->get_ode_geom_alt(geom);
+    const AcknexTypesSTRING *str_obj = (const AcknexTypesSTRING *)geom->lpVtbl->get_ode_geom_alt(geom);
 
     return (void *)Acknex_ExecImpl(str_obj);
 }
@@ -137,7 +137,7 @@ void *K22_THISCALL CPhysicsOde_GetScriptTargetByVtbl30(void *target_obj)
 /* Queries vtable slot +0x2C on a physics geom and resolves its Acknex physics body pointer. */
 K22PhysicsBody *K22_THISCALL CPhysicsOde_GetScriptTargetByVtbl2C(K22PhysicsGeom *geom)
 {
-    const STRING *str_obj = (const STRING *)geom->lpVtbl->get_ode_geom(geom);
+    const AcknexTypesSTRING *str_obj = (const AcknexTypesSTRING *)geom->lpVtbl->get_ode_geom(geom);
 
     return (K22PhysicsBody *)(void *)Acknex_ExecImpl(str_obj);
 }

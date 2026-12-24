@@ -134,7 +134,7 @@ f32 *AcknexApi_MatScale(f32 *mat, var scale_x, var scale_y, var scale_z)
 }
 
 /* Computes the Euclidean length of a fixed-point VECTOR. */
-var AcknexApi_VecLength(const VECTOR *vec)
+var AcknexApi_VecLength(const AcknexTypesVECTOR *vec)
 {
     f64 x = (f64)((f32)vec->x / ACKNEX_FIXED_SCALE_F);
     f64 y = (f64)((f32)vec->y / ACKNEX_FIXED_SCALE_F);
@@ -145,7 +145,7 @@ var AcknexApi_VecLength(const VECTOR *vec)
 }
 
 /* Computes the Euclidean distance between two fixed-point VECTORs. */
-var AcknexApi_VecDist(const VECTOR *vec_a, const VECTOR *vec_b)
+var AcknexApi_VecDist(const AcknexTypesVECTOR *vec_a, const AcknexTypesVECTOR *vec_b)
 {
     f32 diff_x = (f32)(vec_a->x - vec_b->x) / ACKNEX_FIXED_SCALE_F;
     f32 diff_y = (f32)(vec_a->y - vec_b->y) / ACKNEX_FIXED_SCALE_F;
@@ -156,7 +156,7 @@ var AcknexApi_VecDist(const VECTOR *vec_a, const VECTOR *vec_b)
 }
 
 /* Rescales a fixed-point VECTOR in place to the given length; returns NULL if near zero. */
-VECTOR *AcknexApi_VecNormalize(VECTOR *vec, var length)
+AcknexTypesVECTOR *AcknexApi_VecNormalize(AcknexTypesVECTOR *vec, var length)
 {
     f64 x = (f64)((f32)vec->x / ACKNEX_FIXED_SCALE_F);
     f64 y = (f64)((f32)vec->y / ACKNEX_FIXED_SCALE_F);
@@ -205,7 +205,7 @@ var AcknexApi_Accelerate(var *speed, var accel, var friction)
 }
 
 /* Packs a BGR fixed-point color vector and 0..100 alpha into the requested D3D pixel format. */
-s32 AcknexApi_PixelForVec(const VECTOR *color_vec, var alpha, var format)
+s32 AcknexApi_PixelForVec(const AcknexTypesVECTOR *color_vec, var alpha, var format)
 {
     s32 blue = color_vec->x;
     s32 green = color_vec->y;
@@ -286,7 +286,7 @@ void AcknexApi_ConvertMatrix3x3ToQuaternion(const K22Mat3x3 *mat, K22Vec3f *quat
 }
 
 /* Converts a fixed-point pan/tilt ANGLE into a unit fixed-point direction VECTOR. */
-VECTOR *AcknexApi_VecForAngle(VECTOR *out_vec, const ANGLE *angles)
+AcknexTypesVECTOR *AcknexApi_VecForAngle(AcknexTypesVECTOR *out_vec, const AcknexTypesANGLE *angles)
 {
     K22Vec3f dir;
     f32 pan_deg = (f32)angles->pan / ACKNEX_FIXED_SCALE_F;
@@ -298,7 +298,7 @@ VECTOR *AcknexApi_VecForAngle(VECTOR *out_vec, const ANGLE *angles)
 }
 
 /* Converts a fixed-point direction VECTOR into pan/tilt ANGLEs and returns its length. */
-var AcknexApi_VecToAngle(ANGLE *out_angles, const VECTOR *vec)
+var AcknexApi_VecToAngle(AcknexTypesANGLE *out_angles, const AcknexTypesVECTOR *vec)
 {
     K22Vec3f vec_f;
     f32 length;
@@ -319,10 +319,10 @@ var AcknexApi_VecToAngle(ANGLE *out_angles, const VECTOR *vec)
 }
 
 /* Integrates 3D fixed-point velocity and displacement under acceleration and optional damping. */
-VECTOR *AcknexApi_VecAccelerate(
-    VECTOR *out_dist,
-    VECTOR *speed_vec,
-    const VECTOR *accel_vec,
+AcknexTypesVECTOR *AcknexApi_VecAccelerate(
+    AcknexTypesVECTOR *out_dist,
+    AcknexTypesVECTOR *speed_vec,
+    const AcknexTypesVECTOR *accel_vec,
     var friction)
 {
     f32 step_dt = read_frame_time_step();

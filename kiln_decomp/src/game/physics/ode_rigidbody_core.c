@@ -114,7 +114,7 @@ void CPhysicsOde_CatchReserveRigidBodyVector(void *allocated_buf)
 }
 
 /* Dispatches vtable slot +0x14 on the active primary or secondary geometry wrapper. */
-void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction14(K22OdeCollider *self, u8 sync_flag)
+void K22_THISCALL CPhysicsOde_DispatchRigidBodyAction14(OdeRigidbodyCoreK22OdeCollider *self, u8 sync_flag)
 {
     K22PhysicsGeom *geom = (self->use_primary == 0U) ? self->secondary_geom : self->primary_geom;
 
@@ -256,13 +256,13 @@ void K22_THISCALL CPhysicsOde_DeserializeOdeBodyHeader(void *self_ptr, const u8 
 }
 
 /* Extracts the 3x3 orientation matrix for an ODE rigid body into a tagged 3x3 matrix. */
-K22TaggedMat3x3 *K22_THISCALL CPhysicsOde_GetRigidBodyTransformMatrix(
+OdeRigidbodyCoreK22TaggedMat3x3 *K22_THISCALL CPhysicsOde_GetRigidBodyTransformMatrix(
     K22PhysicsBody *self,
-    K22TaggedMat3x3 *out_mat)
+    OdeRigidbodyCoreK22TaggedMat3x3 *out_mat)
 {
     K22OdeBodyTransformBuf transform_buf;
     const void *body_rot;
-    K22TaggedMat3x3 local_mat;
+    OdeRigidbodyCoreK22TaggedMat3x3 local_mat;
 
     mw_proc_00583260(&transform_buf);
     mw_proc_00583b90(self->ode_body, &transform_buf.quat[0]);
@@ -322,7 +322,7 @@ void CPhysicsOde_SetWorldPhysicsParameters(f32 lin_thresh, f32 ang_thresh, f32 i
 /* Computes world-space entity origin from the geom center-of-mass and rotation matrix. */
 void K22_THISCALL CPhysicsOde_PhysicsComputeLocalBodyVelocity(K22PhysicsGeom *self, K22Vec3f *out_vel)
 {
-    K22TaggedMat3x3 rot_mat;
+    OdeRigidbodyCoreK22TaggedMat3x3 rot_mat;
     const K22Vec3f *com_offset;
     K22Vec3f neg_com;
     K22Vec3f rotated_offset;

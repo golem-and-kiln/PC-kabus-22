@@ -45,7 +45,7 @@ static s32 fixed_mul_round_10(s32 lhs, s32 rhs)
 
 static u32 compute_panel_alpha(const K22Panel *panel)
 {
-    COLOR panel_color;
+    AcknexTypesCOLOR panel_color;
 
     panel_color.blue = panel->base.blue;
     panel_color.green = panel->base.green;
@@ -135,7 +135,7 @@ void Acknex_RenderPanelWindows(K22Panel *panel)
             window_elem->y_field_offset);
         s32 src_x = *x_slot >> ACK_FIXED_SHIFT;
         s32 src_y = *y_slot >> ACK_FIXED_SHIFT;
-        BMAP *bmap = window_elem->bmap;
+        AcknexTypesBMAP *bmap = window_elem->bmap;
         s32 max_x = bmap->width - ABS(window_elem->size_x);
         s32 max_y = bmap->height - ABS(window_elem->size_y);
 
@@ -174,7 +174,7 @@ void Acknex_RenderTextObjectLines(K22Text *text)
     s32 skip_y;
     s32 total_y;
     s32 sel_idx;
-    COLOR text_color;
+    AcknexTypesCOLOR text_color;
     u32 alpha_mask;
     s32 i;
 
@@ -207,7 +207,7 @@ void Acknex_RenderTextObjectLines(K22Text *text)
     alpha_mask = Acknex_ComputePanelAlphaMask(text->alpha, &text_color);
 
     for (i = 0; i < text->length; i += 1) {
-        STRING *str_obj = text->strings_array[i];
+        AcknexTypesSTRING *str_obj = text->strings_array[i];
 
         if (str_obj == NULL || ((u32)str_obj->flags & K22_TEXT_LINE_HIDDEN_BIT) != 0U) {
             continue;
@@ -261,7 +261,7 @@ void Acknex_RenderPanelBarOrWindowElement(K22PanelBar *bar, K22Panel *panel)
         bar->field_offset);
     s32 bar_size = bar->size;
     s32 offset_px = bar_size - (fixed_mul_round_10(*script_var_slot, bar->factor) >> ACK_FIXED_SHIFT);
-    BMAP *bmap = bar->bmap;
+    AcknexTypesBMAP *bmap = bar->bmap;
 
     if (offset_px < 0) {
         offset_px = 0;

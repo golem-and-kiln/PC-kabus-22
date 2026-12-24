@@ -4,7 +4,7 @@
 #include <string.h>
 
 /* Allocates and links a zero-initialized object header, optionally registering it as a symbol. */
-VIEW *Acknex_AllocateObjectHeader(
+AcknexTypesVIEW *Acknex_AllocateObjectHeader(
     const char *name,
     s32 sym_type,
     u32 type_tag,
@@ -23,7 +23,7 @@ VIEW *Acknex_AllocateObjectHeader(
             return NULL;
         }
         if (sym_entry->obj_ptr != NULL) {
-            return (VIEW *)sym_entry->obj_ptr;
+            return (AcknexTypesVIEW *)sym_entry->obj_ptr;
         }
     }
 
@@ -42,7 +42,7 @@ VIEW *Acknex_AllocateObjectHeader(
         sym_entry->obj_ptr = obj;
         obj->name = sym_entry->name;
     }
-    return (VIEW *)obj;
+    return (AcknexTypesVIEW *)obj;
 }
 
 /* Registers a script action/bitmap symbol entry and allocates its 24-byte descriptor block. */

@@ -97,19 +97,19 @@ typedef struct K22TextureObject {
 } K22TextureObject;
 
 typedef struct K22SkyLayerEntry {
-    C_LINK link;
+    AcknexTypesC_LINK link;
     s32    type;
     var    layer;
     var    pos_x;
     var    pos_y;
     s32    flags;
     var    alpha;
-    ENTITY entity;
+    AcknexTypesENTITY entity;
 } K22SkyLayerEntry;
 
 typedef union K22UiListEntry {
     struct {
-        C_LINK link;
+        AcknexTypesC_LINK link;
         s32    type;
         var    layer;
         var    pos_x;
@@ -130,10 +130,10 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22TextureObject, d3d_tex) == 0x16C, "K22TextureO
 K22_ASSERT_X86_LAYOUT(offsetof(K22SkyLayerEntry, entity) == 0x24, "K22SkyLayerEntry.entity mismatch");
 
 /* Cross-module prototypes (verified in symbol_addrs.txt) */
-void Acknex_CountTextLines(STRING *str_obj);
+void Acknex_CountTextLines(AcknexTypesSTRING *str_obj);
 void Acknex_RenderStringWithCursor(
     K22Font *font,
-    STRING *str_obj,
+    AcknexTypesSTRING *str_obj,
     s32 pos_x,
     s32 pos_y,
     u32 flags,
@@ -184,7 +184,7 @@ u32  CAcknexApp_AcquireInputDevicesByMask(u8 device_mask);
 u32  CAcknexApp_ReleaseInputDevicesByMask(u8 device_mask);
 void Acknex_Thunk_StrForNumImpl(void *sky_entity);
 void Acknex_UpdateMousePositionAndHitTest(void);
-void CRenderEngine_RenderSkyEntityLayers(ENTITY *sky_entity, var layer);
+void CRenderEngine_RenderSkyEntityLayers(AcknexTypesENTITY *sky_entity, var layer);
 void CRenderEngine_RenderFullscreenTexturedQuad(void);
 
 /* Module functions */

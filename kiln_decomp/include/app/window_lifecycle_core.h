@@ -9,9 +9,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <objbase.h>
-
+#include "types/win32_compat.h"
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_THISCALL __thiscall
 #define K22_COM_CALL __stdcall
@@ -70,18 +69,18 @@ typedef struct K22D3dDevice9Com K22D3dDevice9Com;
 typedef struct K22D3dSurface9Com K22D3dSurface9Com;
 typedef struct K22AcknexAppState K22AcknexAppState;
 
-typedef struct K22ArrayList {
+typedef struct WindowLifecycleCoreK22ArrayList {
     s32   type;
     void *data;
     u32   bytes_per_entry;
     u32   count;
     u32   capacity;
-} K22ArrayList;
+} WindowLifecycleCoreK22ArrayList;
 
-typedef struct K22LinkedNode {
+typedef struct WindowLifecycleCoreK22LinkedNode {
     void                 *payload;
-    struct K22LinkedNode *next;
-} K22LinkedNode;
+    struct WindowLifecycleCoreK22LinkedNode *next;
+} WindowLifecycleCoreK22LinkedNode;
 
 typedef struct K22D3dDeviceSelection {
     u32 adapter_ordinal;
@@ -235,7 +234,7 @@ struct K22AcknexAppState {
 
 #pragma pack(pop)
 
-K22_ASSERT_X86_LAYOUT(sizeof(K22ArrayList) == 0x14, "K22ArrayList must be 20 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(WindowLifecycleCoreK22ArrayList) == 0x14, "K22ArrayList must be 20 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3dPresentParams) == 0x38, "K22D3dPresentParams must be 56 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22D3d9Vtbl, CreateDevice) == 0x40, "IDirect3D9.CreateDevice mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22D3dSurface9Vtbl, Release) == 0x08, "IDirect3DSurface9.Release mismatch");
@@ -273,20 +272,20 @@ s32  CAcknexApp_ResetD3DDevice(CAcknexApp *self);
 void CAcknexApp_ReleaseD3DDevice(CAcknexApp *self);
 
 /* Module functions */
-void  CAcknexApp_FreeBufferDescriptorData(K22ArrayList *self);
-void *CAcknexApp_GetBufferElementAddress(K22ArrayList *self, s32 index);
-void  CAcknexApp_InitBufferDescriptor(K22ArrayList *self, s32 type, u32 entry_bytes);
+void  CAcknexApp_FreeBufferDescriptorData(WindowLifecycleCoreK22ArrayList *self);
+void *CAcknexApp_GetBufferElementAddress(WindowLifecycleCoreK22ArrayList *self, s32 index);
+void  CAcknexApp_InitBufferDescriptor(WindowLifecycleCoreK22ArrayList *self, s32 type, u32 entry_bytes);
 s32   CAcknexApp_RoundUpPowerOfTwo(s32 value);
 void  CAcknexApp_ConvertPalette24To32(u8 *dst_rgba, const u8 *src_rgb);
 u32   CAcknexApp_InitializeCOM(void);
 char *CAcknexApp_GetDriverErrorString(s32 error_code);
-u8    CAcknexApp_VectorContains(K22ArrayList *self, const void *entry_data);
+u8    CAcknexApp_VectorContains(WindowLifecycleCoreK22ArrayList *self, const void *entry_data);
 void  CAcknexApp_PresentFrame(CAcknexApp *self);
 void  CAcknexApp_PreventSystemSleep(void);
 u32   CAcknexApp_ToggleWindowedMenu(CAcknexApp *self);
 void  CAcknexApp_CalculateWindowScale(K22Hwnd hwnd, s32 width, s32 height);
-s32   CAcknexApp_VectorPushBack(K22ArrayList *self, const void *entry_data);
-void  CAcknexApp_FreeLinkedNodeChain(K22LinkedNode **head_ptr);
+s32   CAcknexApp_VectorPushBack(WindowLifecycleCoreK22ArrayList *self, const void *entry_data);
+void  CAcknexApp_FreeLinkedNodeChain(WindowLifecycleCoreK22LinkedNode **head_ptr);
 void  CAcknexApp_ClearAndFlipBuffers(void);
 void  CAcknexApp_CaptureScreenshotToFile(const char *filename);
 s32   CAcknexApp_OnWindowResize(CAcknexApp *self);

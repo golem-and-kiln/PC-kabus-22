@@ -10,8 +10,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <mmsystem.h>
+#include "types/win32_compat.h"
 
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_THISCALL __thiscall
@@ -61,7 +60,7 @@ typedef struct K22VideoModeDims {
 } K22VideoModeDims;
 
 typedef struct K22EntityThunkSlots {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x338];
     void  *owned_ptrs[4];
 } K22EntityThunkSlots;
@@ -154,7 +153,7 @@ u32   CAcknexApp_GetJoystickRanges(
 u32   CAcknexApp_UpdateJoystickButtons(void);
 
 /* Module functions (core/acknex_scripting_io_ops) */
-void  Acknex_SetStringValue(STRING *str_obj, const char *text);
+void  Acknex_SetStringValue(AcknexTypesSTRING *str_obj, const char *text);
 char *Acknex_AdvanceStringBuffer(
     char **out_msg_a,
     char **out_msg_b,
@@ -176,7 +175,7 @@ void  Acknex_BuildPhysicsTriMeshVerticesDouble(
 );
 f32   Acknex_TimerImpl(s32 timer_cmd);
 void  Acknex_ClearAllKeyStates(void);
-void  Acknex_Thunk_StrForNumImpl(ENTITY *entity);
+void  Acknex_Thunk_StrForNumImpl(AcknexTypesENTITY *entity);
 void  Acknex_FreeScriptStructureList(void);
 char *Acknex_FormatErrorMessageString(
     const char *fmt,

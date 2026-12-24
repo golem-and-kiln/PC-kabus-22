@@ -34,11 +34,11 @@ static f32 dot_vec3(const K22Vec3f *lhs, const K22Vec3f *rhs)
 }
 
 static void record_nearest_light_if_closer(
-    const K22LightSlot *slot,
-    const K22LightSlot *sun_slot,
+    const LightingShadowsCoreK22LightSlot *slot,
+    const LightingShadowsCoreK22LightSlot *sun_slot,
     const K22Vec3f *pos,
     f32 *best_dist_sq,
-    K22LightSlot **best_slot)
+    LightingShadowsCoreK22LightSlot **best_slot)
 {
     const K22RenderEntity *light_ent;
     f32 delta_x;
@@ -63,7 +63,7 @@ static void record_nearest_light_if_closer(
         dist_sq <= slot->range_sq &&
         dist_sq <= *best_dist_sq) {
         *best_dist_sq = dist_sq;
-        *best_slot = (K22LightSlot *)slot;
+        *best_slot = (LightingShadowsCoreK22LightSlot *)slot;
     }
 }
 
@@ -84,8 +84,8 @@ s32 CRenderEngine_GetEffectiveAmbientLight(void)
 const K22Vec4f *K22_FASTCALL CRenderEngine_GetDynamicLightColor(s32 light_index)
 {
     const K22RenderLightingState *ren = (const K22RenderLightingState *)&g_render_engine;
-    K22LightSlot *slots = (K22LightSlot *)(uintptr_t)g_ren_state_89;
-    K22LightSlot *slot = &slots[light_index];
+    LightingShadowsCoreK22LightSlot *slots = (LightingShadowsCoreK22LightSlot *)(uintptr_t)g_ren_state_89;
+    LightingShadowsCoreK22LightSlot *slot = &slots[light_index];
 
     if (slot == ren->sun_light_slot || slot->entity == NULL) {
         return &ren->default_light_color;
@@ -101,7 +101,7 @@ const K22Vec4f *K22_FASTCALL CRenderEngine_GetDynamicLightColor(s32 light_index)
 void CRenderEngine_ClearAllDynamicLights(void)
 {
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
-    K22LightSlot *slots = (K22LightSlot *)(uintptr_t)g_ren_state_89;
+    LightingShadowsCoreK22LightSlot *slots = (LightingShadowsCoreK22LightSlot *)(uintptr_t)g_ren_state_89;
     K22LightD3dDevice9 *device = (K22LightD3dDevice9 *)(uintptr_t)g_ren_state_34;
     s32 max_lights = (s32)g_ren_state_21;
     s32 i;
@@ -178,10 +178,10 @@ void CRenderEngine_AppendLightmappedVertex(
     ren->lightmap_vb_cursor = vertex + 1;
 }
 
-void K22_THISCALL CRenderEngine_SetupLightColorFromEntity(K22LightSlot *slot)
+void K22_THISCALL CRenderEngine_SetupLightColorFromEntity(LightingShadowsCoreK22LightSlot *slot)
 {
     const K22RenderLightingState *ren = (const K22RenderLightingState *)&g_render_engine;
-    const ENTITY *light_entity = slot->entity;
+    const AcknexTypesENTITY *light_entity = slot->entity;
     f32 color_sum;
 
     if (light_entity == NULL || slot == ren->sun_light_slot) {
@@ -289,7 +289,7 @@ s32 K22_FASTCALL CRenderEngine_ComputeAmbientLightIntensity(
 }
 
 void K22_FASTCALL CRenderEngine_TagBspSurfacesInLightRadius(
-    const K22LightSlot *slot,
+    const LightingShadowsCoreK22LightSlot *slot,
     u32 light_bitmask,
     const K22LightBspNode *node,
     K22LightmappedSurface *surfaces)
@@ -333,7 +333,7 @@ void K22_FASTCALL CRenderEngine_TagBspSurfacesInLightRadius(
 void K22_FASTCALL CRenderEngine_UpdateActiveD3DLight(s32 tex_ambient, s32 surface_intensity)
 {
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
-    K22LightSlot *sun_slot = ren->sun_light_slot;
+    LightingShadowsCoreK22LightSlot *sun_slot = ren->sun_light_slot;
     s32 sun_index = (s32)g_ren_state_3;
     K22LightD3dDevice9 *device = (K22LightD3dDevice9 *)(uintptr_t)g_ren_state_34;
     f32 scale;
@@ -373,10 +373,10 @@ void K22_FASTCALL CRenderEngine_UpdateActiveD3DLight(s32 tex_ambient, s32 surfac
     g_ren_state_68 = (u32)device->lpVtbl->SetLight(device, (u32)sun_index, &sun_slot->d3d_light);
 }
 
-void K22_THISCALL CRenderEngine_SetupLightAttenuationAndRange(K22LightSlot *slot)
+void K22_THISCALL CRenderEngine_SetupLightAttenuationAndRange(LightingShadowsCoreK22LightSlot *slot)
 {
     const K22RenderLightingState *ren = (const K22RenderLightingState *)&g_render_engine;
-    const ENTITY *light_entity = slot->entity;
+    const AcknexTypesENTITY *light_entity = slot->entity;
     f32 range;
     var atten_const;
 
@@ -416,7 +416,7 @@ void K22_FASTCALL CRenderEngine_AccumulateDynamicPointLightsAtPos(const f32 *pos
 {
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
     const K22RenderEntity *entity = (const K22RenderEntity *)(uintptr_t)g_bsp_state_43;
-    const K22LightSlot *slots = (const K22LightSlot *)(uintptr_t)g_ren_state_89;
+    const LightingShadowsCoreK22LightSlot *slots = (const LightingShadowsCoreK22LightSlot *)(uintptr_t)g_ren_state_89;
     s32 max_lights = (s32)g_ren_state_21;
 
     ren->accum_light_red = (s32)entity->light_red;
@@ -427,7 +427,7 @@ void K22_FASTCALL CRenderEngine_AccumulateDynamicPointLightsAtPos(const f32 *pos
         s32 i;
         for (i = 0; i < max_lights; i += 1) {
             if ((light_mask & (1U << ((u32)i & K22_LIGHT_BIT_SHIFT_MASK))) != 0U) {
-                const K22LightSlot *slot = &slots[i];
+                const LightingShadowsCoreK22LightSlot *slot = &slots[i];
                 const K22RenderEntity *light_ent = (const K22RenderEntity *)slot->entity;
                 f32 delta_x = light_ent->world_pos.x - pos_xyz[0];
                 f32 delta_y = light_ent->world_pos.y - pos_xyz[1];
@@ -456,9 +456,9 @@ void K22_FASTCALL CRenderEngine_AccumulateDynamicPointLightsAtPos(const f32 *pos
 const K22Vec4f *K22_THISCALL CRenderEngine_FindNearestDynamicLightVector(const K22Vec3f *pos)
 {
     K22RenderLightingState *ren = (K22RenderLightingState *)&g_render_engine;
-    const K22LightSlot *slots = (const K22LightSlot *)(uintptr_t)g_ren_state_89;
-    K22LightSlot *sun_slot = ren->sun_light_slot;
-    K22LightSlot *best_slot = sun_slot;
+    const LightingShadowsCoreK22LightSlot *slots = (const LightingShadowsCoreK22LightSlot *)(uintptr_t)g_ren_state_89;
+    LightingShadowsCoreK22LightSlot *sun_slot = ren->sun_light_slot;
+    LightingShadowsCoreK22LightSlot *best_slot = sun_slot;
     f32 best_dist_sq = K22_MAX_LIGHT_SEARCH_DIST_SQ;
     s32 max_lights = (s32)g_ren_state_21;
     s32 i;
@@ -518,8 +518,8 @@ void CRenderEngine_TraceEntityFloorHeightAndLight(void)
         (entity->internal_flags & K22_RENDENT_FLAG_TRACE_FLOOR) != 0U &&
         ((u32)entity->base.flags & K22_ENT_SHADOW_SKIP_MASK) != K22_ENT_SHADOW_SKIP_UNLIT) {
         K22Vec3f center_world;
-        VECTOR start_fixed;
-        VECTOR end_fixed;
+        AcknexTypesVECTOR start_fixed;
+        AcknexTypesVECTOR end_fixed;
         u32 base_mode;
         s32 hit_dist = 0;
 

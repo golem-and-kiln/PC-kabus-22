@@ -8,9 +8,8 @@
 #include "engine_globals.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <winsock2.h>
-#include <windows.h>
-#include <mmsystem.h>
+#include "types/win32_compat.h"
+
 
 #include "network/dplay_packets_core.h"
 #include "math/matrix_transform.h"

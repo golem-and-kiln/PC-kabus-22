@@ -119,13 +119,13 @@ typedef struct K22MeshBufferNode {
     void                     *resource;
 } K22MeshBufferNode;
 
-typedef struct K22SilhouetteEdge {
+typedef struct EntityLifecycleCoreK22SilhouetteEdge {
     s16 v0;
     s16 v1;
-} K22SilhouetteEdge;
+} EntityLifecycleCoreK22SilhouetteEdge;
 
 typedef struct K22LightSlot {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
     u8      pad_0x04[8];
     f32     timestamp;
     u8      pad_0x10[16];
@@ -167,14 +167,14 @@ struct K22EntityD3dDevice9 {
 };
 
 typedef struct K22EntityState {
-    ENTITY        base;
+    AcknexTypesENTITY        base;
     u8            pad_0x258[0x18];
     s32           path_offset;
-    ENTITY       *parent;
+    AcknexTypesENTITY       *parent;
     u8            pad_0x278[0x18C];
     u8            snapshot_c_body[0x54];
     u8            pad_0x458[0x18];
-    MATERIAL     *snapshot_c_material;
+    AcknexTypesMATERIAL     *snapshot_c_material;
     var           snapshot_c_intern1[3];
     s32           snapshot_c_flags2;
     char         *snapshot_c_attachname;
@@ -266,7 +266,7 @@ typedef struct K22WmbTexHeader {
     s32                     reserved_0x50;
     struct K22WmbTexHeader *anim_next;
     s32                     reserved_0x58;
-    MATERIAL               *material;
+    AcknexTypesMATERIAL               *material;
 } K22WmbTexHeader;
 
 typedef struct K22WmbFileTexEntry {
@@ -299,7 +299,7 @@ typedef struct K22WmbWorldHeader {
 #pragma pack(push, 1)
 
 typedef struct K22WmbEntityRecord {
-    ENTITY  *entity;
+    AcknexTypesENTITY  *entity;
     K22Vec3f pos;
     K22Vec3f ang;
     K22Vec3f scale;
@@ -363,7 +363,7 @@ typedef struct K22WmbFilePath {
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22ObjectPoolMgr) == 0x20, "K22ObjectPoolMgr must be 0x20 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22MeshBufferNode) == 0x10, "K22MeshBufferNode must be 0x10 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22SilhouetteEdge) == 4, "K22SilhouetteEdge must be 4 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(EntityLifecycleCoreK22SilhouetteEdge) == 4, "K22SilhouetteEdge must be 4 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22LightSlot) == 0x9C, "K22LightSlot must be 0x9C bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22EntityD3dDevice9Vtbl, CreateVertexBuffer) == 0x68, "CreateVertexBuffer offset mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22EntityD3dDevice9Vtbl, LightEnable) == 0xD4, "LightEnable offset mismatch");
@@ -400,29 +400,29 @@ extern K22Vec3f g_view_eye_pos;
 extern K22Vec3f g_view_eye_dir;
 
 /* Module functions */
-ENTITY            *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
-ENTITY            *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id);
+AcknexTypesENTITY            *CWorldEntityMgr_AllocatePoolNode(void *pool_mgr);
+AcknexTypesENTITY            *CWorldEntityMgr_AllocateEntityById(void *pool_mgr, u32 entity_id);
 void               CWorldEntityMgr_PurgeMarkedEntities(CRenderEngine *engine);
-void               CWorldEntityMgr_AddOrRemoveSilhouetteEdge(K22SilhouetteEdge *edges, u32 *edge_count, s16 vert_a, s16 vert_b);
-K22LightSlot      *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(ENTITY *entity);
+void               CWorldEntityMgr_AddOrRemoveSilhouetteEdge(EntityLifecycleCoreK22SilhouetteEdge *edges, u32 *edge_count, s16 vert_a, s16 vert_b);
+K22LightSlot      *CWorldEntityMgr_FindOrAllocEntityMaterialSlot(AcknexTypesENTITY *entity);
 void               CWorldEntityMgr_ResetParticlePoolAndCount(void);
 K22MeshBufferNode *CWorldEntityMgr_CreateMeshBufferLinkNode(void *resource, s32 is_secondary);
 void               CWorldEntityMgr_LoadWmbTexturesAndLightmaps(const K22WmbLumpRef *lump);
 void               CWorldEntityMgr_LoadWmbObjectListEntitiesLightsPaths(const K22WmbLumpRef *lump);
 void               CWorldEntityMgr_LoadLevelAndRestartSubsystems(const char *level_name);
 void               CWorldEntityMgr_RemoveEntity(K22MediaStreamNode *node);
-ENTITY            *CWorldEntityMgr_CreateEntityInstance(
+AcknexTypesENTITY            *CWorldEntityMgr_CreateEntityInstance(
     const char *model_name,
-    const VECTOR *pos,
+    const AcknexTypesVECTOR *pos,
     void *action_fn,
     s32 client_id,
     s32 is_local,
     s32 eflags
 );
-void               CWorldEntityMgr_InitLoadedEntity(ENTITY *entity);
-ENTITY            *CWorldEntityMgr_CreateWorldOrSkyEntity(
+void               CWorldEntityMgr_InitLoadedEntity(AcknexTypesENTITY *entity);
+AcknexTypesENTITY            *CWorldEntityMgr_CreateWorldOrSkyEntity(
     K22WmbEntityRecord *wmb_ent,
-    ENTITY *parent_ent,
+    AcknexTypesENTITY *parent_ent,
     u32 client_id
 );
 void               CWorldEntityMgr_Thunk_RemoveEntity(void);
@@ -433,40 +433,40 @@ void               CWorldEntityMgr_UploadLightmapTextures(void);
 /* Cross-module engine prototypes */
 void   *Acknex_EngineAllocAligned(u32 size_bytes);
 void    Acknex_InsertTextureDescriptor(void *node, void **list_head, u32 type_tag);
-MATERIAL *Acknex_FindMaterialByName(const char *name);
+AcknexTypesMATERIAL *Acknex_FindMaterialByName(const char *name);
 u32     Acknex_SndCreateImpl(const char *filename);
 f32     Acknex_TimerImpl(s32 timer_cmd);
-var     AcknexApi_VecDist(const VECTOR *vec_a, const VECTOR *vec_b);
+var     AcknexApi_VecDist(const AcknexTypesVECTOR *vec_a, const AcknexTypesVECTOR *vec_b);
 void    CAudioMgr_ReleaseLoadedSoundSampleIfValid(void *sample);
 void   *CAudioMgr_ValidateAndResolveSoundHandle(void *sample);
 void    CBspCollisionTree_InitLevelCollisionTree(void);
 void    CBspCollisionTree_InitializeBoundingBoxCollisionTree(void);
-void    CCScriptVM_DestroyEntity(ENTITY *entity, s32 skip_unlink);
-u32     CCScriptVM_IsEntityRenderable(const ENTITY *entity);
+void    CCScriptVM_DestroyEntity(AcknexTypesENTITY *entity, s32 skip_unlink);
+u32     CCScriptVM_IsEntityRenderable(const AcknexTypesENTITY *entity);
 u32     CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32 second_arg, s32 event_type);
-u32     CCScriptVM_WaitTicksWithContext(void *func, ENTITY *my_entity, ENTITY *you_entity);
-void    CMath_GenerateRandomVector(const K22Vec3f *src_vec, VECTOR *dst_vec);
+u32     CCScriptVM_WaitTicksWithContext(void *func, AcknexTypesENTITY *my_entity, AcknexTypesENTITY *you_entity);
+void    CMath_GenerateRandomVector(const K22Vec3f *src_vec, AcknexTypesVECTOR *dst_vec);
 void    CParticlePoolMgr_AllocAndInitParticlePool(void);
 void    CParticlePoolMgr_ResetParticlePoolSlots(CParticlePoolMgr *pool);
 void    CPhysicsOde_InitializePhysicsWorld(void);
-void    CPhysicsOde_RegisterEntityCollider(ENTITY *entity);
+void    CPhysicsOde_RegisterEntityCollider(AcknexTypesENTITY *entity);
 void    CPhysicsOde_ShutdownPhysicsWorld(void);
 void    CRenderEngine_ClearAllDynamicLights(void);
 void    CRenderEngine_ResetDynamicBufferPosition(s32 buffer_pos);
 void    CRenderEngine_ResetRenderCounters(void);
 void   *CScriptCompiler_FindScriptFunctionByName(const char *name);
 void    CWorldEntityMgr_AllocNetSyncBuffers(s32 max_entities);
-void    CWorldEntityMgr_AttachEntityToParent(ENTITY *entity, ENTITY *parent);
+void    CWorldEntityMgr_AttachEntityToParent(AcknexTypesENTITY *entity, AcknexTypesENTITY *parent);
 void    CWorldEntityMgr_ClearDynamicTextures(void);
-void    CWorldEntityMgr_LinkEntity(ENTITY *entity);
-void   *CWorldEntityMgr_LinkEntityToBsp(ENTITY *entity);
+void    CWorldEntityMgr_LinkEntity(AcknexTypesENTITY *entity);
+void   *CWorldEntityMgr_LinkEntityToBsp(AcknexTypesENTITY *entity);
 K22AssetDesc *CWorldEntityMgr_LoadModelAssetWithLODs(const char *filename, u32 load_flags);
 void    CWorldEntityMgr_ReleaseAttachedResource(void *node);
 void    CWorldEntityMgr_ReleaseLevelMediaInterface(void);
 void    CWorldEntityMgr_ResetAllEntityPhysics(void);
 void    CWorldEntityMgr_ResetEntityLookupTable(void);
 void    CWorldEntityMgr_ResetPhysicsState(void);
-void    CWorldEntityMgr_SyncEntityAssetAndStateChanges(ENTITY *entity, s32 sync_mode);
+void    CWorldEntityMgr_SyncEntityAssetAndStateChanges(AcknexTypesENTITY *entity, s32 sync_mode);
 void    crt_proc_005b86da(char *str);
 
 #endif /* K22_ENTITY_ENTITY_LIFECYCLE_CORE_H */

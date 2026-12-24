@@ -101,7 +101,7 @@ extern K22View *g_active_view;
 extern s32      g_level_render_ready;
 
 /* Cross-module prototypes present in symbol_addrs.txt */
-void  Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void  Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 void *Acknex_ResolveActiveEntityLODMesh(void);
 void  CWorldEntityMgr_RotateRange64(
     K22Record64 *first,
@@ -109,7 +109,7 @@ void  CWorldEntityMgr_RotateRange64(
     K22Record64 *last);
 void  CWorldEntityMgr_SetEntityLODState(
     K22EntityRenderState *render_state,
-    const K22WmbBspNode *root_node,
+    const WmbLoaderK22WmbBspNode *root_node,
     const K22Vec3f *mins,
     const K22Vec3f *maxs);
 void  CWorldEntityMgr_ForwardToPhysicsMgr(K22Vec3f *vec);
@@ -130,7 +130,7 @@ void  CParticlePoolMgr_RenderParticleBatches(void *asset_ptr);
 void  CCollisionBsp_SampleBspFaceLightmap(
     K22BspLeafHolder *leaf_holder,
     const void *bsp_data,
-    const K22WmbSurface *surface,
+    const WmbLoaderK22WmbSurface *surface,
     const K22WmbTexInfo *texinfo,
     s32 u_coord,
     s32 v_coord);
@@ -152,11 +152,11 @@ u8   CWorldEntityMgr_ClassifyBoxToPlane(
     const K22Vec3f *box_maxs,
     const K22WmbPlane *plane);
 void CWorldEntityMgr_InsertionSort64(K22Record64 *first, K22Record64 *last, K22CompareRecord64Fn cmp);
-void CWorldEntityMgr_MergeLeavesPvsForPoint(const K22Vec3f *point, const K22WmbBspNode *node);
+void CWorldEntityMgr_MergeLeavesPvsForPoint(const K22Vec3f *point, const WmbLoaderK22WmbBspNode *node);
 void CWorldEntityMgr_MarkPvsVisibleEntities(void);
 void CWorldEntityMgr_FindTouchedBspLeaves(
     K22EntityRenderState *render_state,
-    const K22WmbBspNode *node,
+    const WmbLoaderK22WmbBspNode *node,
     const K22Vec3f *box_mins,
     const K22Vec3f *box_maxs);
 void CWorldEntityMgr_UpdateEntityVisualBoundingBox(K22SpatialEntity *entity);

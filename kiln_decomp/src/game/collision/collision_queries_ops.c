@@ -100,7 +100,7 @@ void K22_THISCALL CCollisionBsp_ComputeScaledMeshTrianglePlane(
 u8 CCollisionBsp_SampleBspFaceTextureAtHitPoint(K22CollisionTraceHit *trace)
 {
     const K22WmbBspLeaf *leaf;
-    const K22WmbSurface *const *surf_list;
+    const WmbLoaderK22WmbSurface *const *surf_list;
     s32 surf_count;
     s32 running_tri_count = 0;
     s32 idx;
@@ -110,11 +110,11 @@ u8 CCollisionBsp_SampleBspFaceTextureAtHitPoint(K22CollisionTraceHit *trace)
     }
 
     leaf = trace->bsp_leaf;
-    surf_list = (const K22WmbSurface *const *)leaf->first_marksurface;
+    surf_list = (const WmbLoaderK22WmbSurface *const *)leaf->first_marksurface;
     surf_count = (s32)leaf->num_marksurfaces;
 
     for (idx = 0; idx < surf_count; idx += 1) {
-        const K22WmbSurface *surface = surf_list[idx];
+        const WmbLoaderK22WmbSurface *surface = surf_list[idx];
         running_tri_count += surface->numedges - 2;
 
         if (running_tri_count > trace->leaf_index) {
@@ -236,7 +236,7 @@ void K22_THISCALL CCollisionBsp_ComputeScaledMeshBoundingBoxAndRadius(K22Collide
 
 /* Computes entity collision hull bounds, clamped box extents, rotation matrix, and world center offset. */
 void CCollisionBsp_ComputeEntityCollisionHullWorldCenter(
-    const ENTITY *entity,
+    const AcknexTypesENTITY *entity,
     K22Vec3f *out_bmin,
     K22Vec3f *out_bmax,
     K22Vec3f *out_size,

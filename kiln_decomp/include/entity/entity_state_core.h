@@ -120,7 +120,7 @@ typedef struct K22EntityRenderState {
 } K22EntityRenderState;
 
 typedef struct K22SpatialEntity {
-    ENTITY               base;
+    AcknexTypesENTITY               base;
     u8                   pad_0x258[0x3C];
     K22Mat3x3            rot_mat;
     K22BspLinkNode       bsp_link;
@@ -202,13 +202,13 @@ void              *CWorldEntityMgr_ValidateElementAddress(void *pool, const void
 void               CWorldEntityMgr_ExtractFileNameFromPath(const char *path);
 void               CWorldEntityMgr_ClearSpatialGrid(void);
 void               CWorldEntityMgr_CopyVertexRecords44(void *dst, u32 count, const void *src);
-ENTITY            *CWorldEntityMgr_FindEntityById(s32 entity_id);
-ENTITY            *CWorldEntityMgr_FindNodeDataById(s32 node_id);
+AcknexTypesENTITY            *CWorldEntityMgr_FindEntityById(s32 entity_id);
+AcknexTypesENTITY            *CWorldEntityMgr_FindNodeDataById(s32 node_id);
 void              *CWorldEntityMgr_FindActiveEntryById(s32 target_id);
 void               CWorldEntityMgr_CopyMatrix3x3(const K22Mat3x3 *src, K22Mat3x3 *dst);
 void               CWorldEntityMgr_Vec3Subtract(K22Vec3f *out_vec, const K22Vec3f *vec_a, const K22Vec3f *vec_b);
 u32                CWorldEntityMgr_ValidateRingBufferBounds(K22RingBuffer *ring, s32 byte_count);
-void               CWorldEntityMgr_UnlinkEntityNode(ENTITY *entity);
+void               CWorldEntityMgr_UnlinkEntityNode(AcknexTypesENTITY *entity);
 void               CWorldEntityMgr_CopyElements24(void *dst, u32 count, const void *src);
 void K22_THISCALL  CWorldEntityMgr_EraseRange44(K22Vector44 *vec, K22Record44 **out_iter, K22Record44 *first, K22Record44 *last);
 void K22_THISCALL  CWorldEntityMgr_EraseRange64(K22Vector64 *vec, K22Record64 **out_iter, K22Record64 *first, K22Record64 *last);

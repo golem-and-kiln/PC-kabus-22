@@ -416,7 +416,7 @@ K22EntityAssetDesc *CWorldEntityMgr_LoadModelAssetWithLODs(const char *filename,
 
         dot = strrchr(mat_name, '.');
         if (dot == NULL) {
-            asset->default_material = (MATERIAL *)(uintptr_t)g_ent_state_20;
+            asset->default_material = (AcknexTypesMATERIAL *)(uintptr_t)g_ent_state_20;
         } else {
             *dot = '_';
             asset->default_material = Acknex_FindMaterialByName(mat_name);
@@ -451,13 +451,13 @@ K22EntityAssetDesc *CWorldEntityMgr_LoadModelAssetWithLODs(const char *filename,
 }
 
 /* Allocates an entity instance from a model asset and attaches it locally or globally. */
-ENTITY *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local)
+AcknexTypesENTITY *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local)
 {
     u32 load_flags = (~(g_ren_state_86 >> K22_ENTITY_LOAD_MODE_SHIFT)) & K22_ENTITY_LOAD_DEFAULT_BIT;
     K22EntityAssetDesc *asset = CWorldEntityMgr_LoadModelAssetWithLODs(
         (const char *)asset_desc,
         load_flags);
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
     s32 slot_index;
 
     if (asset == NULL) {
@@ -726,7 +726,7 @@ void CWorldEntityMgr_BuildAndDrawAnimatedModelFrame(void)
         mesh->lpVtbl->LockVertexBuffer(mesh, 0U, (void **)&hw_verts);
 
         tex_slot = (const K22AnimD3dTexSlot *)Acknex_BmapDispatch_BmapPreload(
-            (BMAP *)(uintptr_t)g_ren_state_26,
+            (AcknexTypesBMAP *)(uintptr_t)g_ren_state_26,
             0);
         entity = (K22EntityAnimState *)(uintptr_t)g_bsp_state_43;
         if ((entity->internal_flags & K22_IFLAG_UV_PIXEL_SPEED) == 0U) {
@@ -903,14 +903,14 @@ void CWorldEntityMgr_RenderAllViewsAndSceneFrame(void)
 
     if (g_tex_filter_flags != 0 &&
         (g_active_view->base.flags & K22_VIEW_FLAG_NO_ENTITIES) == 0U) {
-        ENTITY *sky_ent;
+        AcknexTypesENTITY *sky_ent;
 
         if (g_portal_pass_active != 0 && *g_ack_d3d_transform != 0) {
             CRenderEngine_ApplyViewportMode(K22_VIEWPORT_MODE_PORTAL);
         }
 
-        sky_ent = (ENTITY *)(uintptr_t)g_ren_state_24;
-        if (sky_ent != NULL || (sky_ent = (ENTITY *)(uintptr_t)g_ren_state_25) != NULL) {
+        sky_ent = (AcknexTypesENTITY *)(uintptr_t)g_ren_state_24;
+        if (sky_ent != NULL || (sky_ent = (AcknexTypesENTITY *)(uintptr_t)g_ren_state_25) != NULL) {
             CRenderEngine_RenderSkyEntityLayers(sky_ent, 0);
         }
 
@@ -941,7 +941,7 @@ void CWorldEntityMgr_UpdateEntityDynamicShadowAndDecal(
     K22RayTraceContext *trace,
     f32 ray_length)
 {
-    K22SweptTraceWork work;
+    EntityAnimationCoreK22SweptTraceWork work;
     K22Vec3f ray_diff;
     K22Vec3f local_point;
     K22BspModelTree *bsp_tree;

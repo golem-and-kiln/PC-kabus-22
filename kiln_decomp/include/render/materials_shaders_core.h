@@ -9,8 +9,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #define K22_THISCALL __thiscall
@@ -121,7 +120,7 @@
 
 #pragma pack(push, 4)
 
-typedef struct K22D3DSurfaceDesc {
+typedef struct MaterialsShadersCoreK22D3DSurfaceDesc {
     u32 format;
     u32 resource_type;
     u32 usage;
@@ -130,12 +129,12 @@ typedef struct K22D3DSurfaceDesc {
     u32 multisample_quality;
     u32 width;
     u32 height;
-} K22D3DSurfaceDesc;
+} MaterialsShadersCoreK22D3DSurfaceDesc;
 
-typedef struct K22D3DLockedRect {
+typedef struct MaterialsShadersCoreK22D3DLockedRect {
     s32   pitch;
     void *bits;
-} K22D3DLockedRect;
+} MaterialsShadersCoreK22D3DLockedRect;
 
 typedef struct K22D3DColorValue {
     f32 r;
@@ -152,7 +151,7 @@ typedef struct K22D3DMaterial9 {
     f32              power;
 } K22D3DMaterial9;
 
-typedef struct K22D3dTexDesc {
+typedef struct MaterialsShadersCoreK22D3dTexDesc {
     K22IDirect3DTexture9 *d3d_tex;
     s32                   width;
     s32                   height;
@@ -168,15 +167,15 @@ typedef struct K22D3dTexDesc {
     u32                   tex_state_30;
     u32                   bytes_per_pixel;
     u32                   d3d_format;
-} K22D3dTexDesc;
+} MaterialsShadersCoreK22D3dTexDesc;
 
 typedef struct K22D3dTexDescExt {
-    K22D3dTexDesc base;
+    MaterialsShadersCoreK22D3dTexDesc base;
     s32           alpha_mode;
 } K22D3dTexDescExt;
 
 typedef struct K22D3dTexListNode {
-    C_LINK           link;
+    AcknexTypesC_LINK           link;
     K22D3dTexDescExt desc;
 } K22D3dTexListNode;
 
@@ -188,7 +187,7 @@ typedef struct K22D3dLightSlot {
 } K22D3dLightSlot;
 
 typedef struct K22ShaderMaterial {
-    MATERIAL         base;
+    AcknexTypesMATERIAL         base;
     K22D3DMaterial9  d3d_material;
     f32              scale_pair[2];
     K22Vec4f         vec_cycle;
@@ -199,7 +198,7 @@ typedef struct K22ShaderMaterial {
 } K22ShaderMaterial;
 
 typedef struct K22ShaderEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x2E9];
     u8     fog_color_index;
     u8     alpha_byte;
@@ -225,27 +224,27 @@ typedef struct K22ShaderBmapAnimNode {
 typedef struct K22ShaderSpriteSkinSet {
     u8             pad_0x00[0x0C];
     s32            frame_count;
-    K22D3dTexDesc *frames[1];
+    MaterialsShadersCoreK22D3dTexDesc *frames[1];
 } K22ShaderSpriteSkinSet;
 
 #pragma pack(pop)
 
 /* COM vtable interfaces */
-typedef struct K22IDirect3DTexture9Vtbl {
+typedef struct MaterialsShadersCoreK22IDirect3DTexture9Vtbl {
     s32 (K22_COM_CALL *QueryInterface)(K22IDirect3DTexture9 *self, const void *riid, void **ppv);
     u32 (K22_COM_CALL *AddRef)(K22IDirect3DTexture9 *self);
     u32 (K22_COM_CALL *Release)(K22IDirect3DTexture9 *self);
     void *reserved_0c[14];
-    s32 (K22_COM_CALL *GetLevelDesc)(K22IDirect3DTexture9 *self, u32 level, K22D3DSurfaceDesc *out_desc);
+    s32 (K22_COM_CALL *GetLevelDesc)(K22IDirect3DTexture9 *self, u32 level, MaterialsShadersCoreK22D3DSurfaceDesc *out_desc);
     s32 (K22_COM_CALL *GetSurfaceLevel)(K22IDirect3DTexture9 *self, u32 level, K22IDirect3DSurface9 **out_surface);
-    s32 (K22_COM_CALL *LockRect)(K22IDirect3DTexture9 *self, u32 level, K22D3DLockedRect *out_locked, const K22Rect *rect, u32 flags);
+    s32 (K22_COM_CALL *LockRect)(K22IDirect3DTexture9 *self, u32 level, MaterialsShadersCoreK22D3DLockedRect *out_locked, const K22Rect *rect, u32 flags);
     s32 (K22_COM_CALL *UnlockRect)(K22IDirect3DTexture9 *self, u32 level);
-} K22IDirect3DTexture9Vtbl;
-struct K22IDirect3DTexture9 {
-    const K22IDirect3DTexture9Vtbl *lpVtbl;
+} MaterialsShadersCoreK22IDirect3DTexture9Vtbl;
+struct MaterialsShadersCoreK22IDirect3DTexture9 {
+    const MaterialsShadersCoreK22IDirect3DTexture9Vtbl *lpVtbl;
 };
 
-typedef struct K22IDirect3DDevice9Vtbl {
+typedef struct MaterialsShadersCoreK22IDirect3DDevice9Vtbl {
     s32 (K22_COM_CALL *QueryInterface)(K22IDirect3DDevice9 *self, const void *riid, void **ppv);
     u32 (K22_COM_CALL *AddRef)(K22IDirect3DDevice9 *self);
     u32 (K22_COM_CALL *Release)(K22IDirect3DDevice9 *self);
@@ -260,9 +259,9 @@ typedef struct K22IDirect3DDevice9Vtbl {
     void *reserved_110;
     s32 (K22_COM_CALL *SetSamplerState)(K22IDirect3DDevice9 *self, u32 sampler, u32 type, u32 value);
     s32 (K22_COM_CALL *ValidateDevice)(K22IDirect3DDevice9 *self, u32 *num_passes);
-} K22IDirect3DDevice9Vtbl;
-struct K22IDirect3DDevice9 {
-    const K22IDirect3DDevice9Vtbl *lpVtbl;
+} MaterialsShadersCoreK22IDirect3DDevice9Vtbl;
+struct MaterialsShadersCoreK22IDirect3DDevice9 {
+    const MaterialsShadersCoreK22IDirect3DDevice9Vtbl *lpVtbl;
 };
 
 typedef struct K22ID3DXEffectVtbl {
@@ -289,7 +288,7 @@ struct K22ID3DXEffect {
 };
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3DMaterial9) == 0x44, "K22D3DMaterial9 must be 0x44 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22D3dTexDesc) == 0x3C, "K22D3dTexDesc must be 0x3C bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(MaterialsShadersCoreK22D3dTexDesc) == 0x3C, "K22D3dTexDesc must be 0x3C bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3dTexDescExt) == 0x40, "K22D3dTexDescExt must be 0x40 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3dTexListNode) == 0x4C, "K22D3dTexListNode must be 0x4C bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3dLightSlot) == 0x9C, "K22D3dLightSlot must be 0x9C bytes");
@@ -303,13 +302,13 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22ShaderEntity, ambient_s16) == 0x548, "K22Shade
 K22_ASSERT_X86_LAYOUT(offsetof(K22ShaderEntity, skin_frame_index) == 0x550, "K22ShaderEntity.skin_frame_index mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ShaderEntity, render_flags) == 0x584, "K22ShaderEntity.render_flags mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ShaderEntity, anim_time_offset) == 0x588, "K22ShaderEntity.anim_time_offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DTexture9Vtbl, LockRect) == 0x4C, "IDirect3DTexture9.LockRect mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, SetMaterial) == 0xC4, "IDirect3DDevice9.SetMaterial mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, SetRenderState) == 0xE4, "IDirect3DDevice9.SetRenderState mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, SetTexture) == 0x104, "IDirect3DDevice9.SetTexture mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, SetTextureStageState) == 0x10C, "IDirect3DDevice9.SetTextureStageState mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, SetSamplerState) == 0x114, "IDirect3DDevice9.SetSamplerState mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, ValidateDevice) == 0x118, "IDirect3DDevice9.ValidateDevice mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DTexture9Vtbl, LockRect) == 0x4C, "IDirect3DTexture9.LockRect mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, SetMaterial) == 0xC4, "IDirect3DDevice9.SetMaterial mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, SetRenderState) == 0xE4, "IDirect3DDevice9.SetRenderState mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, SetTexture) == 0x104, "IDirect3DDevice9.SetTexture mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, SetTextureStageState) == 0x10C, "IDirect3DDevice9.SetTextureStageState mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, SetSamplerState) == 0x114, "IDirect3DDevice9.SetSamplerState mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(MaterialsShadersCoreK22IDirect3DDevice9Vtbl, ValidateDevice) == 0x118, "IDirect3DDevice9.ValidateDevice mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ID3DXEffectVtbl, SetInt) == 0x68, "ID3DXEffect.SetInt mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ID3DXEffectVtbl, SetVector) == 0x88, "ID3DXEffect.SetVector mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22ID3DXEffectVtbl, SetVectorArray) == 0x90, "ID3DXEffect.SetVectorArray mismatch");
@@ -325,9 +324,9 @@ void K22_FASTCALL CRenderEngine_SetFogEnableState(s32 fog_color);
 
 /* Module functions */
 const K22Vec4f        *K22_FASTCALL CRenderEngine_GetSkinTexturePtr(s32 light_index);
-void                   K22_FASTCALL CRenderEngine_SetCachedTextureStage(s32 stage, K22D3dTexDesc *tex_desc);
+void                   K22_FASTCALL CRenderEngine_SetCachedTextureStage(s32 stage, MaterialsShadersCoreK22D3dTexDesc *tex_desc);
 void                   K22_FASTCALL CRenderEngine_SetAlphaTestEnable(s32 enable);
-u8                    *CRenderEngine_LockTextureLevel(K22D3dTexDesc *tex_desc, u32 level);
+u8                    *CRenderEngine_LockTextureLevel(MaterialsShadersCoreK22D3dTexDesc *tex_desc, u32 level);
 void                   CRenderEngine_ReleaseDefaultPoolTextures(void);
 void                   K22_FASTCALL CRenderEngine_SetTextureStage0Ops(s32 color_arg1, s32 alpha_arg1);
 u32                    CRenderEngine_SetTextureFilterMode(s32 fog_index);
@@ -335,7 +334,7 @@ K22ShaderBmapAnimNode *CRenderEngine_SelectTextureVariationFrame(K22ShaderBmapAn
 void                   CRenderEngine_CalculateMaterialTextureUVOffsets(void);
 void                   CRenderEngine_ResetTextureStage(s32 stage);
 void                   CRenderEngine_AppendTexturedVertex(f32 x, f32 y, f32 rhw, f32 z, f32 u, f32 v, u32 diffuse_rgb, u32 specular);
-K22D3dTexDesc         *CRenderEngine_SelectSkinFrameTexture(const K22ShaderSpriteSkinSet *skin_set);
+MaterialsShadersCoreK22D3dTexDesc         *CRenderEngine_SelectSkinFrameTexture(const K22ShaderSpriteSkinSet *skin_set);
 void                   K22_FASTCALL CRenderEngine_SetAlphaOrAdditiveBlendState(s32 is_bright);
 void                   K22_FASTCALL CRenderEngine_ApplyMipmapLodBias(s32 mipmapping_mode, s32 lod_bias_fixed);
 void                   K22_FASTCALL CRenderEngine_SetTextureFilteringState(s32 stage, s32 color_op, s32 alpha_op);

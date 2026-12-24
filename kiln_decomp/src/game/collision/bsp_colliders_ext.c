@@ -6,7 +6,7 @@
 
 static void CCollisionBsp_CleanupGlobalBspColliders(void)
 {
-    K22BspLeafColliderVector *collider_vec = (K22BspLeafColliderVector *)(void *)&g_bsp_state_112;
+    BspCollidersExtK22BspLeafColliderVector *collider_vec = (BspCollidersExtK22BspLeafColliderVector *)(void *)&g_bsp_state_112;
 
     if (collider_vec->first != NULL) {
         free(collider_vec->first);
@@ -44,7 +44,7 @@ static const K22TerrainColliderVtbl s_terrain_collider_dtor_vtbl = {
 
 void K22_THISCALL CCollisionBsp_BuildCollisionTrimeshFromBspFaces(
     K22BspMeshBuilder *self,
-    K22WmbSurface    **surfaces,
+    WmbLoaderK22WmbSurface    **surfaces,
     s32                surface_count,
     K22BspIndexVector *out_indices,
     u8                 passable_flag)
@@ -62,7 +62,7 @@ void K22_THISCALL CCollisionBsp_BuildCollisionTrimeshFromBspFaces(
     edge_vertices.end = NULL;
 
     for (surf_idx = 0; surf_idx < surface_count; surf_idx++) {
-        K22WmbSurface *surface = surfaces[surf_idx];
+        WmbLoaderK22WmbSurface *surface = surfaces[surf_idx];
         u32            surf_passable = ((surface->texinfo->flags & K22_BSP_SURFACE_PASSABLE_BIT) != 0U) ? 1U : 0U;
         s32            num_edges;
         s32            first_edge;
@@ -425,13 +425,13 @@ void CCollisionBsp_TestSweptColliderAgainstEntity(
     }
 }
 
-K22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeForward(
-    const K22BspLeafCollider *first,
-    const K22BspLeafCollider *last,
-    K22BspLeafCollider       *dst)
+BspCollidersExtK22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeForward(
+    const BspCollidersExtK22BspLeafCollider *first,
+    const BspCollidersExtK22BspLeafCollider *last,
+    BspCollidersExtK22BspLeafCollider       *dst)
 {
-    const K22BspLeafCollider *src = first;
-    K22BspLeafCollider       *out = dst;
+    const BspCollidersExtK22BspLeafCollider *src = first;
+    BspCollidersExtK22BspLeafCollider       *out = dst;
 
     while (src != last) {
         CCollisionBsp_AssignBspIndexVector(&out->solid_indices, &src->solid_indices);
@@ -445,13 +445,13 @@ K22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeForward(
     return out;
 }
 
-K22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeBackward(
-    const K22BspLeafCollider *first,
-    const K22BspLeafCollider *last,
-    K22BspLeafCollider       *dst_end)
+BspCollidersExtK22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeBackward(
+    const BspCollidersExtK22BspLeafCollider *first,
+    const BspCollidersExtK22BspLeafCollider *last,
+    BspCollidersExtK22BspLeafCollider       *dst_end)
 {
-    const K22BspLeafCollider *src = last;
-    K22BspLeafCollider       *out = dst_end;
+    const BspCollidersExtK22BspLeafCollider *src = last;
+    BspCollidersExtK22BspLeafCollider       *out = dst_end;
 
     while (first != src) {
         src -= 1;
@@ -601,11 +601,11 @@ void CCollisionBsp_StaticInit_BspColliders_Atexit(
 }
 
 void CCollisionBsp_FillBspLeafColliderRange(
-    K22BspLeafCollider       *first,
-    K22BspLeafCollider       *last,
-    const K22BspLeafCollider *fill_val)
+    BspCollidersExtK22BspLeafCollider       *first,
+    BspCollidersExtK22BspLeafCollider       *last,
+    const BspCollidersExtK22BspLeafCollider *fill_val)
 {
-    K22BspLeafCollider *cur;
+    BspCollidersExtK22BspLeafCollider *cur;
 
     for (cur = first; cur != last; cur++) {
         CCollisionBsp_AssignBspIndexVector(&cur->solid_indices, &fill_val->solid_indices);
@@ -616,14 +616,14 @@ void CCollisionBsp_FillBspLeafColliderRange(
     }
 }
 
-K22BspLeafCollider **K22_THISCALL CCollisionBsp_EraseBspLeafColliderRange(
-    K22BspLeafColliderVector *self,
-    K22BspLeafCollider      **out_iter,
-    K22BspLeafCollider       *first,
-    K22BspLeafCollider       *last)
+BspCollidersExtK22BspLeafCollider **K22_THISCALL CCollisionBsp_EraseBspLeafColliderRange(
+    BspCollidersExtK22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafCollider      **out_iter,
+    BspCollidersExtK22BspLeafCollider       *first,
+    BspCollidersExtK22BspLeafCollider       *last)
 {
-    K22BspLeafCollider *new_last;
-    K22BspLeafCollider *destroy_cur;
+    BspCollidersExtK22BspLeafCollider *new_last;
+    BspCollidersExtK22BspLeafCollider *destroy_cur;
 
     if (first != last) {
         new_last = CCollisionBsp_CopyBspLeafColliderRangeForward(last, self->last, first);
@@ -636,27 +636,27 @@ K22BspLeafCollider **K22_THISCALL CCollisionBsp_EraseBspLeafColliderRange(
     return out_iter;
 }
 
-K22BspLeafCollider *K22_STDCALL CCollisionBsp_AppendNBspCollider64VectorRange(
-    K22BspLeafCollider       *dst,
+BspCollidersExtK22BspLeafCollider *K22_STDCALL CCollisionBsp_AppendNBspCollider64VectorRange(
+    BspCollidersExtK22BspLeafCollider       *dst,
     u32                       count,
-    const K22BspLeafCollider *fill_val)
+    const BspCollidersExtK22BspLeafCollider *fill_val)
 {
     CCollisionBsp_FillConstructBspLeafColliderRange(dst, count, fill_val);
     return dst + count;
 }
 
 void K22_THISCALL CCollisionBsp_InsertBspCollider64VectorRange(
-    K22BspLeafColliderVector *self,
-    K22BspLeafCollider       *pos,
+    BspCollidersExtK22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafCollider       *pos,
     u32                       count,
-    const K22BspLeafCollider *fill_val)
+    const BspCollidersExtK22BspLeafCollider *fill_val)
 {
-    K22BspLeafCollider  fill_copy;
+    BspCollidersExtK22BspLeafCollider  fill_copy;
     u32                 cur_size;
     u32                 cur_cap;
     u32                 new_cap;
-    K22BspLeafCollider *new_buf;
-    K22BspLeafCollider *write_cursor;
+    BspCollidersExtK22BspLeafCollider *new_buf;
+    BspCollidersExtK22BspLeafCollider *write_cursor;
     u32                 tail_count;
 
     CCollisionBsp_CopyBspColliderVector(&fill_copy, fill_val);
@@ -678,7 +678,7 @@ void K22_THISCALL CCollisionBsp_InsertBspCollider64VectorRange(
         if (new_cap < cur_size + count) {
             new_cap = cur_size + count;
         }
-        new_buf = (K22BspLeafCollider *)crt_operator_new((size_t)new_cap * K22_BSP_COLLIDER_ELEMENT_SIZE);
+        new_buf = (BspCollidersExtK22BspLeafCollider *)crt_operator_new((size_t)new_cap * K22_BSP_COLLIDER_ELEMENT_SIZE);
         write_cursor = CCollisionBsp_ConstructBspLeafColliderRange(self->first, pos, new_buf);
         CCollisionBsp_FillConstructBspLeafColliderRange(write_cursor, count, &fill_copy);
         write_cursor += count;
@@ -704,8 +704,8 @@ void K22_THISCALL CCollisionBsp_InsertBspCollider64VectorRange(
         self->last += count;
         CCollisionBsp_FillBspLeafColliderRange(pos, self->last - count, &fill_copy);
     } else {
-        K22BspLeafCollider *old_last = self->last;
-        K22BspLeafCollider *split_pos = old_last - count;
+        BspCollidersExtK22BspLeafCollider *old_last = self->last;
+        BspCollidersExtK22BspLeafCollider *split_pos = old_last - count;
 
         self->last = CCollisionBsp_ConstructBspLeafColliderRange(split_pos, old_last, old_last);
         CCollisionBsp_CopyBspLeafColliderRangeBackward(pos, split_pos, old_last);
@@ -716,12 +716,12 @@ void K22_THISCALL CCollisionBsp_InsertBspCollider64VectorRange(
 }
 
 void K22_THISCALL CCollisionBsp_ResizeBspLeafColliderVector(
-    K22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafColliderVector *self,
     u32                       new_size,
-    K22BspLeafCollider        default_val)
+    BspCollidersExtK22BspLeafCollider        default_val)
 {
     u32                 cur_size = (self->first != NULL) ? (u32)(self->last - self->first) : 0U;
-    K22BspLeafCollider *unused_iter = NULL;
+    BspCollidersExtK22BspLeafCollider *unused_iter = NULL;
 
     if (cur_size < new_size) {
         CCollisionBsp_InsertBspCollider64VectorRange(self, self->last, new_size - cur_size, &default_val);
@@ -735,8 +735,8 @@ void K22_THISCALL CCollisionBsp_ResizeBspLeafColliderVector(
 u8 CCollisionBsp_BuildBspWorldCollisionMeshes(K22SpatialAssetDesc *level_asset)
 {
     K22WmbLevelData          *level_data;
-    K22BspLeafColliderVector *collider_vec;
-    K22BspLeafCollider        default_collider;
+    BspCollidersExtK22BspLeafColliderVector *collider_vec;
+    BspCollidersExtK22BspLeafCollider        default_collider;
     s32                       leaf_count;
     s32                       leaf_idx;
 
@@ -748,7 +748,7 @@ u8 CCollisionBsp_BuildBspWorldCollisionMeshes(K22SpatialAssetDesc *level_asset)
     level_data = (K22WmbLevelData *)level_asset->data;
     g_bsp_state_110 = (u32)(uintptr_t)level_data;
 
-    collider_vec = (K22BspLeafColliderVector *)crt_operator_new(sizeof(K22BspLeafColliderVector));
+    collider_vec = (BspCollidersExtK22BspLeafColliderVector *)crt_operator_new(sizeof(BspCollidersExtK22BspLeafColliderVector));
     if (collider_vec != NULL) {
         collider_vec->first = NULL;
         collider_vec->last = NULL;
@@ -773,8 +773,8 @@ u8 CCollisionBsp_BuildBspWorldCollisionMeshes(K22SpatialAssetDesc *level_asset)
             s32            mark_count = (s32)leaf->num_marksurfaces;
 
             if (mark_count > 0) {
-                K22BspLeafCollider *leaf_collider = &collider_vec->first[leaf_idx];
-                K22WmbSurface     **mark_surfaces = (K22WmbSurface **)leaf->first_marksurface;
+                BspCollidersExtK22BspLeafCollider *leaf_collider = &collider_vec->first[leaf_idx];
+                WmbLoaderK22WmbSurface     **mark_surfaces = (WmbLoaderK22WmbSurface **)leaf->first_marksurface;
 
                 CCollisionBsp_ExtractBspFacesIntoTriMeshArrays(mark_surfaces, mark_count, leaf_collider, leaf_idx);
                 CCollisionBsp_BuildBspOpcodeCollisionTriMesh(leaf_collider, K22_BSP_COLLIDER_SOLID_MODE);

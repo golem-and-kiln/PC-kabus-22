@@ -71,8 +71,8 @@ extern s32 g_stat_skin_tex_bytes;
 
 void           Acknex_InsertTextureDescriptor(void *node, void **list_head, u32 type_tag);
 void           Acknex_RemoveTextureDescriptor(void *node, void **list_head);
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
-void           CAcknexApp_CreateAndLoadD3DTexture2D(K22D3dTexDesc *tex_desc, s32 format);
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
+void           CAcknexApp_CreateAndLoadD3DTexture2D(MaterialsShadersCoreK22D3dTexDesc *tex_desc, s32 format);
 u32            CCScriptVM_ExecuteFunction(u32 func_ptr);
 
 s32            CRenderEngine_GetEffectiveAmbientLight(void);
@@ -93,7 +93,7 @@ f32 *K22_COM_CALL mw_proc_0047d82f(f32 *out_mat, f32 *out_det, const f32 *src_ma
 
 /* Module functions */
 void                  CRenderEngine_ComputeNormalizedTextureUVOffsets(void);
-K22D3dTexDesc        *CRenderEngine_CreateTextureDescriptor(
+MaterialsShadersCoreK22D3dTexDesc        *CRenderEngine_CreateTextureDescriptor(
                           const void *src_pixels,
                           const void *palette,
                           s32 width,
@@ -101,11 +101,11 @@ K22D3dTexDesc        *CRenderEngine_CreateTextureDescriptor(
                           s32 bpp,
                           s32 pitch_pixels,
                           u32 flags,
-                          K22D3dTexDesc *tex_desc);
+                          MaterialsShadersCoreK22D3dTexDesc *tex_desc);
 void                  CRenderEngine_PurgeUnreferencedTextures(void);
 void                  CRenderEngine_SetupAlphaBlendRenderState(void);
 void                  CRenderEngine_Draw2DTexturedScreenQuad(
-                          K22D3dTexDesc *tex_desc,
+                          MaterialsShadersCoreK22D3dTexDesc *tex_desc,
                           s32 x,
                           s32 y,
                           s32 width,
@@ -123,14 +123,14 @@ void                  CRenderEngine_AllocManagedTextureAndTrackBytes(
                           s32 bpp_bits,
                           s32 pitch_width,
                           u32 flags);
-void                  CRenderEngine_ReleaseD3DTexture(K22D3dTexDesc *tex_desc);
+void                  CRenderEngine_ReleaseD3DTexture(MaterialsShadersCoreK22D3dTexDesc *tex_desc);
 void                  CRenderEngine_RenderFullscreenTexturedQuad(void);
-void K22_FASTCALL     CRenderEngine_SetupHardwareMeshMaterialStates(BMAP *bmap, u32 entity_flags);
+void K22_FASTCALL     CRenderEngine_SetupHardwareMeshMaterialStates(AcknexTypesBMAP *bmap, u32 entity_flags);
 s32                   CRenderEngine_BindD3DXEffectSkinsAndConstants(
-                          K22D3dTexDesc *ent_skin1,
-                          K22D3dTexDesc *ent_skin2);
+                          MaterialsShadersCoreK22D3dTexDesc *ent_skin1,
+                          MaterialsShadersCoreK22D3dTexDesc *ent_skin2);
 void                  CRenderEngine_PurgeDeviceTextures(u32 texture_handle);
 K22IDirect3DTexture9 *CRenderEngine_GetOrCreateDefaultTexture(s32 width, s32 height, s32 bpp);
-K22D3dTexDesc        *CRenderEngine_EnsureBmapD3DTextureAndAlpha(K22D3dTexDesc *tex_desc, s32 alpha_mode);
+MaterialsShadersCoreK22D3dTexDesc        *CRenderEngine_EnsureBmapD3DTextureAndAlpha(MaterialsShadersCoreK22D3dTexDesc *tex_desc, s32 alpha_mode);
 
 #endif /* K22_RENDER_MATERIALS_SHADERS_OPS_H */

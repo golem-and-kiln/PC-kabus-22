@@ -41,7 +41,7 @@ typedef struct K22ScriptInstruction {
     u32                          operand_b;
     u32                          operand_c;
     u32                          operand_d;
-    STRING                      *inline_str_ptr;
+    AcknexTypesSTRING                      *inline_str_ptr;
     u32                          operand_e;
     u32                          reserved_24[3];
 } K22ScriptInstruction;
@@ -53,7 +53,7 @@ typedef struct K22ScriptBytecodeInstr {
 
 typedef struct K22ScriptFilenameInstr {
     K22ScriptInstruction header;
-    STRING               str;
+    AcknexTypesSTRING               str;
     u8                   reserved_48[8];
     char                 filename_buf[32];
 } K22ScriptFilenameInstr;

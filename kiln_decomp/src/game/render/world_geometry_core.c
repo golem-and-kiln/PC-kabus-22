@@ -1,3 +1,4 @@
+#include "app/d3d9_device_core.h"
 /* Render vertex buffer emission, 2D polygon checks, mesh normals/tangents, and model culling/draw loops. */
 #include "render/world_geometry_core.h"
 
@@ -49,7 +50,7 @@ static u32 wgc_compute_screen_outcode(f32 screen_x, f32 screen_y)
     return outcode;
 }
 
-void CRenderEngine_ResetRenderTargetSurface(K22D3dTexDesc *tex_desc)
+void CRenderEngine_ResetRenderTargetSurface(MaterialsShadersCoreK22D3dTexDesc *tex_desc)
 {
     tex_desc->tex_state_30 = 0U;
     if (tex_desc->d3d_tex != NULL) {
@@ -342,7 +343,7 @@ u32 K22_FASTCALL CRenderEngine_IsPolygonConvex2D(const void *verts, s32 stride, 
 void CRenderEngine_ComputeModelFrameVertexNormals(K22AssetDesc *asset, s32 frame_index)
 {
     K22GeomAssetDesc *geom_asset = (K22GeomAssetDesc *)(void *)asset;
-    K22ModelData *model = geom_asset->model_data;
+    ModelLoaderK22ModelData *model = geom_asset->model_data;
     const u8 *model_bytes = (const u8 *)model;
     K22ModelMetrics *metrics = (K22ModelMetrics *)(void *)(model_bytes + model->metrics_offset);
     K22ModelAnimFrame *frame = (K22ModelAnimFrame *)(void *)(model_bytes + model->second_frame_offset * frame_index + model->first_frame_offset);
@@ -485,13 +486,13 @@ void CRenderEngine_RenderSoftwareLitModelMesh(s32 skip_detail_tex)
 {
     K22GeomD3dDevice9 *device = (K22GeomD3dDevice9 *)(void *)g_pD3DDevice;
     K22GeomEntity *entity = NULL;
-    K22D3dTexDesc *main_tex = NULL;
+    MaterialsShadersCoreK22D3dTexDesc *main_tex = NULL;
     const K22GeomModelTriPair *tri_pairs = NULL;
     const K22GeomProjectedVertex *proj_verts = NULL;
     s32 tri_count = 0;
 
     CRenderEngine_SetupAlphaBlendRenderState();
-    main_tex = (K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload((BMAP *)(uintptr_t)g_ren_state_26, 0);
+    main_tex = (MaterialsShadersCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload((AcknexTypesBMAP *)(uintptr_t)g_ren_state_26, 0);
     g_ren_state_160 = (u32)(uintptr_t)main_tex;
 
     entity = (K22GeomEntity *)(uintptr_t)g_bsp_state_43;
@@ -500,10 +501,10 @@ void CRenderEngine_RenderSoftwareLitModelMesh(s32 skip_detail_tex)
         if ((flags & K22_WGC_ENT_FLAG_HIGH_ALPHA_BIT) != 0U) {
             s32 alpha_mode = ((flags & K22_WGC_ENT_FLAG_ALPHA_BIT) != 0U) ? K22_WGC_ALPHA_MODE_BRIGHT : K22_WGC_ALPHA_MODE_BLEND;
             CRenderEngine_EnsureBmapD3DTextureAndAlpha(main_tex, alpha_mode);
-            main_tex = (K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+            main_tex = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
         } else if ((flags & K22_WGC_ENT_FLAG_OVERLAY_BIT) != 0U) {
             CRenderEngine_EnsureBmapD3DTextureAndAlpha(main_tex, K22_WGC_ALPHA_MODE_OVERLAY);
-            main_tex = (K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+            main_tex = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
         }
     }
 
@@ -514,7 +515,7 @@ void CRenderEngine_RenderSoftwareLitModelMesh(s32 skip_detail_tex)
 
     if (skip_detail_tex == 0 && g_ren_state_301 != 0U) {
         const K22GeomDetailTexDesc *detail_info = (const K22GeomDetailTexDesc *)(uintptr_t)g_ren_state_301;
-        K22D3dTexDesc *detail_tex = (K22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload((BMAP *)(void *)detail_info, 0);
+        MaterialsShadersCoreK22D3dTexDesc *detail_tex = (MaterialsShadersCoreK22D3dTexDesc *)Acknex_BmapDispatch_BmapPreload((AcknexTypesBMAP *)(void *)detail_info, 0);
         wgc_set_tss_cached(device, &g_ren_state_213, 1U, K22_WGC_D3DTSS_COLOROP, K22_WGC_D3DTOP_ADDSIGNED);
         wgc_set_tss_cached(device, &g_ren_state_215, 1U, K22_WGC_D3DTSS_ALPHAOP, K22_WGC_D3DTOP_DISABLE);
         if (g_ren_state_252 != (u32)(uintptr_t)detail_tex) {
@@ -529,7 +530,7 @@ void CRenderEngine_RenderSoftwareLitModelMesh(s32 skip_detail_tex)
     } else {
         g_ren_state_175 = 0U;
         CRenderEngine_ResetTextureStage(1);
-        main_tex = (K22D3dTexDesc *)(uintptr_t)g_ren_state_160;
+        main_tex = (MaterialsShadersCoreK22D3dTexDesc *)(uintptr_t)g_ren_state_160;
     }
 
     entity = (K22GeomEntity *)(uintptr_t)g_bsp_state_43;
@@ -615,7 +616,7 @@ u8 CRenderEngine_PrepareModelFrameBoundsAndLOD(void)
         {0, 5}, {1, 4}, {2, 7}, {3, 6}
     };
     K22GeomAssetDesc *asset = NULL;
-    K22ModelData *model = NULL;
+    ModelLoaderK22ModelData *model = NULL;
     const u8 *model_bytes = NULL;
     K22GeomEntity *entity = NULL;
     const K22ModelAnimFrame *frame_a = NULL;

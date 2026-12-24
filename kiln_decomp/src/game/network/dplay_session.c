@@ -206,7 +206,7 @@ s32 CDPlayNetMgr_HostNetworkSession(u32 port, s32 prevent_sleep, u32 sp_type)
 /* Cleans up a disconnected client slot, fires script callbacks, and notifies owned entities. */
 void CDPlayNetMgr_HandleClientDisconnect(K22NetClientRecord *client_rec)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
     if (client_rec == NULL || (client_rec->flags & K22_CLIENT_REC_ACTIVE) == 0U) {
         return;
@@ -214,14 +214,14 @@ void CDPlayNetMgr_HandleClientDisconnect(K22NetClientRecord *client_rec)
 
     client_rec->flags = 0U;
     Acknex_DiagImpl("\n%s left", client_rec->name);
-    Acknex_SetStringValue((STRING *)(uintptr_t)g_ent_state_27, client_rec->name);
+    Acknex_SetStringValue((AcknexTypesSTRING *)(uintptr_t)g_ent_state_27, client_rec->name);
     CCScriptVM_TriggerEntityEventCallback(
         (void *)(uintptr_t)g_ent_state_13,
         K22_DPLAY_EVENT_CLIENT_LEFT,
         (s32)g_ent_state_27);
     CCScriptVM_InvokeScriptCallbackDirect((void *)(uintptr_t)g_net_state_1);
 
-    for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+    for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
         if ((entity->eflags & K22_EFLAG_NET_CLIENT) != 0 &&
             entity->client_id == client_rec->client_id &&
             (entity->emask & ENABLE_DISCONNECT) != 0) {

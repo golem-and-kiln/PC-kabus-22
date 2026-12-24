@@ -33,8 +33,8 @@
 #define ACKNEX_PIX_MASK_1BIT_ALPHA 0x00020000U
 
 /* Cross-module math helpers declared in other subsystems (config/symbol_addrs.txt) */
-void CMath_GenerateRandomVector(const K22Vec3f *src_vec, VECTOR *dst_vec);
-void Acknex_DrawDispatch_DrawLine(const VECTOR *src_vec, K22Vec3f *dst_vec);
+void CMath_GenerateRandomVector(const K22Vec3f *src_vec, AcknexTypesVECTOR *dst_vec);
+void Acknex_DrawDispatch_DrawLine(const AcknexTypesVECTOR *src_vec, K22Vec3f *dst_vec);
 f32  Acknex_VecToPanAngle(const K22Vec3f *vec);
 f32  Acknex_VecToTiltAngle(const K22Vec3f *vec, f32 length);
 void CMath_AnglesToDirectionVector(K22Vec3f *out_dir, f32 pan_deg, f32 tilt_deg);
@@ -47,14 +47,14 @@ var     AcknexApi_Fsin(var angle, var radius);
 var     AcknexApi_Fcos(var angle, var radius);
 var     AcknexApi_Ftan(var angle, var radius);
 f32    *AcknexApi_MatScale(f32 *mat, var scale_x, var scale_y, var scale_z);
-var     AcknexApi_VecLength(const VECTOR *vec);
-var     AcknexApi_VecDist(const VECTOR *vec_a, const VECTOR *vec_b);
-VECTOR *AcknexApi_VecNormalize(VECTOR *vec, var length);
+var     AcknexApi_VecLength(const AcknexTypesVECTOR *vec);
+var     AcknexApi_VecDist(const AcknexTypesVECTOR *vec_a, const AcknexTypesVECTOR *vec_b);
+AcknexTypesVECTOR *AcknexApi_VecNormalize(AcknexTypesVECTOR *vec, var length);
 var     AcknexApi_Accelerate(var *speed, var accel, var friction);
-s32     AcknexApi_PixelForVec(const VECTOR *color_vec, var alpha, var format);
+s32     AcknexApi_PixelForVec(const AcknexTypesVECTOR *color_vec, var alpha, var format);
 void    AcknexApi_ConvertMatrix3x3ToQuaternion(const K22Mat3x3 *mat, K22Vec3f *quat_out);
-VECTOR *AcknexApi_VecForAngle(VECTOR *out_vec, const ANGLE *angles);
-var     AcknexApi_VecToAngle(ANGLE *out_angles, const VECTOR *vec);
-VECTOR *AcknexApi_VecAccelerate(VECTOR *out_dist, VECTOR *speed_vec, const VECTOR *accel_vec, var friction);
+AcknexTypesVECTOR *AcknexApi_VecForAngle(AcknexTypesVECTOR *out_vec, const AcknexTypesANGLE *angles);
+var     AcknexApi_VecToAngle(AcknexTypesANGLE *out_angles, const AcknexTypesVECTOR *vec);
+AcknexTypesVECTOR *AcknexApi_VecAccelerate(AcknexTypesVECTOR *out_dist, AcknexTypesVECTOR *speed_vec, const AcknexTypesVECTOR *accel_vec, var friction);
 
 #endif /* K22_MATH_ACKNEX_MATH_API_H */

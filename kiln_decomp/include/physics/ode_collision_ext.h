@@ -71,7 +71,7 @@ typedef struct K22ExtAssetDesc {
 } K22ExtAssetDesc;
 
 typedef struct K22ExtEntityView {
-    ENTITY           base;
+    AcknexTypesENTITY           base;
     u8               pad_0x258[0x10];
     u32              phys_body_id;
     u32              collider_id;
@@ -201,11 +201,11 @@ void *K22_THISCALL Acknex_ConstructBoxCollisionProxy(void *self, K22OdeCollider 
 void *K22_THISCALL CCollisionBsp_ConstructSphereCollisionProxy(void *self, K22OdeCollider *collider);
 void *K22_THISCALL Acknex_InitCollisionAABBProxy(void *self, K22OdeCollider *collider);
 void *K22_THISCALL Acknex_InitCompoundCollisionShapeProxy(void *self, K22OdeCollider *collider);
-ENTITY            *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY            *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 void               CCScriptVM_TriggerEntityEventWithContext(
     EVENT event_fn,
-    ENTITY *ent_me,
-    ENTITY *ent_you,
+    AcknexTypesENTITY *ent_me,
+    AcknexTypesENTITY *ent_you,
     u32 event_code);
 void              *CPhysicsOde_GetGlobalPhysicsWorldHandle(void);
 K22OdeCollider    *K22_THISCALL CPhysicsOde_LookupRigidBodyByContextId(void *body);

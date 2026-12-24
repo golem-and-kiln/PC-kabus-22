@@ -22,7 +22,7 @@ static void startup_log_child_dispatch(K22StartupGroupDispatchNode *node)
 }
 
 /* Adds or differences two Acknex fixed-point Euler angles via 3x3 rotation matrices. */
-u32 Acknex_AngAddImpl(VECTOR *ang1, const VECTOR *ang2, s32 diff_flag)
+u32 Acknex_AngAddImpl(AcknexTypesVECTOR *ang1, const AcknexTypesVECTOR *ang2, s32 diff_flag)
 {
     K22Vec3f deg1;
     K22Vec3f deg2;
@@ -846,7 +846,7 @@ void Acknex_PurgeLevelAndResetSubsystems(const char *level_name)
 /* Releases all loaded BMAP structures, D3D textures, pixel buffers, and bitmap handle list. */
 void Acknex_PurgeAllBitmaps(void)
 {
-    BMAP *bmap = (BMAP *)(uintptr_t)g_ren_state_46;
+    AcknexTypesBMAP *bmap = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
 
     while (bmap != NULL) {
         g_ren_state_46 = (u32)(uintptr_t)bmap->link.next;
@@ -867,7 +867,7 @@ void Acknex_PurgeAllBitmaps(void)
             }
         }
         Acknex_StrForNumImpl(bmap);
-        bmap = (BMAP *)(uintptr_t)g_ren_state_46;
+        bmap = (AcknexTypesBMAP *)(uintptr_t)g_ren_state_46;
     }
 
     g_ren_state_44 = 0U;
@@ -1014,8 +1014,8 @@ K22CoreSymbolEntry **Acknex_GetSymbolHashBucket(const char *name)
 u32 Acknex_EffectOrEffectLocal(
     void *effect_fn,
     s32 count,
-    const VECTOR *pos,
-    const VECTOR *vel,
+    const AcknexTypesVECTOR *pos,
+    const AcknexTypesVECTOR *vel,
     s32 local_flag)
 {
     K22Vec3f world_pos;
@@ -1025,7 +1025,7 @@ u32 Acknex_EffectOrEffectLocal(
         return 0U;
     }
     if (vel == NULL) {
-        vel = (const VECTOR *)(const void *)g_ack_nullvector;
+        vel = (const AcknexTypesVECTOR *)(const void *)g_ack_nullvector;
     }
 
     if (local_flag != 0 || g_render_freeze_flag != 1) {

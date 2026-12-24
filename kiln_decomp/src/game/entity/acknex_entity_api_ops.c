@@ -1,3 +1,4 @@
+#include "types/win32_compat.h"
 /* Acknex entity operations: collision events, movement, creation, animation, input polling, and builtin symbols. */
 
 #include "entity/acknex_entity_api_ops.h"
@@ -24,10 +25,10 @@ static f32 read_u32_as_f32(u32 bits)
 /* Dispatches surface/entity/impact events and wakes physics bodies on entity movement collisions. */
 void Acknex_DispatchEntityCollisionEvents(
     const K22EntCollisionInfo *hit_info,
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     const K22Vec3f *hit_pos)
 {
-    ENTITY *hit_ent;
+    AcknexTypesENTITY *hit_ent;
 
     if (hit_info->has_hit == 0U) {
         return;
@@ -77,7 +78,7 @@ void Acknex_DispatchEntityCollisionEvents(
 }
 
 /* Moves an entity using oriented relative and absolute displacements with BSP collision response. */
-var Acknex_EntMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs_dist)
+var Acknex_EntMoveImpl(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *rel_dist, const AcknexTypesVECTOR *abs_dist)
 {
     const K22EntRuntimeRecord *runtime_ent = (const K22EntRuntimeRecord *)entity;
     K22Vec3f abs_vec;
@@ -102,11 +103,11 @@ var Acknex_EntMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs
         K22Vec3f ent_ang;
 
         Acknex_DrawDispatch_DrawLine(rel_dist, &rel_vec);
-        Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->pan, &ent_ang);
+        Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->pan, &ent_ang);
         Acknex_ApplyOrientedMoveDisplacement(&rel_vec, &ent_ang, &abs_vec);
     }
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->x, &pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->x, &pos);
     start_pos = pos;
 
     if ((entity->flags & PASSABLE) != 0) {
@@ -152,7 +153,7 @@ var Acknex_EntMoveImpl(ENTITY *entity, const VECTOR *rel_dist, const VECTOR *abs
 
 /* Advances sprite, vertex, or skeletal entity animation by scene name and percentage. */
 var Acknex_EntCycleOrEntFrame(
-    ENTITY *entity,
+    AcknexTypesENTITY *entity,
     const char *scene_name,
     var percent_var,
     var blend_percent,
@@ -277,7 +278,7 @@ var Acknex_EntCycleOrEntFrame(
 /* Flushes client skill update buffers for a target entity or broadcast channel. */
 s32 Acknex_FlushClientSkillBuffer(void *entity_ptr, u32 flags)
 {
-    const ENTITY *entity = (const ENTITY *)entity_ptr;
+    const AcknexTypesENTITY *entity = (const AcknexTypesENTITY *)entity_ptr;
     u32 flush_flags = (~flags) & K22_ENT_SKILL_UNRELIABLE_BIT;
 
     if (entity == NULL || (flags & K22_ENT_SKILL_FLUSH_ALL_FLAG) != 0U) {
@@ -294,14 +295,14 @@ s32 Acknex_FlushClientSkillBuffer(void *entity_ptr, u32 flags)
 }
 
 /* Creates a world or local entity instance and broadcasts creation packets in multiplayer. */
-ENTITY *Acknex_EntCreateOrEntCreatelocal(
+AcknexTypesENTITY *Acknex_EntCreateOrEntCreatelocal(
     const char *filename,
-    const VECTOR *pos,
+    const AcknexTypesVECTOR *pos,
     void *action_fn,
     s32 local_flag)
 {
-    const ENTITY *my_ent;
-    ENTITY *created;
+    const AcknexTypesENTITY *my_ent;
+    AcknexTypesENTITY *created;
     u32 client_id = 0U;
     u32 net_flags = 0U;
 
@@ -365,7 +366,7 @@ ENTITY *Acknex_EntCreateOrEntCreatelocal(
         return created;
     }
 
-    my_ent = (const ENTITY *)(uintptr_t)g_bsp_state_4;
+    my_ent = (const AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4;
     if (my_ent != NULL) {
         client_id = (u32)my_ent->client_id;
         if ((my_ent->eflags & K22_EFLAG_CLIENT_SEND_READY) != 0) {
@@ -496,7 +497,7 @@ void Acknex_LinkBspTreeNodeParents(K22WmbBspNode *node, K22WmbBspNode *parent)
 }
 
 /* Replaces an entity's primary model or secondary attachable skin asset by filename. */
-var Acknex_EntMorphOrEntMorphskin(const char *filename, ENTITY *entity, s32 morph_flag)
+var Acknex_EntMorphOrEntMorphskin(const char *filename, AcknexTypesENTITY *entity, s32 morph_flag)
 {
     K22EntAssetHeader *asset;
     u32 load_flags;

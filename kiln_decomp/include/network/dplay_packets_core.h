@@ -9,11 +9,8 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <winsock2.h>
-#include <windows.h>
-#include <mmsystem.h>
-#include <objbase.h>
-
+#include "types/win32_compat.h"
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #else

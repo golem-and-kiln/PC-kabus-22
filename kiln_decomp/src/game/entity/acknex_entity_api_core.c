@@ -23,7 +23,7 @@ static s32 is_angle_in_wrapped_window(f32 angle_deg, f32 min_deg, f32 max_deg)
 /* Returns nonzero when the entity is configured for client network updates and has a client ID. */
 s32 Acknex_IsClientNetworkSendReady(const void *entity_ptr)
 {
-    const ENTITY *entity = (const ENTITY *)entity_ptr;
+    const AcknexTypesENTITY *entity = (const AcknexTypesENTITY *)entity_ptr;
 
     if ((entity->eflags & K22_EFLAG_CLIENT_SEND_READY) == 0 || entity->client_id == 0) {
         return 0;
@@ -135,7 +135,7 @@ void Acknex_SanitizePaletteBlackEntries(u32 palette_handle)
 }
 
 /* Computes an entity's world-space bounding box extents, clamping non-positive axes to 1.0. */
-void Acknex_GetEntityBoundingBoxDimensions(const ENTITY *entity, K22Vec3f *out_dims)
+void Acknex_GetEntityBoundingBoxDimensions(const AcknexTypesENTITY *entity, K22Vec3f *out_dims)
 {
     f32 extent_x = ((f32)entity->bmax.x / ACKNEX_FIXED_SCALE_F) -
                    ((f32)entity->bmin.x / ACKNEX_FIXED_SCALE_F);
@@ -244,7 +244,7 @@ var Acknex_BlendEntityAnimationFrames(
 }
 
 /* Tests an entity's trigger-range collision hull against nearby BSP entities. */
-void Acknex_CheckEntityBspCollisionHull(ENTITY *entity)
+void Acknex_CheckEntityBspCollisionHull(AcknexTypesENTITY *entity)
 {
     K22Vec3f pos;
     K22Vec3f bmin_f;
@@ -257,7 +257,7 @@ void Acknex_CheckEntityBspCollisionHull(ENTITY *entity)
         return;
     }
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->x, &pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->x, &pos);
     hull_radius = (f32)entity->trigger_range / ACKNEX_FIXED_SCALE_F;
 
     memset(&query, 0, sizeof(query));
@@ -272,14 +272,14 @@ void Acknex_CheckEntityBspCollisionHull(ENTITY *entity)
     query.box_max.y = pos.y + hull_radius;
     query.box_max.z = pos.z + hull_radius;
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->bmin, &bmin_f);
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)&entity->bmax, &bmax_f);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->bmin, &bmin_f);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)&entity->bmax, &bmax_f);
     CWorldEntityMgr_ComputeSweptBoxBounds(&pos, &bmin_f, &bmax_f, &pos, &query.sweep_min, &query.sweep_max);
     CBspCollisionTree_TraverseSectorTreeEntityCollisions(&g_bsp_collision_tree, &query);
 }
 
 /* Queries or updates entity mesh vertex positions, vertex counts, frame counts, or skin counts. */
-var Acknex_EntDispatch_EntFrames(var *vec_inout, ENTITY *entity, var vert_idx_var, s32 op_mode)
+var Acknex_EntDispatch_EntFrames(var *vec_inout, AcknexTypesENTITY *entity, var vert_idx_var, s32 op_mode)
 {
     const K22EntRuntimeRecord *runtime_ent = (const K22EntRuntimeRecord *)entity;
     const K22EntMeshMetrics *metrics;
@@ -333,23 +333,23 @@ var Acknex_EntDispatch_EntFrames(var *vec_inout, ENTITY *entity, var vert_idx_va
         return vert_idx_var;
     }
 
-    Acknex_DrawDispatch_DrawLine((const VECTOR *)vec_inout, &vert_pos);
+    Acknex_DrawDispatch_DrawLine((const AcknexTypesVECTOR *)vec_inout, &vert_pos);
     Acknex_SetEntityVertexPositionAndUpdateBounds(&vert_pos, entity, vert_index);
     return vert_idx_var;
 }
 
 /* Scans entities, path regions, nodes, stored positions, or static lights within a cone and range. */
 var Acknex_ScanEntityOrScanPath(
-    const VECTOR *pos,
-    const ANGLE *ang,
-    const VECTOR *cone,
+    const AcknexTypesVECTOR *pos,
+    const AcknexTypesANGLE *ang,
+    const AcknexTypesVECTOR *cone,
     s32 scan_mode)
 {
     K22EntLevelCollisionState *bsp = (K22EntLevelCollisionState *)(uintptr_t)g_bsp_state_14;
     K22EntScanNodeSlot *node_slots = (K22EntScanNodeSlot *)(uintptr_t)g_ent_state_74;
     const K22EntScanPathRegion *path_region = (bsp != NULL) ? bsp->path_regions : NULL;
-    ENTITY *entity = (ENTITY *)(uintptr_t)g_pEntityListHead;
-    ENTITY *next_entity = NULL;
+    AcknexTypesENTITY *entity = (AcknexTypesENTITY *)(uintptr_t)g_pEntityListHead;
+    AcknexTypesENTITY *next_entity = NULL;
     u32 scan_kind = (u32)scan_mode & K22_SCAN_KIND_MASK;
     f32 origin_x = (f32)pos->x / ACKNEX_FIXED_SCALE_F;
     f32 origin_y = (f32)pos->y / ACKNEX_FIXED_SCALE_F;
@@ -394,24 +394,24 @@ var Acknex_ScanEntityOrScanPath(
             if (entity == NULL) {
                 break;
             }
-            next_entity = (ENTITY *)entity->link.next;
+            next_entity = (AcknexTypesENTITY *)entity->link.next;
             if (((u32)scan_mode & K22_SCAN_MODE_LIMIT_BIT) != 0U &&
                 (entity->emask & ENABLE_SCAN) == 0) {
                 continue;
             }
             if (((u32)scan_mode & IGNORE_ME) != 0U &&
-                entity == (ENTITY *)(uintptr_t)g_bsp_state_4) {
+                entity == (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4) {
                 continue;
             }
             if (((u32)scan_mode & IGNORE_YOU) != 0U &&
-                entity == (ENTITY *)(uintptr_t)g_bsp_state_5) {
+                entity == (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_5) {
                 continue;
             }
             delta.x = (f32)entity->x / ACKNEX_FIXED_SCALE_F;
             delta.y = (f32)entity->y / ACKNEX_FIXED_SCALE_F;
             delta.z = (f32)entity->z / ACKNEX_FIXED_SCALE_F;
         } else if (scan_kind == K22_SCAN_KIND_NODES) {
-            const VECTOR *node_pos;
+            const AcknexTypesVECTOR *node_pos;
             if (index >= (s32)g_ent_state_75) {
                 break;
             }
@@ -485,7 +485,7 @@ var Acknex_ScanEntityOrScanPath(
         }
 
         if (scan_kind == K22_SCAN_KIND_ENTS) {
-            ENTITY *my_ent = (ENTITY *)(uintptr_t)g_bsp_state_4;
+            AcknexTypesENTITY *my_ent = (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4;
             if (my_ent != NULL && (my_ent->emask & ENABLE_DETECT) != 0) {
                 *g_ack_result = (var)(dist * ACKNEX_FIXED_SCALE_F);
                 CCScriptVM_TriggerEntityEventWithContext(
@@ -548,7 +548,7 @@ var Acknex_ScanEntityOrScanPath(
 }
 
 /* Broadcasts an entity animation frame update packet to connected clients when enabled. */
-void Acknex_BroadcastEntityFrameUpdate(const ENTITY *entity, var frame_var, var next_frame_var)
+void Acknex_BroadcastEntityFrameUpdate(const AcknexTypesENTITY *entity, var frame_var, var next_frame_var)
 {
     if (((u32)g_render_freeze_flag & (u32)CONNECT_SERVER) == 0U) {
         return;

@@ -175,7 +175,7 @@ typedef struct K22ModelMetrics {
     u8  pad_0x0048[12];
 } K22ModelMetrics;
 
-typedef struct K22ModelData {
+typedef struct ModelLoaderK22ModelData {
     s32             metrics_offset;
     s32             first_frame_offset;
     s32             num_frames;
@@ -196,7 +196,7 @@ typedef struct K22ModelData {
     K22ModelUvEntry *uv_entries;
     u8              pad_0x0048[8];
     K22ModelMetrics info;
-} K22ModelData;
+} ModelLoaderK22ModelData;
 
 typedef struct K22MdlFileHeader {
     char magic[4];
@@ -276,7 +276,7 @@ K22_ASSERT_X86_LAYOUT(sizeof(K22ModelTri) == 0x20, "K22ModelTri must be 0x20 byt
 K22_ASSERT_X86_LAYOUT(sizeof(K22ModelUvEntry) == 0x10, "K22ModelUvEntry must be 0x10 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22ModelBone) == 0x24, "K22ModelBone must be 0x24 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22ModelMetrics) == 0x54, "K22ModelMetrics must be 0x54 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22ModelData) == 0xA4, "K22ModelData must be 0xA4 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(ModelLoaderK22ModelData) == 0xA4, "K22ModelData must be 0xA4 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22MdlFileHeader) == 0x54, "K22MdlFileHeader must be 0x54 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22Mdl7Reader) == 0x3C, "K22Mdl7Reader must be 0x3C bytes");
 
@@ -305,7 +305,7 @@ u8     *CAssetLoader_LoadImageBufferFromPcxBmpTgaDds(const char *filename, s32 *
 void    CAssetLoader_CopyImageScanlines(u8 *dst, const u8 *src, s32 row_bytes, s32 height, s32 src_stride);
 void    CAssetLoader_CopyStringBounded(char *dst, const char *src, s32 max_bytes);
 void    CAssetLoader_ReplaceNonAlphaWithSpace(char *str);
-ENTITY *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local);
+AcknexTypesENTITY *CWorldEntityMgr_CreateEntityFromModel(void *asset_desc, s32 is_local);
 
 /* MDL7 reader static-library functions (quarantined in symbol_addrs.txt) */
 void crt_proc_005b64e0(K22Mdl7Reader *reader);

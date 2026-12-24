@@ -49,12 +49,12 @@ typedef struct K22WdfHeader {
 } K22WdfHeader;
 
 typedef struct K22SaveUiNode {
-    C_LINK link;
+    AcknexTypesC_LINK link;
     s32    obj_type;
 } K22SaveUiNode;
 
 typedef struct K22SavePanel {
-    C_LINK link;
+    AcknexTypesC_LINK link;
     s32    obj_type;
     var    layer;
     var    pos_x;
@@ -78,36 +78,36 @@ typedef struct K22SavePanel {
 } K22SavePanel;
 
 typedef struct K22SaveText {
-    C_LINK    link;
+    AcknexTypesC_LINK    link;
     s32       obj_type;
     var       layer;
     var       pos_x;
     var       pos_y;
     s32       flags;
     var       alpha;
-    BMAP     *bmap;
+    AcknexTypesBMAP     *bmap;
     var       unused_28;
-    MATERIAL *material;
+    AcknexTypesMATERIAL *material;
     s32       num_strings;
-    STRING  **strings;
+    AcknexTypesSTRING  **strings;
     u8        pad_0x38[0x18];
-    STRING   *target_string;
+    AcknexTypesSTRING   *target_string;
     var       scale_x;
     u8        pad_0x58[0x0C];
     var       scale_y;
 } K22SaveText;
 
 typedef struct K22SaveOverlay {
-    C_LINK  link;
+    AcknexTypesC_LINK  link;
     s32     obj_type;
     var     layer;
     var     pos_x;
     var     pos_y;
     s32     flags;
     var     alpha;
-    BMAP   *bmap;
+    AcknexTypesBMAP   *bmap;
     u8      pad_0x28[0x20];
-    ENTITY *event_entity;
+    AcknexTypesENTITY *event_entity;
     s32     reset_a;
     s32     reset_b;
 } K22SaveOverlay;
@@ -136,13 +136,13 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22SaveOverlay, reset_b) == 0x50, "K22SaveOverlay
 /* Cross-module engine prototypes */
 void      *Acknex_EngineAllocAligned(u32 size_bytes);
 void      *Acknex_GlobalAllocLocked(u32 size_bytes);
-void       Acknex_StrCatImpl(STRING *dst, const char *src, s32 length, s32 flags);
-void       Acknex_CountTextLines(STRING *str_obj);
-STRING    *Acknex_FindScriptStringById(u32 id);
-MATERIAL  *Acknex_FindMaterialById(u32 id);
-BMAP      *Acknex_FindBmapById(u32 id);
+void       Acknex_StrCatImpl(AcknexTypesSTRING *dst, const char *src, s32 length, s32 flags);
+void       Acknex_CountTextLines(AcknexTypesSTRING *str_obj);
+AcknexTypesSTRING    *Acknex_FindScriptStringById(u32 id);
+AcknexTypesMATERIAL  *Acknex_FindMaterialById(u32 id);
+AcknexTypesBMAP      *Acknex_FindBmapById(u32 id);
 u32        Acknex_FindScriptStructureById(u32 id);
-ENTITY    *CWorldEntityMgr_FindEntityById(s32 id);
+AcknexTypesENTITY    *CWorldEntityMgr_FindEntityById(s32 id);
 void       CAssetLoader_CopyStringBounded(char *dst, const char *src, s32 max_len);
 s32        Acknex_XorDecryptBufferAndComputeChecksum(u32 byte_count, u8 *buf, s8 xor_key);
 u32        Acknex_ParseWDLScriptBufferDeclarations(void *script_buf, s32 flags);

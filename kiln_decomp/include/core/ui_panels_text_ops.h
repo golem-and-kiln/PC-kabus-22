@@ -8,8 +8,7 @@
 #include "engine_globals.h"
 
 #define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #else
@@ -76,21 +75,21 @@ extern s32 g_screen_width_px;
 extern s32 g_screen_height_px;
 
 /* Forward declarations for COM interfaces used in video texture blit */
-typedef struct K22IMediaSample K22IMediaSample;
-typedef struct K22IMediaSampleVtbl {
+typedef struct UiPanelsTextK22IMediaSample K22IMediaSample;
+typedef struct UiPanelsTextK22IMediaSampleVtbl {
     HRESULT (K22_COM_CALL *QueryInterface)(K22IMediaSample *self, const void *riid, void **ppv);
     ULONG   (K22_COM_CALL *AddRef)(K22IMediaSample *self);
     ULONG   (K22_COM_CALL *Release)(K22IMediaSample *self);
     HRESULT (K22_COM_CALL *GetPointer)(K22IMediaSample *self, u8 **out_buffer);
-} K22IMediaSampleVtbl;
-struct K22IMediaSample {
-    const K22IMediaSampleVtbl *lpVtbl;
+} UiPanelsTextK22IMediaSampleVtbl;
+struct UiPanelsTextK22IMediaSample {
+    const UiPanelsTextK22IMediaSampleVtbl *lpVtbl;
 };
 
-typedef struct K22D3dLockedRect {
+typedef struct UiPanelsTextK22D3dLockedRect {
     s32   pitch;
     void *bits;
-} K22D3dLockedRect;
+} UiPanelsTextK22D3dLockedRect;
 
 typedef struct K22D3dTexture9 K22D3dTexture9;
 typedef struct K22D3dTexture9Vtbl {
@@ -98,7 +97,7 @@ typedef struct K22D3dTexture9Vtbl {
     HRESULT (K22_COM_CALL *LockRect)(
         K22D3dTexture9 *self,
         u32 level,
-        K22D3dLockedRect *locked_rect,
+        UiPanelsTextK22D3dLockedRect *locked_rect,
         const RECT *rect,
         u32 flags);
     HRESULT (K22_COM_CALL *UnlockRect)(K22D3dTexture9 *self, u32 level);
@@ -154,9 +153,9 @@ typedef struct K22PanelButton {
     s32                    height;
     s32                    id;
     u32                    reserved_18;
-    BMAP                  *bmap_on;
-    BMAP                  *bmap_off;
-    BMAP                  *bmap_over;
+    AcknexTypesBMAP                  *bmap_on;
+    AcknexTypesBMAP                  *bmap_off;
+    AcknexTypesBMAP                  *bmap_over;
     void                  *on_click;
     void                  *on_leave;
     void                  *on_over;
@@ -181,7 +180,7 @@ typedef struct K22PanelSlider {
     u32                    ptr_flags;
     s32                    min_val;
     s32                    max_val;
-    BMAP                  *knob_bmap;
+    AcknexTypesBMAP                  *knob_bmap;
     s32                    is_vertical;
 } K22PanelSlider;
 
@@ -200,7 +199,7 @@ typedef struct K22PanelWindow {
     void                  *y_var_ptr;
     u32                    y_ptr_flags;
     u32                    reserved_34[2];
-    BMAP                  *bmap;
+    AcknexTypesBMAP                  *bmap;
 } K22PanelWindow;
 
 typedef struct K22PanelDigits {
@@ -215,7 +214,7 @@ typedef struct K22PanelDigits {
     void                  *var_ptr;
     u32                    ptr_flags;
     struct K22Font        *font;
-    STRING                *format_str;
+    AcknexTypesSTRING                *format_str;
 } K22PanelDigits;
 
 typedef struct K22PanelBar {
@@ -229,13 +228,13 @@ typedef struct K22PanelBar {
     u32                 field_offset;
     void               *var_ptr;
     u32                 ptr_flags;
-    BMAP               *bmap;
+    AcknexTypesBMAP               *bmap;
     s32                 is_vertical;
 } K22PanelBar;
 
 /* Extended PANEL layout inside K22.exe (0x78 bytes) */
 typedef struct K22Panel {
-    PANEL           base;
+    AcknexTypesPANEL           base;
     u32             reserved_48;
     var             prev_pos_x;
     var             prev_pos_y;
@@ -252,8 +251,8 @@ typedef struct K22Panel {
 
 /* Extended FONT layout inside K22.exe (0xBC bytes) */
 typedef struct K22Font {
-    C_LINK link;
-    BMAP   bmap;
+    AcknexTypesC_LINK link;
+    AcknexTypesBMAP   bmap;
     u8     pad_0x0034[0x38];
     s32    dx;
     s32    dy;
@@ -264,7 +263,7 @@ typedef struct K22Font {
 
 /* Extended TEXT layout inside K22.exe (0x68 bytes) */
 typedef struct K22Text {
-    C_LINK   link;
+    AcknexTypesC_LINK   link;
     s32      type;
     var      layer;
     var      pos_x;
@@ -275,14 +274,14 @@ typedef struct K22Text {
     var      size_y;
     K22Font *font;
     s32      length;
-    STRING **strings_array;
+    AcknexTypesSTRING **strings_array;
     var      scale_x;
     var      scale_y;
     var      blue;
     var      green;
     var      red;
     var      strings;
-    STRING  *active_string;
+    AcknexTypesSTRING  *active_string;
     var      index;
     u32      reserved_58[3];
     var      lines;
@@ -433,11 +432,11 @@ K22_ASSERT_X86_LAYOUT(sizeof(K22SplashScreen) == 0x68, "K22SplashScreen must be 
 K22_ASSERT_X86_LAYOUT(offsetof(K22SplashRoot, inline_screen) == 0x1C, "K22SplashRoot.inline_screen mismatch");
 
 /* Cross-module prototypes (verified in symbol_addrs.txt) */
-u32  Acknex_ComputePanelAlphaMask(var alpha, const COLOR *color);
+u32  Acknex_ComputePanelAlphaMask(var alpha, const AcknexTypesCOLOR *color);
 void CRenderEngine_Draw2DPanelBitmapElement(
     s32 dst_x,
     s32 dst_y,
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     s32 src_x,
     s32 src_y,
     s32 src_w,
@@ -483,7 +482,7 @@ void    Acknex_RenderPanelDigits(
     f32 scale_x,
     f32 scale_y);
 u32     Acknex_WriteConsoleWindowText(K22Hdc hdc, K22ConsoleState *console, const char *text, u32 length);
-void    Acknex_SearchTextObjectString(K22Text *text, const STRING *pattern);
+void    Acknex_SearchTextObjectString(K22Text *text, const AcknexTypesSTRING *pattern);
 
 /* Prototypes for functions in ui_panels_text_ext called by ui_panels_text_ops */
 void Acknex_RenderPanelSliders(K22Panel *panel);

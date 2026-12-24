@@ -50,12 +50,12 @@ void CRenderEngine_ResetRenderCounters(void)
 }
 
 /* Resolves the active MATERIAL for a BSP surface from the active entity, surface override, or fallback. */
-MATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(
+AcknexTypesMATERIAL *K22_FASTCALL CRenderEngine_NullRenderStateHook(
     const K22BspSurfaceMatSlot *surface,
-    MATERIAL *fallback_mat)
+    AcknexTypesMATERIAL *fallback_mat)
 {
     if (g_ren_state_481 != 0U) {
-        const ENTITY *active_entity = (const ENTITY *)(uintptr_t)g_bsp_state_43;
+        const AcknexTypesENTITY *active_entity = (const AcknexTypesENTITY *)(uintptr_t)g_bsp_state_43;
 
         if (active_entity->material != NULL) {
             return active_entity->material;

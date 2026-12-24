@@ -541,7 +541,7 @@ void K22_THISCALL CPhysicsOde_DeserializeEntityColliderFromStream(
 
     self->entity = NULL;
     resolved_entity = (K22ExtEntityView *)CWorldEntityMgr_ResolveEntityHandle(self->entity_handle);
-    self->entity = (ENTITY *)resolved_entity;
+    self->entity = (AcknexTypesENTITY *)resolved_entity;
 
     CPhysicsOde_CreateEntityCollisionShapeProxies(self, resolved_entity, self->shape_param);
     apply_collider_shape_selection(self, self->shape_type);

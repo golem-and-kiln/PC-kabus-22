@@ -11,8 +11,8 @@
 #pragma pack(push, 4)
 
 typedef struct CWorldEntityMgr {
-    ENTITY *first_entity;
-    ENTITY *last_entity;
+    AcknexTypesENTITY *first_entity;
+    AcknexTypesENTITY *last_entity;
     s32     entity_count;
     void   *pool_head;
 } CWorldEntityMgr;

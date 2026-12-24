@@ -32,7 +32,7 @@ extern s32 g_render_freeze_flag;
 s32  CAcknexApp_InitializeCOM(void);
 void CAcknexApp_PreventSystemSleep(void);
 void Acknex_SendLogMessage(const char *fmt, ...);
-void Acknex_SetStringValue(STRING *str_obj, const char *text);
+void Acknex_SetStringValue(AcknexTypesSTRING *str_obj, const char *text);
 void CCScriptVM_InvokeScriptCallbackDirect(void *callback);
 u32  CCScriptVM_TriggerEntityEventCallback(void *callback, s32 event_type, s32 first_arg);
 u32  CCScriptVM_TriggerEntityEventWithContext(void *callback, s32 first_arg, s32 second_arg, s32 event_type);

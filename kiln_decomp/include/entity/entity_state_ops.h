@@ -38,7 +38,7 @@
 
 #pragma pack(push, 4)
 
-typedef struct K22Record64 {
+typedef struct EntityStateOpsK22Record64 {
     u32 dw_00;
     u32 dw_04;
     u32 dw_08;
@@ -56,39 +56,39 @@ typedef struct K22Record64 {
     u32 dw_34;
     u32 dw_38;
     u32 dw_3c;
-} K22Record64;
+} EntityStateOpsK22Record64;
 
-typedef struct K22Vector64 {
+typedef struct EntityStateOpsK22Vector64 {
     u32          allocator_pad;
-    K22Record64 *first;
-    K22Record64 *last;
-    K22Record64 *end;
-} K22Vector64;
+    EntityStateOpsK22Record64 *first;
+    EntityStateOpsK22Record64 *last;
+    EntityStateOpsK22Record64 *end;
+} EntityStateOpsK22Vector64;
 
 typedef struct K22Pair64 {
-    K22Record64 *first;
-    K22Record64 *second;
+    EntityStateOpsK22Record64 *first;
+    EntityStateOpsK22Record64 *second;
 } K22Pair64;
 
-typedef u8 (*K22Record64Pred)(const K22Record64 *lhs, const K22Record64 *rhs);
+typedef u8 (*K22Record64Pred)(const EntityStateOpsK22Record64 *lhs, const EntityStateOpsK22Record64 *rhs);
 
-typedef struct K22BspLinkNode {
-    struct K22BspLinkNode  *next;
-    struct K22BspLinkNode **prev_ptr;
-} K22BspLinkNode;
+typedef struct EntityStateOpsK22BspLinkNode {
+    struct EntityStateOpsK22BspLinkNode  *next;
+    struct EntityStateOpsK22BspLinkNode **prev_ptr;
+} EntityStateOpsK22BspLinkNode;
 
 typedef struct K22AreaNode {
     s32                 axis;
     f32                 dist;
     struct K22AreaNode *children[2];
-    K22BspLinkNode      entities_head;
+    EntityStateOpsK22BspLinkNode      entities_head;
 } K22AreaNode;
 
 typedef struct K22EntityStateSnapshot {
     char  *type;
-    VECTOR pos;
-    ANGLE  angle;
-    VECTOR scale;
+    AcknexTypesVECTOR pos;
+    AcknexTypesANGLE  angle;
+    AcknexTypesVECTOR scale;
     s32    flags;
     var    frame;
     var    nextframe;
@@ -103,7 +103,7 @@ typedef struct K22EntityStateSnapshot {
 } K22EntityStateSnapshot;
 
 typedef struct K22EntityTailSnapshot {
-    MATERIAL *material;
+    AcknexTypesMATERIAL *material;
     s32       intern1[3];
     s32       flags2;
     char     *attachname;
@@ -118,16 +118,16 @@ typedef struct K22EntAssetDesc {
 } K22EntAssetDesc;
 
 typedef struct K22VmEntityFull {
-    ENTITY                  base;
+    AcknexTypesENTITY                  base;
     u8                      pad_0x258[0x10];
     s32                     physics_disabled;
     u32                     collider_id;
     u32                     pad_0x270;
-    ENTITY                 *parent_entity;
+    AcknexTypesENTITY                 *parent_entity;
     f32                     world_bmin_f[3];
     f32                     world_bmax_f[3];
     u8                      pad_0x290[0x28];
-    K22BspLinkNode          bsp_link;
+    EntityStateOpsK22BspLinkNode          bsp_link;
     u8                      pad_0x2c0[0x84];
     K22EntityStateSnapshot  snapshot_a;
     K22EntityTailSnapshot   tail_a;
@@ -168,16 +168,16 @@ typedef struct K22VmEntityFull {
 } K22VmEntityFull;
 
 typedef struct K22DynamicLightSlot {
-    ENTITY *owner_entity;
+    AcknexTypesENTITY *owner_entity;
     u32     fields[38];
 } K22DynamicLightSlot;
 
-typedef struct K22ActiveEntry44 {
+typedef struct EntityStateOpsK22ActiveEntry44 {
     u32 data_00[8];
     u32 id;
     u32 flags;
     u32 tail_28;
-} K22ActiveEntry44;
+} EntityStateOpsK22ActiveEntry44;
 
 typedef struct K22FrustumPlane {
     K22Vec3f normal;
@@ -206,14 +206,14 @@ typedef struct K22TextureCacheEntry {
     u8                          pad_0x30[0x24];
 } K22TextureCacheEntry;
 
-typedef struct K22ComUnknown K22ComUnknown;
-typedef struct K22ComUnknownVtbl {
+typedef struct EntityStateOpsK22ComUnknown K22ComUnknown;
+typedef struct EntityStateOpsK22ComUnknownVtbl {
     s32 (K22_ENT_COM_CALL *QueryInterface)(K22ComUnknown *self, const void *riid, void **ppv);
     u32 (K22_ENT_COM_CALL *AddRef)(K22ComUnknown *self);
     u32 (K22_ENT_COM_CALL *Release)(K22ComUnknown *self);
-} K22ComUnknownVtbl;
-struct K22ComUnknown {
-    const K22ComUnknownVtbl *lpVtbl;
+} EntityStateOpsK22ComUnknownVtbl;
+struct EntityStateOpsK22ComUnknown {
+    const EntityStateOpsK22ComUnknownVtbl *lpVtbl;
 };
 
 typedef struct K22D3dLightDevice K22D3dLightDevice;
@@ -243,8 +243,8 @@ struct K22D3dxMeshCom {
 
 #pragma pack(pop)
 
-K22_ASSERT_X86_LAYOUT(sizeof(K22Record64) == 0x40, "K22Record64 must be 0x40 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22Vector64) == 0x10, "K22Vector64 must be 0x10 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(EntityStateOpsK22Record64) == 0x40, "K22Record64 must be 0x40 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(EntityStateOpsK22Vector64) == 0x10, "K22Vector64 must be 0x10 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22EntityStateSnapshot) == 0x54, "K22EntityStateSnapshot must be 0x54 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22EntityTailSnapshot) == 0x18, "K22EntityTailSnapshot must be 0x18 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntityFull, physics_disabled) == 0x268, "K22VmEntityFull.physics_disabled mismatch");
@@ -276,7 +276,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntityFull, internal_flags) == 0x584, "K22Vm
 K22_ASSERT_X86_LAYOUT(offsetof(K22VmEntityFull, anim_time_offset_f) == 0x588, "K22VmEntityFull.anim_time_offset_f mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22VmEntityFull) == 0x620, "K22VmEntityFull must be 0x620 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22DynamicLightSlot) == 0x9C, "K22DynamicLightSlot must be 0x9C bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22ActiveEntry44) == 0x2C, "K22ActiveEntry44 must be 0x2C bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(EntityStateOpsK22ActiveEntry44) == 0x2C, "K22ActiveEntry44 must be 0x2C bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22FrustumPlane) == 0x18, "K22FrustumPlane must be 0x18 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22MeshVertex52) == 0x34, "K22MeshVertex52 must be 0x34 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22TextureCacheEntry) == 0x54, "K22TextureCacheEntry must be 0x54 bytes");
@@ -296,26 +296,26 @@ extern s32       g_view_viewport_left;
 /* Module functions */
 void         CWorldEntityMgr_AppendBroadcastBuffer(const u8 *data, s32 length);
 u32          CWorldEntityMgr_GetEntityRenderTechnique(const K22VmEntityFull *entity);
-void         CWorldEntityMgr_ReleaseEntityRenderSlot(ENTITY *entity);
+void         CWorldEntityMgr_ReleaseEntityRenderSlot(AcknexTypesENTITY *entity);
 void         CWorldEntityMgr_CalcEntityCameraVector(void);
-K22Record64 *CWorldEntityMgr_CopyElement64(K22Record64 *dst, const K22Record64 *src);
-void         CWorldEntityMgr_HeapSiftUp(K22Record64 *heap, s32 hole_idx, s32 top_idx, K22Record64 item, K22Record64Pred pred);
-void         CWorldEntityMgr_CopyElements64(K22Record64 *dst, u32 count, const K22Record64 *src);
-K22Record64 *CWorldEntityMgr_CopyRange64(const K22Record64 *first, const K22Record64 *last, K22Record64 *dst);
+EntityStateOpsK22Record64 *CWorldEntityMgr_CopyElement64(EntityStateOpsK22Record64 *dst, const EntityStateOpsK22Record64 *src);
+void         CWorldEntityMgr_HeapSiftUp(EntityStateOpsK22Record64 *heap, s32 hole_idx, s32 top_idx, EntityStateOpsK22Record64 item, K22Record64Pred pred);
+void         CWorldEntityMgr_CopyElements64(EntityStateOpsK22Record64 *dst, u32 count, const EntityStateOpsK22Record64 *src);
+EntityStateOpsK22Record64 *CWorldEntityMgr_CopyRange64(const EntityStateOpsK22Record64 *first, const EntityStateOpsK22Record64 *last, EntityStateOpsK22Record64 *dst);
 void         CWorldEntityMgr_SetViewParameters(K22View *view);
 u32          CWorldEntityMgr_CullEntityFrustum(void);
-void         CWorldEntityMgr_RotateRange64(K22Record64 *first, K22Record64 *mid, K22Record64 *last);
+void         CWorldEntityMgr_RotateRange64(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *mid, EntityStateOpsK22Record64 *last);
 void         CWorldEntityMgr_ForwardToPhysicsMgr(K22Vec3f *vec);
 void         CWorldEntityMgr_MarkEntryDirtyById(u32 entry_id);
 void        *CWorldEntityMgr_AppendVertexData24(void *dst, u32 count, const void *src);
 void        *CWorldEntityMgr_AppendVertexData44(void *dst, u32 count, const void *src);
-K22Record64 *CWorldEntityMgr_Thunk_CopyElements64(K22Record64 *dst, u32 count, const K22Record64 *src);
-void         CWorldEntityMgr_TriggerEntityBatchUpdate(const ENTITY *entity);
+EntityStateOpsK22Record64 *CWorldEntityMgr_Thunk_CopyElements64(EntityStateOpsK22Record64 *dst, u32 count, const EntityStateOpsK22Record64 *src);
+void         CWorldEntityMgr_TriggerEntityBatchUpdate(const AcknexTypesENTITY *entity);
 void         CWorldEntityMgr_ReleaseLevelMediaInterface(void);
 
 /* Cross-module engine functions */
 void             CMath_TransformVectorByMatrix3x3(const K22Vec3f *in_vec, const K22Mat3x3 *mat, K22Vec3f *out_vec);
-K22ActiveEntry44 *CWorldEntityMgr_FindActiveEntryById(u32 entry_id);
+EntityStateOpsK22ActiveEntry44 *CWorldEntityMgr_FindActiveEntryById(u32 entry_id);
 void             CWorldEntityMgr_CopyElements24(void *dst, u32 count, const void *src);
 void             CWorldEntityMgr_CopyVertexRecords44(void *dst, u32 count, const void *src);
 void             CWorldEntityMgr_WriteNetBufferInt16(CWorldEntityMgr *mgr, s32 value);

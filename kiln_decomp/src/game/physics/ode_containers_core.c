@@ -72,7 +72,7 @@ void K22_THISCALL CPhysicsOde_DestroyCollisionMeshProxy(K22PhysicsGeom *self)
 }
 
 /* Fills the 64-byte record range [first, last) by copying *value into each element. */
-void CPhysicsOde_FillBlock64Range(K22Record64 *first, K22Record64 *last, const K22Record64 *value)
+void CPhysicsOde_FillBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, const EntityStateOpsK22Record64 *value)
 {
     for (; first != last; first += 1) {
         *first = *value;
@@ -94,12 +94,12 @@ u32 *CPhysicsOde_FillDwordRange(u32 *dst, u32 count, const u32 *value_ptr)
 }
 
 /* Copies 64-byte records backward from [first, last) into storage ending at dst_end. */
-void CPhysicsOde_CopyBackwardBlock64Range(K22Record64 *first, K22Record64 *last, K22Record64 *dst_end)
+void CPhysicsOde_CopyBackwardBlock64Range(EntityStateOpsK22Record64 *first, EntityStateOpsK22Record64 *last, EntityStateOpsK22Record64 *dst_end)
 {
     while (first != last) {
         last -= 1;
         dst_end -= 1;
-        memcpy(dst_end, last, sizeof(K22Record64));
+        memcpy(dst_end, last, sizeof(EntityStateOpsK22Record64));
     }
 }
 

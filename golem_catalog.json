@@ -7,12 +7,14 @@
   "platformLabel": "PC (Windows)",
   "releaseDate": "2006-12-25",
   "releaseYear": "2006",
-  "developer": "Son Işık (Motion Blur)",
+  "developer": "Son I\u015f\u0131k (Motion Blur)",
   "publisher": "Vestel",
   "genre": "Survival Horror",
-  "summary": "Kabus 22 is a 2006 Turkish survival horror game set in Istanbul's Kadıköy district featuring fixed-camera exploration, puzzle solving, and tactical combat across three playable protagonists.",
+  "summary": "Kabus 22 is a 2006 Turkish survival horror game set in Istanbul's Kad\u0131k\u00f6y district featuring fixed-camera exploration, puzzle solving, and tactical combat across three playable protagonists.",
   "libretroSystem": null,
   "libretroName": null,
   "wikipediaSlug": "Kabus_22",
-  "steamGridDbGameId": 5259222
+  "steamGridDbGameId": 5259222,
+  "isPlayable": false,
+  "isFinished": false
 }

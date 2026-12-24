@@ -6,9 +6,9 @@
 
 /* Resizes the cached mesh inertia-integral vector up or down using fill_val for new slots. */
 void K22_THISCALL CPhysicsOde_ResizeInertiaCache88Vector(
-    K22InertiaCacheVec *self,
+    OdeInertiaExtK22InertiaCacheVec *self,
     u32 new_size,
-    K22InertiaCacheEntry fill_val)
+    OdeInertiaExtK22InertiaCacheEntry fill_val)
 {
     u32 cur_size = (self->first == NULL) ? 0U : (u32)(self->last - self->first);
 
@@ -18,16 +18,16 @@ void K22_THISCALL CPhysicsOde_ResizeInertiaCache88Vector(
     }
 
     if (self->first != NULL && new_size < cur_size) {
-        K22InertiaCacheEntry *out_iter = NULL;
+        OdeInertiaExtK22InertiaCacheEntry *out_iter = NULL;
         CPhysicsOde_EraseInertiaCache88Range(self, &out_iter, self->first + new_size, self->last);
     }
 }
 
 /* Resizes a polyhedron face vector up or down using fill_val for new slots. */
 void K22_THISCALL CPhysicsOde_ResizePolyhedronFacesVector(
-    K22PolyFace56Vec *self,
+    OdeInertiaExtK22PolyFace56Vec *self,
     u32 new_size,
-    K22PolyFace56 fill_val)
+    OdeInertiaExtK22PolyFace56 fill_val)
 {
     u32 cur_size = (self->first == NULL) ? 0U : (u32)(self->last - self->first);
 
@@ -37,14 +37,14 @@ void K22_THISCALL CPhysicsOde_ResizePolyhedronFacesVector(
     }
 
     if (self->first != NULL && new_size < cur_size) {
-        K22PolyFace56 *out_iter = NULL;
+        OdeInertiaExtK22PolyFace56 *out_iter = NULL;
         CPhysicsOde_ErasePolyhedronFacesRange(self, &out_iter, self->first + new_size, self->last);
     }
 }
 
 /* Resizes a double-precision vertex vector up or down using fill_val for new slots. */
 void K22_THISCALL CPhysicsOde_ResizePolyhedronVerticesVector(
-    K22Vec3dVec *self,
+    OdeInertiaExtK22Vec3dVec *self,
     u32 new_size,
     K22Vec3d fill_val)
 {
@@ -67,8 +67,8 @@ void K22_THISCALL CPhysicsOde_ResizePolyhedronVerticesVector(
 /* Clears the global cached mesh inertia entries during physics shutdown. */
 void CPhysicsOde_ComputeDefaultPolyhedronMassProps(void)
 {
-    K22InertiaCacheVec *cache = (K22InertiaCacheVec *)(void *)&g_phys_state_66;
-    K22InertiaCacheEntry empty_entry;
+    OdeInertiaExtK22InertiaCacheVec *cache = (OdeInertiaExtK22InertiaCacheVec *)(void *)&g_phys_state_66;
+    OdeInertiaExtK22InertiaCacheEntry empty_entry;
 
     memset(&empty_entry, 0, sizeof(empty_entry));
     CPhysicsOde_ResizeInertiaCache88Vector(cache, 0U, empty_entry);
@@ -85,8 +85,8 @@ void K22_THISCALL CPhysicsOde_PushDefaultVertex44(void *vec, u32 count)
 
 /* Appends an inertia cache entry to the cache vector, growing storage if full. */
 void K22_THISCALL CPhysicsOde_PushBackInertiaCache88(
-    K22InertiaCacheVec *self,
-    const K22InertiaCacheEntry *entry)
+    OdeInertiaExtK22InertiaCacheVec *self,
+    const OdeInertiaExtK22InertiaCacheEntry *entry)
 {
     u32 cur_size = (self->first == NULL) ? 0U : (u32)(self->last - self->first);
 
@@ -97,7 +97,7 @@ void K22_THISCALL CPhysicsOde_PushBackInertiaCache88(
     }
 
     {
-        K22InertiaCacheEntry *out_iter = NULL;
+        OdeInertiaExtK22InertiaCacheEntry *out_iter = NULL;
         CPhysicsOde_InsertInertiaCache88Element(self, &out_iter, self->last, entry);
     }
 }
@@ -111,7 +111,7 @@ void CPhysicsOde_ExtractMeshPolyhedronData(
         (const K22InertiaCollider *)CPhysicsOde_LookupRigidBodyByContextId(body);
     K22InertiaGeom *geom = collider->primary_geom;
     K22Vec3d zero_vertex;
-    K22PolyFace56 zero_face;
+    OdeInertiaExtK22PolyFace56 zero_face;
     s32 mesh_face_idx = 0;
     s32 write_idx = 0;
 
@@ -137,7 +137,7 @@ void CPhysicsOde_ExtractMeshPolyhedronData(
             out_poly->num_faces -= 1U;
         } else {
             u32 tri_indices[K22_POLY_FACE_TRIANGLE_VERTS];
-            K22PolyFace56 *dst_face = &out_poly->faces.first[write_idx];
+            OdeInertiaExtK22PolyFace56 *dst_face = &out_poly->faces.first[write_idx];
 
             geom->lpVtbl->get_face_indices(geom, mesh_face_idx, tri_indices);
             mesh_face_idx += 1;
@@ -158,7 +158,7 @@ void CPhysicsOde_ExtractMeshPolyhedronData(
 /* Builds a temporary polyhedron from a body's mesh and integrates its volume and inertia. */
 void CPhysicsOde_ComputeMeshPolyhedronInertia(
     K22PhysicsBody *body,
-    K22InertiaCacheEntry *out_entry)
+    OdeInertiaExtK22InertiaCacheEntry *out_entry)
 {
     K22PolyhedronData poly;
 
@@ -188,8 +188,8 @@ void CPhysicsOde_GetOrComputeMeshInertia(
     s32 cache_idx = CPhysicsOde_FindCachedMeshInertiaIndex(body);
 
     if (cache_idx >= 0) {
-        const K22InertiaCacheEntry *cache_entries =
-            (const K22InertiaCacheEntry *)(uintptr_t)g_phys_state_67;
+        const OdeInertiaExtK22InertiaCacheEntry *cache_entries =
+            (const OdeInertiaExtK22InertiaCacheEntry *)(uintptr_t)g_phys_state_67;
         CPhysicsOde_ConvertMassIntegralsToComAndInertiaTensor(
             &cache_entries[cache_idx],
             out_mass,
@@ -205,12 +205,12 @@ void CPhysicsOde_GetOrComputeMeshInertia(
             ? collider->secondary_geom
             : collider->primary_geom;
         const K22InertiaEntity *entity = (const K22InertiaEntity *)geom->lpVtbl->get_entity(geom);
-        K22InertiaCacheEntry entry;
+        OdeInertiaExtK22InertiaCacheEntry entry;
 
         memset(&entry, 0, sizeof(entry));
         entry.mesh_id = (u32)(uintptr_t)entity->asset;
         CPhysicsOde_ComputeMeshPolyhedronInertia(body, &entry);
-        CPhysicsOde_PushBackInertiaCache88((K22InertiaCacheVec *)(void *)&g_phys_state_66, &entry);
+        CPhysicsOde_PushBackInertiaCache88((OdeInertiaExtK22InertiaCacheVec *)(void *)&g_phys_state_66, &entry);
         CPhysicsOde_ConvertMassIntegralsToComAndInertiaTensor(
             &entry,
             out_mass,

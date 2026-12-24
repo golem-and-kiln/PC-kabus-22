@@ -91,18 +91,18 @@ void CWorldEntityMgr_CopyVertexRecords44(void *dst, u32 count, const void *src)
     }
 }
 
-ENTITY *CWorldEntityMgr_FindEntityById(s32 entity_id)
+AcknexTypesENTITY *CWorldEntityMgr_FindEntityById(s32 entity_id)
 {
     u32 target_id;
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
     if (entity_id < 1) {
         return NULL;
     }
     target_id = (u32)entity_id & K22_OBJ_HANDLE_INDEX_MASK;
-    for (entity = (ENTITY *)(uintptr_t)g_ent_state_8;
+    for (entity = (AcknexTypesENTITY *)(uintptr_t)g_ent_state_8;
          entity != NULL;
-         entity = (ENTITY *)entity->link.next) {
+         entity = (AcknexTypesENTITY *)entity->link.next) {
         if (((u32)entity->link.index & K22_OBJ_HANDLE_INDEX_MASK) == target_id) {
             return entity;
         }
@@ -110,7 +110,7 @@ ENTITY *CWorldEntityMgr_FindEntityById(s32 entity_id)
     return NULL;
 }
 
-ENTITY *CWorldEntityMgr_FindNodeDataById(s32 node_id)
+AcknexTypesENTITY *CWorldEntityMgr_FindNodeDataById(s32 node_id)
 {
     u32 target_id;
     K22EntityNode *node;
@@ -181,7 +181,7 @@ u32 CWorldEntityMgr_ValidateRingBufferBounds(K22RingBuffer *ring, s32 byte_count
     return 1U;
 }
 
-void CWorldEntityMgr_UnlinkEntityNode(ENTITY *entity)
+void CWorldEntityMgr_UnlinkEntityNode(AcknexTypesENTITY *entity)
 {
     K22SpatialEntity *spatial_ent = (K22SpatialEntity *)entity;
 

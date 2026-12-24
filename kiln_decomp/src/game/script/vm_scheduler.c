@@ -151,7 +151,7 @@ void CCScriptVM_PushThreadStackFrame(void)
     K22VmThread *cur_slot = (K22VmThread *)(uintptr_t)g_scr_state_112;
     u8 *pool_end = (u8 *)(uintptr_t)g_scr_state_117 + g_scr_state_125;
     s32 param_count = active->func->param_count;
-    size_t frame_bytes = offsetof(K22VmThread, locals) + (size_t)param_count * sizeof(VECTOR);
+    size_t frame_bytes = offsetof(K22VmThread, locals) + (size_t)param_count * sizeof(AcknexTypesVECTOR);
     K22VmThread *next_slot = (K22VmThread *)&cur_slot->locals[param_count];
 
     if ((u8 *)cur_slot + frame_bytes < pool_end) {
@@ -176,11 +176,11 @@ u32 CCScriptVM_CancelTasksForObject(void *target_obj, s32 clear_you)
 }
 
 /* Reads a networked string update packet, updates the target STRING, and fires its callback. */
-STRING *CCScriptVM_ExecuteEntityAction(void *net_stream)
+AcknexTypesSTRING *CCScriptVM_ExecuteEntityAction(void *net_stream)
 {
     K22VmRingBuffer *ring = (K22VmRingBuffer *)net_stream;
     u32 string_id = (u32)CCScriptVM_ReadInt16(ring);
-    STRING *target_str = Acknex_FindScriptStringById(string_id);
+    AcknexTypesSTRING *target_str = Acknex_FindScriptStringById(string_id);
     const char *text;
 
     g_ent_state_26 = (u32)(uintptr_t)target_str;
@@ -193,7 +193,7 @@ STRING *CCScriptVM_ExecuteEntityAction(void *net_stream)
         Acknex_SetStringValue(target_str, text);
         CCScriptVM_InvokeScriptCallbackDirect((void *)(uintptr_t)g_scr_state_79);
     }
-    return (STRING *)(uintptr_t)g_ent_state_26;
+    return (AcknexTypesSTRING *)(uintptr_t)g_ent_state_26;
 }
 
 /* Restores saved VM context and parameter vectors for the current waiting task and resumes it. */
@@ -227,7 +227,7 @@ u32 CCScriptVM_WaitTicks(K22VmScriptFunc *func)
 }
 
 /* Enqueues a script function onto the wait queue bound to my_entity and you_entity. */
-u32 CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, ENTITY *my_entity, ENTITY *you_entity)
+u32 CCScriptVM_WaitTicksWithContext(K22VmScriptFunc *func, AcknexTypesENTITY *my_entity, AcknexTypesENTITY *you_entity)
 {
     if (func == NULL) {
         return 0U;
@@ -293,7 +293,7 @@ void CCScriptVM_UpdateScheduler(void)
                     (freeze_mode < K22_FREEZE_ENTITY_THRESHOLD || thread->my_entity == NULL)) {
                     if (thread->resume_ip->opcode == K22_VM_OP_INKEY ||
                         ((u32)thread->wait_ticks & K22_WAIT_STRING_HANDLE_MASK) == K22_WAIT_STRING_HANDLE_TAG) {
-                        STRING *inkey_str = Acknex_FindScriptStringById((u32)thread->wait_ticks);
+                        AcknexTypesSTRING *inkey_str = Acknex_FindScriptStringById((u32)thread->wait_ticks);
                         if (CCScriptVM_RunInkeyTextInputLoop((K22InkeyString *)inkey_str) != 0U) {
                             CCScriptVM_ResumeTask();
                             resumed = 1;
@@ -428,8 +428,8 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
             }
             if (*snd_ptr != 0 && *vol_ptr != 0) {
                 handle = CAudioMgr_EntPlayloopOrEntPlaysound(
-                    (ENTITY *)(uintptr_t)*ent_ptr,
-                    (SOUND *)(uintptr_t)*snd_ptr,
+                    (AcknexTypesENTITY *)(uintptr_t)*ent_ptr,
+                    (AcknexTypesSOUND *)(uintptr_t)*snd_ptr,
                     (var)*vol_ptr,
                     0
                 );
@@ -482,7 +482,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
 
         case K22_VM_OP_LEVEL_SAVE_CMD: {
             s32 *str_slot;
-            STRING *str_obj;
+            AcknexTypesSTRING *str_obj;
             s32 *num_ptr;
 
             *g_ack_result = 0;
@@ -490,7 +490,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
             if (str_slot == NULL || *str_slot == 0) {
                 break;
             }
-            str_obj = (STRING *)(uintptr_t)*str_slot;
+            str_obj = (AcknexTypesSTRING *)(uintptr_t)*str_slot;
             g_scr_state_165 = (u32)(uintptr_t)str_obj->chars;
             g_scr_state_164 = insn->imm1.flags_ext;
             if ((g_scr_state_164 & K22_VM_SAVE_SKIP_OP2_MASK) != 0U) {
@@ -520,7 +520,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             if (Acknex_FileDispatch_FileCpy(
-                    ((STRING *)(uintptr_t)*str_slot)->chars,
+                    ((AcknexTypesSTRING *)(uintptr_t)*str_slot)->chars,
                     (var)*slot_num_ptr,
                     1,
                     "jpg") == 0) {
@@ -552,7 +552,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             Acknex_BmapForScreenImpl(
-                (BMAP *)insn->imm0.ptr,
+                (AcknexTypesBMAP *)insn->imm0.ptr,
                 ACK_INT_FROM_VAR((var)*x_ptr),
                 ACK_INT_FROM_VAR((var)*y_ptr)
             );
@@ -576,8 +576,8 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             g_bsp_state_5 = (u32)(uintptr_t)Acknex_EntCreateOrEntCreatelocal(
-                ((STRING *)(uintptr_t)*str_slot)->chars,
-                (const VECTOR *)pos_ptr,
+                ((AcknexTypesSTRING *)(uintptr_t)*str_slot)->chars,
+                (const AcknexTypesVECTOR *)pos_ptr,
                 (void *)(uintptr_t)*action_ptr,
                 0
             );
@@ -603,9 +603,9 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
             g_bsp_state_52 = K22_ENT_MOVE_DEFAULT_FLAGS;
             g_bsp_state_4 = (u32)*ent_slot;
             Acknex_EntMoveImpl(
-                (ENTITY *)(uintptr_t)g_bsp_state_4,
-                (const VECTOR *)rel_ptr,
-                (const VECTOR *)abs_ptr
+                (AcknexTypesENTITY *)(uintptr_t)g_bsp_state_4,
+                (const AcknexTypesVECTOR *)rel_ptr,
+                (const AcknexTypesVECTOR *)abs_ptr
             );
             g_bsp_state_4 = prev_my_ctx;
             break;
@@ -623,8 +623,8 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             Acknex_EntMorphOrEntMorphskin(
-                ((STRING *)(uintptr_t)*str_slot)->chars,
-                (ENTITY *)(uintptr_t)*ent_ptr,
+                ((AcknexTypesSTRING *)(uintptr_t)*str_slot)->chars,
+                (AcknexTypesENTITY *)(uintptr_t)*ent_ptr,
                 0
             );
             break;
@@ -647,9 +647,9 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             CCScriptVM_ScriptAngDiff(
-                (ENTITY *)(uintptr_t)*ent_slot,
-                (const VECTOR *)ang_ptr,
-                (const VECTOR *)unused_ptr
+                (AcknexTypesENTITY *)(uintptr_t)*ent_slot,
+                (const AcknexTypesVECTOR *)ang_ptr,
+                (const AcknexTypesVECTOR *)unused_ptr
             );
             break;
         }
@@ -673,8 +673,8 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
             Acknex_EffectOrEffectLocal(
                 (void *)(uintptr_t)*effect_ptr,
                 ACK_INT_FROM_VAR((var)*count_ptr),
-                (const VECTOR *)pos_ptr,
-                (const VECTOR *)&g_scr_state_129,
+                (const AcknexTypesVECTOR *)pos_ptr,
+                (const AcknexTypesVECTOR *)&g_scr_state_129,
                 0
             );
             break;
@@ -697,9 +697,9 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             Acknex_ScanEntityOrScanPath(
-                (const VECTOR *)pos_ptr,
-                (const ANGLE *)ang_ptr,
-                (const VECTOR *)cone_ptr,
+                (const AcknexTypesVECTOR *)pos_ptr,
+                (const AcknexTypesANGLE *)ang_ptr,
+                (const AcknexTypesVECTOR *)cone_ptr,
                 K22_SCAN_ENTITY_MODE
             );
             break;
@@ -722,9 +722,9 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             Acknex_ScanEntityOrScanPath(
-                (const VECTOR *)pos_ptr,
-                (const ANGLE *)ang_ptr,
-                (const VECTOR *)cone_ptr,
+                (const AcknexTypesVECTOR *)pos_ptr,
+                (const AcknexTypesANGLE *)ang_ptr,
+                (const AcknexTypesVECTOR *)cone_ptr,
                 K22_SCAN_PATH_MODE
             );
             break;
@@ -742,7 +742,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
                 break;
             }
             g_bsp_state_52 = K22_TRACE_DEFAULT_FLAGS;
-            Acknex_TraceImpl((const VECTOR *)from_ptr, (const VECTOR *)to_ptr);
+            Acknex_TraceImpl((const AcknexTypesVECTOR *)from_ptr, (const AcknexTypesVECTOR *)to_ptr);
             break;
         }
 
@@ -757,7 +757,7 @@ s32 CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func)
             if (pos_ptr == NULL) {
                 break;
             }
-            CWorldEntityMgr_CheckPointContents((ENTITY *)(uintptr_t)*ent_slot, (const VECTOR *)pos_ptr);
+            CWorldEntityMgr_CheckPointContents((AcknexTypesENTITY *)(uintptr_t)*ent_slot, (const AcknexTypesVECTOR *)pos_ptr);
             break;
         }
 

@@ -53,7 +53,7 @@ typedef struct K22BspClipPlane {
 
 typedef struct K22BspClipNode {
     s32            plane_index;
-    K22WmbBspNode *node_ptr;
+    WmbLoaderK22WmbBspNode *node_ptr;
     s32            children[2];
 } K22BspClipNode;
 
@@ -75,7 +75,7 @@ typedef struct K22BspColliderAsset {
 } K22BspColliderAsset;
 
 typedef struct K22BspColliderEntity {
-    ENTITY               base;
+    AcknexTypesENTITY               base;
     u8                   pad_0x258[0x20];
     K22Vec3f             world_bmin;
     K22Vec3f             world_bmax;

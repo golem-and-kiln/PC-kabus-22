@@ -18,7 +18,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22OdePhysEntity {
-    ENTITY base;
+    AcknexTypesENTITY base;
     u8     pad_0x258[0x10];
     u32    phys_body_id;
 } K22OdePhysEntity;

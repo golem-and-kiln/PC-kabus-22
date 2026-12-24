@@ -97,13 +97,13 @@ void           CAudioMgr_ReleaseLoadedSoundSampleIfValid(K22SoundVoice *sample);
 u32            CAudioMgr_ShutdownAudioAndInputSubsystems(void);
 u32            CAudioMgr_FreeSoundResource(K22SoundVoice *sample);
 void           CAudioMgr_AllocateSoundVoiceWithStealing(K22SoundVoice *voice);
-s32            CAudioMgr_PlayOrUpdateSoundChannel(SOUND *sound, s32 channel_handle, var volume, const K22Vec3f *pos, const K22Vec3f *vel, f32 max_distance, u32 sound_flags);
-s32            CAudioMgr_PlaySoundOrPlayLoop(SOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags);
+s32            CAudioMgr_PlayOrUpdateSoundChannel(AcknexTypesSOUND *sound, s32 channel_handle, var volume, const K22Vec3f *pos, const K22Vec3f *vel, f32 max_distance, u32 sound_flags);
+s32            CAudioMgr_PlaySoundOrPlayLoop(AcknexTypesSOUND *sound, s32 volume, s32 handle, s32 pan, u32 flags);
 K22SoundVoice *CAudioMgr_ValidateAndResolveSoundHandle(K22SoundVoice *sample);
 void           CAudioMgr_UpdateSoundChannels(void);
-void           CAudioMgr_PlayEntitySoundChannel(void *entity_render_slot, SOUND *sound, f32 volume_or_range, s32 channel_handle);
+void           CAudioMgr_PlayEntitySoundChannel(void *entity_render_slot, AcknexTypesSOUND *sound, f32 volume_or_range, s32 channel_handle);
 u32            CAudioMgr_InitAudioAndInputSubsystems(u32 app_instance, u32 window_handle);
 s32            CAudioMgr_CreateAndLoadSoundAsset(const char *filename, const char *symbol_name);
-s32            CAudioMgr_EntPlayloopOrEntPlaysound(ENTITY *entity, SOUND *sound, var volume_or_range, s32 loop_flag);
+s32            CAudioMgr_EntPlayloopOrEntPlaysound(AcknexTypesENTITY *entity, AcknexTypesSOUND *sound, var volume_or_range, s32 loop_flag);
 
 #endif /* K22_AUDIO_AUDIO_CHANNELS_OPS_H */

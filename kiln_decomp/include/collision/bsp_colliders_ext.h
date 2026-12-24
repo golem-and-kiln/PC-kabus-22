@@ -37,20 +37,20 @@ typedef struct K22BspIndexVector {
     u32 *end;
 } K22BspIndexVector;
 
-typedef struct K22BspLeafCollider {
+typedef struct BspCollidersExtK22BspLeafCollider {
     K22BspIndexVector solid_indices;
     K22BspIndexVector passable_indices;
     void             *geom_solid;
     void             *geom_passable;
     K22Aabb           bounds;
-} K22BspLeafCollider;
+} BspCollidersExtK22BspLeafCollider;
 
-typedef struct K22BspLeafColliderVector {
+typedef struct BspCollidersExtK22BspLeafColliderVector {
     u32                 reserved_00;
-    K22BspLeafCollider *first;
-    K22BspLeafCollider *last;
-    K22BspLeafCollider *end;
-} K22BspLeafColliderVector;
+    BspCollidersExtK22BspLeafCollider *first;
+    BspCollidersExtK22BspLeafCollider *last;
+    BspCollidersExtK22BspLeafCollider *end;
+} BspCollidersExtK22BspLeafColliderVector;
 
 typedef struct K22BspMeshBuilder {
     u8             pad_0x0000[0x5C];
@@ -82,7 +82,7 @@ typedef struct K22TerrainMeshDesc {
     s32 vertex_rows;
 } K22TerrainMeshDesc;
 
-typedef struct K22TerrainCollider K22TerrainCollider;
+typedef struct BspCollidersExtK22TerrainCollider K22TerrainCollider;
 typedef struct K22TerrainColliderVtbl {
     void     *(K22_THISCALL *scalar_deleting_dtor)(K22TerrainCollider *self, u8 flags);
     void     *slot_0x04;
@@ -109,7 +109,7 @@ typedef struct K22TerrainColliderVtbl {
     K22Vec3f *(K22_THISCALL *get_raw_vertex)(K22TerrainCollider *self, s32 vertex_index, K22Vec3f *out_pos);
 } K22TerrainColliderVtbl;
 
-struct K22TerrainCollider {
+struct BspCollidersExtK22TerrainCollider {
     const K22TerrainColliderVtbl *lpVtbl;
     u8                            pad_0x0004[0x38];
     K22TerrainVertex16           *raw_vertices;
@@ -207,8 +207,8 @@ typedef struct K22OctantSphereRecord {
 #pragma pack(pop)
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22BspIndexVector) == 0x10, "K22BspIndexVector must be 16 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22BspLeafCollider) == 0x40, "K22BspLeafCollider must be 64 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22BspLeafColliderVector) == 0x10, "K22BspLeafColliderVector must be 16 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(BspCollidersExtK22BspLeafCollider) == 0x40, "K22BspLeafCollider must be 64 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(BspCollidersExtK22BspLeafColliderVector) == 0x10, "K22BspLeafColliderVector must be 16 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22OdeContactRecord44) == 0x2C, "K22OdeContactRecord44 must be 44 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22BspLeafContactEntry104) == 0x68, "K22BspLeafContactEntry104 must be 104 bytes");
 K22_ASSERT_X86_LAYOUT(offsetof(K22BspContactBodyVtbl, get_linear_velocity) == 0x58, "K22BspContactBodyVtbl.get_linear_velocity");
@@ -225,7 +225,7 @@ extern s32          CPhysicsOde_StaticInit_PhysicsContacts_Atexit(void *geom_or_
 extern void         CPhysicsOde_RecordCollisionHitResult(
     void             *target_node_or_leaf,
     K22SpatialEntity *hit_entity,
-    K22WmbSurface    *hit_surface,
+    WmbLoaderK22WmbSurface    *hit_surface,
     u8                is_passable);
 extern void K22_THISCALL CPhysicsOde_PushBackColliderVector(void *vec, K22TraceTargetNode **item_ptr);
 extern void K22_THISCALL CCollisionBsp_ResizeIndexVector(K22BspIndexVector *vec, u32 new_count, u8 fill_value);
@@ -265,27 +265,27 @@ extern void         CCollisionBsp_CollideSweptTraceAgainstTerrain(
     K22TraceTargetCollider *collider,
     K22TraceTargetNode     *target_node);
 extern void         CCollisionBsp_ExtractBspFacesIntoTriMeshArrays(
-    K22WmbSurface     **surfaces,
+    WmbLoaderK22WmbSurface     **surfaces,
     s32                 surface_count,
-    K22BspLeafCollider *out_collider,
+    BspCollidersExtK22BspLeafCollider *out_collider,
     s32                 leaf_index);
-extern void         CCollisionBsp_BuildBspOpcodeCollisionTriMesh(K22BspLeafCollider *leaf_collider, u8 passable_flag);
-extern void  K22_THISCALL CCollisionBsp_DestroyBspLeafCollider(K22BspLeafCollider *leaf_collider);
+extern void         CCollisionBsp_BuildBspOpcodeCollisionTriMesh(BspCollidersExtK22BspLeafCollider *leaf_collider, u8 passable_flag);
+extern void  K22_THISCALL CCollisionBsp_DestroyBspLeafCollider(BspCollidersExtK22BspLeafCollider *leaf_collider);
 extern void         CCollisionBsp_ThrowBspColliderVectorLengthError(void);
 extern K22BspIndexVector *K22_THISCALL CCollisionBsp_AssignBspIndexVector(
     K22BspIndexVector       *dst,
     const K22BspIndexVector *src);
-extern K22BspLeafCollider *K22_THISCALL CCollisionBsp_CopyBspColliderVector(K22BspLeafCollider *dst, const K22BspLeafCollider *src);
-extern K22BspLeafCollider *K22_THISCALL CCollisionBsp_ZeroBspColliderState(K22BspLeafCollider *self);
-extern K22BspLeafCollider *CCollisionBsp_ConstructBspLeafColliderRange(
-    const K22BspLeafCollider *first,
-    const K22BspLeafCollider *last,
-    K22BspLeafCollider       *dst);
-extern void  K22_STDCALL  CCollisionBsp_DestroyBspCollider64Range(K22BspLeafCollider *first, K22BspLeafCollider *last);
+extern BspCollidersExtK22BspLeafCollider *K22_THISCALL CCollisionBsp_CopyBspColliderVector(BspCollidersExtK22BspLeafCollider *dst, const BspCollidersExtK22BspLeafCollider *src);
+extern BspCollidersExtK22BspLeafCollider *K22_THISCALL CCollisionBsp_ZeroBspColliderState(BspCollidersExtK22BspLeafCollider *self);
+extern BspCollidersExtK22BspLeafCollider *CCollisionBsp_ConstructBspLeafColliderRange(
+    const BspCollidersExtK22BspLeafCollider *first,
+    const BspCollidersExtK22BspLeafCollider *last,
+    BspCollidersExtK22BspLeafCollider       *dst);
+extern void  K22_STDCALL  CCollisionBsp_DestroyBspCollider64Range(BspCollidersExtK22BspLeafCollider *first, BspCollidersExtK22BspLeafCollider *last);
 extern void               CCollisionBsp_FillConstructBspLeafColliderRange(
-    K22BspLeafCollider       *dst,
+    BspCollidersExtK22BspLeafCollider       *dst,
     u32                       count,
-    const K22BspLeafCollider *fill_val);
+    const BspCollidersExtK22BspLeafCollider *fill_val);
 extern s32          mw_proc_00584db0(void *geom_a, void *geom_b, s32 flags, K22OdeContactRecord44 *contacts, s32 skip);
 extern void        *mw_proc_0058b250(void);
 extern void         mw_proc_0058b2a0(void *trimesh_data, void *verts, s32 vertex_count, const void *indices, s32 index_count);
@@ -301,7 +301,7 @@ extern void         CPhysicsOde_RegisterAndClusterPhysicsContact(const K22BspLea
 /* Module functions (16) */
 void K22_THISCALL CCollisionBsp_BuildCollisionTrimeshFromBspFaces(
     K22BspMeshBuilder *self,
-    K22WmbSurface    **surfaces,
+    WmbLoaderK22WmbSurface    **surfaces,
     s32                surface_count,
     K22BspIndexVector *out_indices,
     u8                 passable_flag);
@@ -321,41 +321,41 @@ void              CCollisionBsp_TestSweptColliderAgainstEntity(
     K22SweptTraceWork  *work,
     f32                 ray_length,
     K22TraceTargetNode *target_node);
-K22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeForward(
-    const K22BspLeafCollider *first,
-    const K22BspLeafCollider *last,
-    K22BspLeafCollider       *dst);
-K22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeBackward(
-    const K22BspLeafCollider *first,
-    const K22BspLeafCollider *last,
-    K22BspLeafCollider       *dst_end);
+BspCollidersExtK22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeForward(
+    const BspCollidersExtK22BspLeafCollider *first,
+    const BspCollidersExtK22BspLeafCollider *last,
+    BspCollidersExtK22BspLeafCollider       *dst);
+BspCollidersExtK22BspLeafCollider *CCollisionBsp_CopyBspLeafColliderRangeBackward(
+    const BspCollidersExtK22BspLeafCollider *first,
+    const BspCollidersExtK22BspLeafCollider *last,
+    BspCollidersExtK22BspLeafCollider       *dst_end);
 void              CCollisionBsp_StaticInit_BspColliders_Atexit(
     void *leaf_entry,
     void *rigid_body,
     u32   ode_world,
     u32   ode_contact_group);
 void              CCollisionBsp_FillBspLeafColliderRange(
-    K22BspLeafCollider       *first,
-    K22BspLeafCollider       *last,
-    const K22BspLeafCollider *fill_val);
-K22BspLeafCollider **K22_THISCALL CCollisionBsp_EraseBspLeafColliderRange(
-    K22BspLeafColliderVector *self,
-    K22BspLeafCollider      **out_iter,
-    K22BspLeafCollider       *first,
-    K22BspLeafCollider       *last);
-K22BspLeafCollider *K22_STDCALL CCollisionBsp_AppendNBspCollider64VectorRange(
-    K22BspLeafCollider       *dst,
+    BspCollidersExtK22BspLeafCollider       *first,
+    BspCollidersExtK22BspLeafCollider       *last,
+    const BspCollidersExtK22BspLeafCollider *fill_val);
+BspCollidersExtK22BspLeafCollider **K22_THISCALL CCollisionBsp_EraseBspLeafColliderRange(
+    BspCollidersExtK22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafCollider      **out_iter,
+    BspCollidersExtK22BspLeafCollider       *first,
+    BspCollidersExtK22BspLeafCollider       *last);
+BspCollidersExtK22BspLeafCollider *K22_STDCALL CCollisionBsp_AppendNBspCollider64VectorRange(
+    BspCollidersExtK22BspLeafCollider       *dst,
     u32                       count,
-    const K22BspLeafCollider *fill_val);
+    const BspCollidersExtK22BspLeafCollider *fill_val);
 void K22_THISCALL CCollisionBsp_InsertBspCollider64VectorRange(
-    K22BspLeafColliderVector *self,
-    K22BspLeafCollider       *pos,
+    BspCollidersExtK22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafCollider       *pos,
     u32                       count,
-    const K22BspLeafCollider *fill_val);
+    const BspCollidersExtK22BspLeafCollider *fill_val);
 void K22_THISCALL CCollisionBsp_ResizeBspLeafColliderVector(
-    K22BspLeafColliderVector *self,
+    BspCollidersExtK22BspLeafColliderVector *self,
     u32                       new_size,
-    K22BspLeafCollider        default_val);
+    BspCollidersExtK22BspLeafCollider        default_val);
 u8                CCollisionBsp_BuildBspWorldCollisionMeshes(K22SpatialAssetDesc *level_asset);
 
 #endif /* K22_COLLISION_BSP_COLLIDERS_EXT_H */

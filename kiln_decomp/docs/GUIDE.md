@@ -4,9 +4,9 @@ A plain-English map of the **Kabus 22** semantic C99 codebase for researchers, m
 
 ## Quick Stats
 
-- **Source Units:** `121` C99 files (`67,205` lines, `0` readability lint findings)
-- **Functions & Symbols:** `1,585` lifted functions / `5,820` named symbols
-- **Recovered Types:** `975` structs, `7,418` named fields, `2,028` named globals
+- 121 files totaling 67,209 lines of code
+- 1,585 functions with 5,841 symbols named
+- 1,019 structs, 7,524 fields, 2,028 globals
 
 ## Where to Find Things (`src/game/`)
 

@@ -362,8 +362,8 @@ s32 CPhysicsOde_StaticInit_PhysicsContacts_Atexit(
             CPhysicsOde_PushContactPoint24(&mgr->trace_hit_points, &hit_range);
 
             for (idx = 0; idx < contact_count; ++idx) {
-                const K22OdeContactRecord44 *rec =
-                    (const K22OdeContactRecord44 *)&mgr->contact_scratch_vec.first[idx];
+                const OdeJointsExtK22OdeContactRecord44 *rec =
+                    (const OdeJointsExtK22OdeContactRecord44 *)&mgr->contact_scratch_vec.first[idx];
                 K22Vec3f delta;
                 K22TraceHit64 hit_record;
 

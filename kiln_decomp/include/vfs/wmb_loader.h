@@ -140,9 +140,9 @@ typedef struct K22WmbFileEdgeV2 {
     u16 v[2];
 } K22WmbFileEdgeV2;
 
-typedef struct K22WmbEdge {
+typedef struct WmbLoaderK22WmbEdge {
     u32 v[2];
-} K22WmbEdge;
+} WmbLoaderK22WmbEdge;
 
 typedef struct K22WmbTexture {
     char                  name[16];
@@ -201,7 +201,7 @@ typedef struct K22WmbFileFaceV3 {
     s32 planenum;
 } K22WmbFileFaceV3;
 
-typedef struct K22WmbSurface {
+typedef struct WmbLoaderK22WmbSurface {
     K22WmbTexInfo *texinfo;
     u32            pad_0x0004[3];
     u32            flags;
@@ -218,7 +218,7 @@ typedef struct K22WmbSurface {
     u8             pad_0x0041[3];
     void          *lightmap_d3dtex;
     u32            pad_0x0048;
-} K22WmbSurface;
+} WmbLoaderK22WmbSurface;
 
 typedef struct K22WmbFileLeafV2 {
     s32 contents;
@@ -272,21 +272,21 @@ typedef struct K22WmbFileNodeV3 {
     u32 numfaces;
 } K22WmbFileNodeV3;
 
-typedef struct K22WmbBspNode {
+typedef struct WmbLoaderK22WmbBspNode {
     s32                   contents;
     u32                   pad_0x0004;
     f32                   mins[3];
     f32                   maxs[3];
     void                 *parent;
     K22WmbPlane          *plane;
-    struct K22WmbBspNode *children[2];
+    struct WmbLoaderK22WmbBspNode *children[2];
     u32                   firstface;
     u32                   numfaces;
-} K22WmbBspNode;
+} WmbLoaderK22WmbBspNode;
 
 typedef struct K22RuntimeBspNode {
     s32            plane_index;
-    K22WmbBspNode *node_ptr;
+    WmbLoaderK22WmbBspNode *node_ptr;
     s32            child_index[2];
 } K22RuntimeBspNode;
 
@@ -323,13 +323,13 @@ typedef struct K22WmbLevelData {
     K22Vec3f           *vertices;
     u32                 pad_0x0040;
     s32                 num_edges;
-    K22WmbEdge         *edges;
+    WmbLoaderK22WmbEdge         *edges;
     s32                 num_bsp_nodes;
-    K22WmbBspNode      *bsp_nodes;
+    WmbLoaderK22WmbBspNode      *bsp_nodes;
     s32                 num_texinfo;
     K22WmbTexInfo      *texinfo;
     s32                 num_surfaces;
-    K22WmbSurface      *surfaces;
+    WmbLoaderK22WmbSurface      *surfaces;
     s32                 num_surfedges;
     s32                *surfedges;
     s32                 num_clip_hulls;
@@ -366,9 +366,9 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22WmbEmptyLevelBuf, start_pan) == 0x214, "K22Wmb
 K22_ASSERT_X86_LAYOUT(offsetof(K22WmbPaletteLump, fog_colors) == 0x2C310, "K22WmbPaletteLump.fog_colors mismatch");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbPlane) == 0x28, "K22WmbPlane must be 0x28 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbTexInfo) == 0x34, "K22WmbTexInfo must be 0x34 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22WmbSurface) == 0x4C, "K22WmbSurface must be 0x4C bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(WmbLoaderK22WmbSurface) == 0x4C, "K22WmbSurface must be 0x4C bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbBspLeaf) == 0x34, "K22WmbBspLeaf must be 0x34 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22WmbBspNode) == 0x38, "K22WmbBspNode must be 0x38 bytes");
+K22_ASSERT_X86_LAYOUT(sizeof(WmbLoaderK22WmbBspNode) == 0x38, "K22WmbBspNode must be 0x38 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22RuntimeBspNode) == 0x10, "K22RuntimeBspNode must be 0x10 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbFileModelHdr) == 0xA0, "K22WmbFileModelHdr must be 0xA0 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22WmbHull) == 0x2C, "K22WmbHull must be 0x2C bytes");
@@ -379,11 +379,11 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22WmbLevelData, visdata) == 0x134, "K22WmbLevelD
 extern u32 g_render_fog_packed[4];
 
 /* Module functions */
-void CAssetLoader_ConvertBspNodePointersToIndices(K22WmbBspNode *node, K22RuntimeBspNode *out_entry);
+void CAssetLoader_ConvertBspNodePointersToIndices(WmbLoaderK22WmbBspNode *node, K22RuntimeBspNode *out_entry);
 void CAssetLoader_LinkAnimatedWmbTextureSequences(void);
 void CAssetLoader_BuildBspRuntimeNodeTable(void);
 void CAssetLoader_ConstructEmptyWmbLevel(char *level_name_out, const char *sky_name);
-u32  CAssetLoader_CalcSurfaceLightmapExtents(K22WmbSurface *surface);
+u32  CAssetLoader_CalcSurfaceLightmapExtents(WmbLoaderK22WmbSurface *surface);
 void CAssetLoader_LoadWmbFacesAndBuildSurfaces(const K22WmbLumpRef *lump);
 void CAssetLoader_LoadWmbLightingAndSunColors(const K22WmbLumpRef *lump);
 void CAssetLoader_LoadWmbLevelBspFile(K22AssetDesc *asset, const void *file_data);
@@ -400,7 +400,7 @@ void CAssetLoader_LoadWmbVertexArrayAndBounds(const K22WmbLumpRef *lump);
 
 /* Cross-module engine functions */
 f32  CAssetLoader_ProjectVertexOntoTexVector(const K22Vec3f *vert, const f32 *texvec);
-void Acknex_LinkBspTreeNodeParents(K22WmbBspNode *node, K22WmbBspNode *parent);
+void Acknex_LinkBspTreeNodeParents(WmbLoaderK22WmbBspNode *node, WmbLoaderK22WmbBspNode *parent);
 void Acknex_SetEngineColorPalette(void *palette);
 void Acknex_LoadWmbVertexLump(const K22WmbLumpRef *lump);
 void Acknex_LoadWmbPolyIndexLump(const K22WmbLumpRef *lump);

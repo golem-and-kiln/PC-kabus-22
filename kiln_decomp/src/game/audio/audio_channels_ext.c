@@ -2,7 +2,7 @@
 
 #include "audio/audio_channels_ext.h"
 
-s32 CAudioMgr_SndPlayImpl(SOUND *sound, var volume, var balance)
+s32 CAudioMgr_SndPlayImpl(AcknexTypesSOUND *sound, var volume, var balance)
 {
     s32 play_status;
 

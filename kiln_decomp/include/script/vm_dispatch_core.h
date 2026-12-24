@@ -82,7 +82,7 @@ typedef struct K22VmVecNode {
     u32                  link_id;
     struct K22VmVecNode *next;
     u32                  reserved_08[2];
-    VECTOR               vec;
+    AcknexTypesVECTOR               vec;
 } K22VmVecNode;
 
 typedef struct K22VmPriorityNode {
@@ -120,7 +120,7 @@ typedef struct K22VmInstruction {
 } K22VmInstruction;
 
 typedef struct K22VmScriptFunc {
-    C_LINK            link;
+    AcknexTypesC_LINK            link;
     K22VmInstruction *entry_ip;
     union {
         K22VmInstruction *current_ip;
@@ -138,13 +138,13 @@ typedef struct K22VmThread {
     s32                 wait_ticks;
     K22VmInstruction   *resume_ip;
     K22VmInstruction   *prev_ip;
-    ENTITY             *my_entity;
-    ENTITY             *you_entity;
+    AcknexTypesENTITY             *my_entity;
+    AcknexTypesENTITY             *you_entity;
     var                 call_param1;
     var                 call_param2;
     var                 call_param3;
     var                 call_param4;
-    VECTOR              locals[1];
+    AcknexTypesVECTOR              locals[1];
 } K22VmThread;
 
 #pragma pack(pop)
@@ -169,8 +169,8 @@ extern f64         g_sim_clock_seconds;
 
 /* Module functions */
 u32           CCScriptVM_NoOpStub(void);
-MATERIAL     *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle);
-void          CCScriptVM_PopulateNodeVectorList(VECTOR *vecs, s32 count);
+AcknexTypesMATERIAL     *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle);
+void          CCScriptVM_PopulateNodeVectorList(AcknexTypesVECTOR *vecs, s32 count);
 u8            CCScriptVM_ReadByteFromRingBuffer(void *net_stream);
 void          CCScriptVM_InsertSortedByPriority(K22VmPriorityNode **list_head, K22VmPriorityNode *node);
 void          CCScriptVM_WriteInputRingBuffer(const u8 *data, s32 count);
@@ -184,14 +184,14 @@ void          CCScriptVM_ResolveExternalFunction(K22VmScriptFunc *func);
 void          CCScriptVM_PurgeAllEntities(void);
 K22ScriptVar *CCScriptVM_ReadArrayValues(void *net_stream);
 void          CCScriptVM_ParseSmoothedFloatToken(void);
-u32           CCScriptVM_ScriptAngDiff(ENTITY *entity, const VECTOR *target_ang, const VECTOR *unused_vec);
+u32           CCScriptVM_ScriptAngDiff(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *target_ang, const AcknexTypesVECTOR *unused_vec);
 s32           CCScriptVM_DispatchFunctionCall(void *callback);
 
 /* Cross-module engine prototypes */
-void Acknex_CopyWaypointVectors(VECTOR *vecs, s32 count);
+void Acknex_CopyWaypointVectors(AcknexTypesVECTOR *vecs, s32 count);
 void Acknex_SetKeyboardRingBufferEnabled(s32 enabled);
 void CWorldEntityMgr_PurgeMarkedEntities(CRenderEngine *engine);
-u32  Acknex_AngAddImpl(VECTOR *ang1, const VECTOR *ang2, s32 diff_flag);
+u32  Acknex_AngAddImpl(AcknexTypesVECTOR *ang1, const AcknexTypesVECTOR *ang2, s32 diff_flag);
 s32  CCScriptVM_ExecuteScriptThreadInstructions(K22VmScriptFunc *func);
 
 #endif /* K22_SCRIPT_VM_DISPATCH_CORE_H */

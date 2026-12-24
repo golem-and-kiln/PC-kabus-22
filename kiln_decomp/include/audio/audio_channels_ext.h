@@ -7,11 +7,11 @@
 
 #include "engine_globals.h"
 
-s32 CAudioMgr_SndPlayImpl(SOUND *sound, var volume, var balance);
+s32 CAudioMgr_SndPlayImpl(AcknexTypesSOUND *sound, var volume, var balance);
 
 /* Cross-module prototype (audio/audio_channels_ops) */
 s32 CAudioMgr_PlaySoundOrPlayLoop(
-    SOUND *sound,
+    AcknexTypesSOUND *sound,
     var volume,
     s32 channel_handle,
     var balance,

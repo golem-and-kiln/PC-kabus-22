@@ -1,3 +1,4 @@
+#include "app/d3d9_device_core.h"
 /* Direct3D 9 render-state caching, texture stage filtering, mipmap bias, and shader material helpers. */
 
 #include "render/materials_shaders_core.h"
@@ -18,7 +19,7 @@ const K22Vec4f *K22_FASTCALL CRenderEngine_GetSkinTexturePtr(s32 light_index)
 }
 
 /* Binds a texture descriptor to the given D3D texture stage when the cached stage binding changes. */
-void K22_FASTCALL CRenderEngine_SetCachedTextureStage(s32 stage, K22D3dTexDesc *tex_desc)
+void K22_FASTCALL CRenderEngine_SetCachedTextureStage(s32 stage, MaterialsShadersCoreK22D3dTexDesc *tex_desc)
 {
     u32 *stage_cache = &g_ren_state_251;
     u32 target_handle = (u32)(uintptr_t)tex_desc;
@@ -41,7 +42,7 @@ void K22_FASTCALL CRenderEngine_SetAlphaTestEnable(s32 enable)
 }
 
 /* Locks the requested mip level of a D3D9 texture, caches its pitch and pixel pointer, and returns bits. */
-u8 *CRenderEngine_LockTextureLevel(K22D3dTexDesc *tex_desc, u32 level)
+u8 *CRenderEngine_LockTextureLevel(MaterialsShadersCoreK22D3dTexDesc *tex_desc, u32 level)
 {
     K22D3DLockedRect locked_rect;
     s32 status_hr;
@@ -235,7 +236,7 @@ void CRenderEngine_AppendTexturedVertex(
 }
 
 /* Selects the sprite skin frame descriptor for the active entity using either static frame or animated clock. */
-K22D3dTexDesc *CRenderEngine_SelectSkinFrameTexture(const K22ShaderSpriteSkinSet *skin_set)
+MaterialsShadersCoreK22D3dTexDesc *CRenderEngine_SelectSkinFrameTexture(const K22ShaderSpriteSkinSet *skin_set)
 {
     const K22ShaderEntity *current_entity = (const K22ShaderEntity *)(uintptr_t)g_bsp_state_43;
     s32 frame_index;

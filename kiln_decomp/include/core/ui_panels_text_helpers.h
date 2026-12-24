@@ -116,8 +116,8 @@ typedef struct K22SplashTextBoxCtrl {
 } K22SplashTextBoxCtrl;
 
 typedef struct K22FontRuntime {
-    C_LINK link;
-    BMAP   bmap;
+    AcknexTypesC_LINK link;
+    AcknexTypesBMAP   bmap;
     u32    tex_slots[K22_FONT_TEX_SLOT_COUNT - 1];
     u32    reserved_50[7];
     s32    dx;
@@ -146,7 +146,7 @@ K22_ASSERT_X86_LAYOUT(offsetof(K22FontRuntime, cpl) == 0x78, "K22FontRuntime.cpl
 K22_ASSERT_X86_LAYOUT(offsetof(K22FontRuntime, face_name) == 0x7C, "K22FontRuntime.face_name mismatch");
 
 /* Shared cross-module globals present in symbol_addrs.txt */
-extern ENTITY *g_mouse_picked_entity;
+extern AcknexTypesENTITY *g_mouse_picked_entity;
 
 /* Cross-module engine prototypes present in symbol_addrs.txt */
 void *Acknex_GlobalAllocLocked(u32 size_bytes);
@@ -162,7 +162,7 @@ void  crt_proc_005ba4d4(void);
 s32   Acknex_RegisterSymbol(const char *name, s32 sym_type, void *obj_ptr, s32 flags);
 const char *Acknex_LookupTypeDescriptor(s32 type_id);
 void  CAssetLoader_LoadBmapRegionFromImageFile(
-    BMAP *bmap,
+    AcknexTypesBMAP *bmap,
     const char *filename,
     s32 src_x,
     s32 src_y,

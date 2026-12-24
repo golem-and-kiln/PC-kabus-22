@@ -293,7 +293,7 @@ void K22_THISCALL CPhysicsOde_FreeSphereTreeNode(
 }
 
 /* Removes and returns the collider matching the entity's collider ID from the global vector. */
-K22OdeCollider *CPhysicsOde_UnregisterEntityCollider(const K22CollidableEntity *entity)
+K22OdeCollider *CPhysicsOde_UnregisterEntityCollider(const OdeCollisionCoreK22CollidableEntity *entity)
 {
     K22OdeCollider **cursor = get_collider_vector_begin();
     K22OdeCollider **end = get_collider_vector_end();

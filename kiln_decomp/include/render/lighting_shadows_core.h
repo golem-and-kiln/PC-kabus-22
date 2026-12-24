@@ -120,8 +120,8 @@ typedef struct K22D3DLight9 {
     f32      phi;
 } K22D3DLight9;
 
-typedef struct K22LightSlot {
-    ENTITY       *entity;
+typedef struct LightingShadowsCoreK22LightSlot {
+    AcknexTypesENTITY       *entity;
     f32           range;
     f32           range_sq;
     f32           timestamp;
@@ -132,7 +132,7 @@ typedef struct K22LightSlot {
     u32           flags;
     K22D3DLight9  d3d_light;
     K22Vec4f      cached_pos_and_range;
-} K22LightSlot;
+} LightingShadowsCoreK22LightSlot;
 
 typedef struct K22StencilShadowState {
     u8  pad_0x00[0x80000];
@@ -140,7 +140,7 @@ typedef struct K22StencilShadowState {
 } K22StencilShadowState;
 
 typedef struct K22RenderEntity {
-    ENTITY   base;
+    AcknexTypesENTITY   base;
     u8       pad_0x258[0x230];
     void    *asset;
     u32      render_slot[2];
@@ -242,7 +242,7 @@ typedef struct K22LightProjectedVertex {
 } K22LightProjectedVertex;
 
 typedef struct K22RenderLightingState {
-    ENTITY       *entity_list_head;
+    AcknexTypesENTITY       *entity_list_head;
     u8            pad_0x004[0x90];
     K22D3DLight9 *active_sun_d3dlight_ptr;
     f32           entity_diffuse_scale;
@@ -263,7 +263,7 @@ typedef struct K22RenderLightingState {
     s32           accum_light_red;
     u32           active_sw_light_mask;
     s32           current_fog_mode;
-    K22LightSlot *nearest_dyn_light;
+    LightingShadowsCoreK22LightSlot *nearest_dyn_light;
     f32           entity_specular_intensity;
     K22Vec3f      entity_specular_half_dir;
     f32           shadow_offset;
@@ -276,7 +276,7 @@ typedef struct K22RenderLightingState {
     u32           pad_0x138;
     s32           hw_point_or_spot_active;
     s32           force_reenable_d3d_lights;
-    K22LightSlot *sun_light_slot;
+    LightingShadowsCoreK22LightSlot *sun_light_slot;
     K22Vec4f      default_light_color;
     K22Vec4f      sun_pos_and_range;
     K22Vec4f      sun_dir_packed;
@@ -322,7 +322,7 @@ typedef struct K22RenderLightingState {
     u8            pad_0x6D0[0x10];
     s32           decal_max_u;
     u8            pad_0x6E4[0x0C];
-    ENTITY       *last_uv_entity;
+    AcknexTypesENTITY       *last_uv_entity;
     s32           decal_max_v;
     u8            pad_0x6F8[0x14];
     s32           decal_min_u;
@@ -364,9 +364,9 @@ struct K22LightD3dDevice9 {
 
 /* Layout assertions matching K22.exe x86-32 ABI */
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3DLight9) == 0x68, "K22D3DLight9 must be 0x68 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22LightSlot) == 0x9C, "K22LightSlot must be 0x9C bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22LightSlot, d3d_light) == 0x24, "K22LightSlot.d3d_light mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22LightSlot, cached_pos_and_range) == 0x8C, "K22LightSlot.cached_pos_and_range mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(LightingShadowsCoreK22LightSlot) == 0x9C, "K22LightSlot must be 0x9C bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(LightingShadowsCoreK22LightSlot, d3d_light) == 0x24, "K22LightSlot.d3d_light mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(LightingShadowsCoreK22LightSlot, cached_pos_and_range) == 0x8C, "K22LightSlot.cached_pos_and_range mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderEntity, world_pos) == 0x494, "K22RenderEntity.world_pos mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderEntity, camera_dist_sq) == 0x4DC, "K22RenderEntity.camera_dist_sq mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22RenderEntity, floor_light) == 0x548, "K22RenderEntity.floor_light mismatch");
@@ -410,19 +410,19 @@ void            CRenderEngine_AppendLightmappedVertex(
                     f32 v,
                     u32 specular,
                     u32 diffuse);
-void K22_THISCALL CRenderEngine_SetupLightColorFromEntity(K22LightSlot *slot);
+void K22_THISCALL CRenderEngine_SetupLightColorFromEntity(LightingShadowsCoreK22LightSlot *slot);
 void            CRenderEngine_UpdateSceneLightingParameters(void);
 s32  K22_FASTCALL CRenderEngine_ComputeAmbientLightIntensity(
                     const K22SurfaceTexInfo *texinfo,
                     const K22Vec3f *normal,
                     s32 negate_normal);
 void K22_FASTCALL CRenderEngine_TagBspSurfacesInLightRadius(
-                    const K22LightSlot *slot,
+                    const LightingShadowsCoreK22LightSlot *slot,
                     u32 light_bitmask,
                     const K22LightBspNode *node,
                     K22LightmappedSurface *surfaces);
 void K22_FASTCALL CRenderEngine_UpdateActiveD3DLight(s32 tex_ambient, s32 surface_intensity);
-void K22_THISCALL CRenderEngine_SetupLightAttenuationAndRange(K22LightSlot *slot);
+void K22_THISCALL CRenderEngine_SetupLightAttenuationAndRange(LightingShadowsCoreK22LightSlot *slot);
 void K22_FASTCALL CRenderEngine_AccumulateDynamicPointLightsAtPos(const f32 *pos_xyz, u32 light_mask);
 const K22Vec4f *K22_THISCALL CRenderEngine_FindNearestDynamicLightVector(const K22Vec3f *pos);
 u32  K22_FASTCALL CRenderEngine_ComputeVertexLightingColor(s32 base_intensity, s32 apply_gamma);

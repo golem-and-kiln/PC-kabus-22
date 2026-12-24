@@ -170,14 +170,14 @@ struct K22ViewportD3dDevice9 {
 };
 
 typedef struct K22PanelBmap {
-    BMAP  base;
+    AcknexTypesBMAP  base;
     void *d3dtex_extra[K22_VP_PANEL_BMAP_TILE_COUNT - 1];
     u32   pad_0x44[6];
     s32   ref_count;
 } K22PanelBmap;
 
 typedef struct K22ViewTextDefaults {
-    C_LINK link;
+    AcknexTypesC_LINK link;
     u32    pad_0x0C[5];
     s32    layer;
     u32    pad_0x24[2];
@@ -236,7 +236,7 @@ char *CAcknexApp_GetDriverErrorString(s32 error_code);
 s32   Acknex_DiagImpl(const char *fmt, ...);
 void *Acknex_AllocZeroMemory(u32 size_bytes);
 s32   Acknex_DrawBeginImpl(void);
-void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 
 void K22_FASTCALL CRenderEngine_ApplyMipmapLodBias(s32 mipmapping_mode, s32 lod_bias_fixed);
 void K22_FASTCALL CRenderEngine_SetAlphaTestEnable(s32 enable);
@@ -289,7 +289,7 @@ void              CRenderEngine_SetupSceneViewFrustumContext(void);
 void              CRenderEngine_Draw2DPanelBitmapElement(
                       s32 dst_x,
                       s32 dst_y,
-                      BMAP *bmap,
+                      AcknexTypesBMAP *bmap,
                       s32 src_x,
                       s32 src_y,
                       s32 src_w,

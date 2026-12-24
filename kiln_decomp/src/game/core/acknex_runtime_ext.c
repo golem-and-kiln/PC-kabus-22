@@ -330,8 +330,8 @@ u32 Acknex_WaitOrWaitt(
     void *resume_ip,
     void *prev_ip,
     s32 wait_ticks,
-    ENTITY *my_entity,
-    ENTITY *you_entity,
+    AcknexTypesENTITY *my_entity,
+    AcknexTypesENTITY *you_entity,
     var param1,
     var param2,
     var param3,
@@ -363,7 +363,7 @@ u32 Acknex_WaitOrWaitt(
 }
 
 /* Rotates fixed-point vector vec in-place by fixed-point Euler angles ang. */
-u32 Acknex_VecRotateImpl(VECTOR *vec, const ANGLE *ang)
+u32 Acknex_VecRotateImpl(AcknexTypesVECTOR *vec, const AcknexTypesANGLE *ang)
 {
     K22Vec3f vec_f;
     K22Vec3f ang_f;

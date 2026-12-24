@@ -9,10 +9,7 @@
 
 #define WIN32_LEAN_AND_MEAN
 #define NOGDI
-#include <windows.h>
-#include <objbase.h>
-#include <mmsystem.h>
-
+#include "types/win32_compat.h"
 #if defined(__i386__) || defined(_M_IX86)
 #define K22_COM_CALL __stdcall
 #else
@@ -45,9 +42,15 @@
 #define K22_MOUSE_BTN_BIT3               0x08U
 #define K22_MOUSE_EDGE_WARP_PX           25
 
-#define K22_D3DFMT_A8R8G8B8              0x15
-#define K22_D3DFMT_A1R5G5B5              0x19
-#define K22_D3DFMT_A4R4G4B4              0x1A
+#ifndef K22_D3DFMT_A8R8G8B8
+#define K22_D3DFMT_A8R8G8B8              0x15U
+#endif
+#ifndef K22_D3DFMT_A1R5G5B5
+#define K22_D3DFMT_A1R5G5B5              0x19U
+#endif
+#ifndef K22_D3DFMT_A4R4G4B4
+#define K22_D3DFMT_A4R4G4B4              0x1AU
+#endif
 
 #define K22_A1R5G5B5_RGB_MASK            0x7FFFU
 #define K22_A1R5G5B5_ALPHA_BIT           0x8000U
@@ -134,7 +137,7 @@ typedef struct K22D3dLockedRect {
     void *bits;
 } K22D3dLockedRect;
 
-typedef struct K22D3dTexDesc {
+typedef struct InputDevicesCoreK22D3dTexDesc {
     K22IDirect3DTexture9 *d3d_tex;
     u8                    pad_0x04[0x10];
     s32                   width;
@@ -143,7 +146,7 @@ typedef struct K22D3dTexDesc {
     s32                   mip_level;
     u8                    pad_0x2C[0x0C];
     s32                   format;
-} K22D3dTexDesc;
+} InputDevicesCoreK22D3dTexDesc;
 
 #pragma pack(pop)
 
@@ -177,16 +180,16 @@ struct K22IDirectInput8A {
     const K22IDirectInput8AVtbl *lpVtbl;
 };
 
-typedef struct K22IDirect3DSurface9Vtbl {
+typedef struct InputDevicesCoreK22IDirect3DSurface9Vtbl {
     s32 (K22_COM_CALL *QueryInterface)(K22IDirect3DSurface9 *self, const IID *riid, void **ppv);
     u32 (K22_COM_CALL *AddRef)(K22IDirect3DSurface9 *self);
     u32 (K22_COM_CALL *Release)(K22IDirect3DSurface9 *self);
-} K22IDirect3DSurface9Vtbl;
-struct K22IDirect3DSurface9 {
-    const K22IDirect3DSurface9Vtbl *lpVtbl;
+} InputDevicesCoreK22IDirect3DSurface9Vtbl;
+struct InputDevicesCoreK22IDirect3DSurface9 {
+    const InputDevicesCoreK22IDirect3DSurface9Vtbl *lpVtbl;
 };
 
-typedef struct K22IDirect3DTexture9Vtbl {
+typedef struct InputDevicesCoreK22IDirect3DTexture9Vtbl {
     s32 (K22_COM_CALL *QueryInterface)(K22IDirect3DTexture9 *self, const IID *riid, void **ppv);
     u32 (K22_COM_CALL *AddRef)(K22IDirect3DTexture9 *self);
     u32 (K22_COM_CALL *Release)(K22IDirect3DTexture9 *self);
@@ -195,12 +198,12 @@ typedef struct K22IDirect3DTexture9Vtbl {
     s32 (K22_COM_CALL *GetSurfaceLevel)(K22IDirect3DTexture9 *self, u32 level, K22IDirect3DSurface9 **out_surface);
     s32 (K22_COM_CALL *LockRect)(K22IDirect3DTexture9 *self, u32 level, K22D3dLockedRect *locked_rect, const RECT *rect, u32 flags);
     s32 (K22_COM_CALL *UnlockRect)(K22IDirect3DTexture9 *self, u32 level);
-} K22IDirect3DTexture9Vtbl;
-struct K22IDirect3DTexture9 {
-    const K22IDirect3DTexture9Vtbl *lpVtbl;
+} InputDevicesCoreK22IDirect3DTexture9Vtbl;
+struct InputDevicesCoreK22IDirect3DTexture9 {
+    const InputDevicesCoreK22IDirect3DTexture9Vtbl *lpVtbl;
 };
 
-typedef struct K22IDirect3DDevice9Vtbl {
+typedef struct InputDevicesCoreK22IDirect3DDevice9Vtbl {
     s32 (K22_COM_CALL *QueryInterface)(K22IDirect3DDevice9 *self, const IID *riid, void **ppv);
     u32 (K22_COM_CALL *AddRef)(K22IDirect3DDevice9 *self);
     u32 (K22_COM_CALL *Release)(K22IDirect3DDevice9 *self);
@@ -208,21 +211,21 @@ typedef struct K22IDirect3DDevice9Vtbl {
     s32 (K22_COM_CALL *SetCursorProperties)(K22IDirect3DDevice9 *self, u32 x_hotspot, u32 y_hotspot, K22IDirect3DSurface9 *cursor_bitmap);
     s32 (K22_COM_CALL *SetCursorPosition)(K22IDirect3DDevice9 *self, s32 pos_x, s32 pos_y, u32 flags);
     s32 (K22_COM_CALL *ShowCursor)(K22IDirect3DDevice9 *self, s32 show);
-} K22IDirect3DDevice9Vtbl;
-struct K22IDirect3DDevice9 {
-    const K22IDirect3DDevice9Vtbl *lpVtbl;
+} InputDevicesCoreK22IDirect3DDevice9Vtbl;
+struct InputDevicesCoreK22IDirect3DDevice9 {
+    const InputDevicesCoreK22IDirect3DDevice9Vtbl *lpVtbl;
 };
 
 K22_ASSERT_X86_LAYOUT(sizeof(K22DiMouseState) == 0x10, "K22DiMouseState must be 0x10 bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22JoystickDevice) == 0x4C, "K22JoystickDevice must be 0x4C bytes");
 K22_ASSERT_X86_LAYOUT(sizeof(K22D3dSurfaceDesc) == 0x20, "K22D3dSurfaceDesc must be 0x20 bytes");
-K22_ASSERT_X86_LAYOUT(sizeof(K22D3dTexDesc) == 0x3C, "K22D3dTexDesc must be 0x3C bytes");
-K22_ASSERT_X86_LAYOUT(offsetof(K22D3dTexDesc, width) == 0x14, "K22D3dTexDesc.width mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22D3dTexDesc, height) == 0x18, "K22D3dTexDesc.height mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22D3dTexDesc, format) == 0x38, "K22D3dTexDesc.format mismatch");
+K22_ASSERT_X86_LAYOUT(sizeof(InputDevicesCoreK22D3dTexDesc) == 0x3C, "K22D3dTexDesc must be 0x3C bytes");
+K22_ASSERT_X86_LAYOUT(offsetof(InputDevicesCoreK22D3dTexDesc, width) == 0x14, "K22D3dTexDesc.width mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(InputDevicesCoreK22D3dTexDesc, height) == 0x18, "K22D3dTexDesc.height mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(InputDevicesCoreK22D3dTexDesc, format) == 0x38, "K22D3dTexDesc.format mismatch");
 K22_ASSERT_X86_LAYOUT(offsetof(K22IDirectInputDevice8AVtbl, SetCooperativeLevel) == 0x34, "SetCooperativeLevel vtbl offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DTexture9Vtbl, UnlockRect) == 0x50, "UnlockRect vtbl offset mismatch");
-K22_ASSERT_X86_LAYOUT(offsetof(K22IDirect3DDevice9Vtbl, ShowCursor) == 0x30, "ShowCursor vtbl offset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(InputDevicesCoreK22IDirect3DTexture9Vtbl, UnlockRect) == 0x50, "UnlockRect vtbl offset mismatch");
+K22_ASSERT_X86_LAYOUT(offsetof(InputDevicesCoreK22IDirect3DDevice9Vtbl, ShowCursor) == 0x30, "ShowCursor vtbl offset mismatch");
 
 /* Cross-module engine and DirectInput declarations (verified in config/symbol_addrs.txt) */
 s32  K22_COM_CALL DirectInput8Create(HINSTANCE hinst, u32 version, const IID *riid, void **ppv_out, void *unk_outer);
@@ -236,7 +239,7 @@ void CAcknexApp_ReleaseMouseDevice(void);
 u32  CAcknexApp_GetJoystickRanges(s32 joy_index, u32 *out_x, u32 *out_y, u32 *out_z, u32 *out_r, u32 *out_u, u32 *out_v);
 u32  CAcknexApp_SetJoystickBindings(s32 joy_index, u32 *out_x, u32 *out_y, u32 *out_z, u32 *out_r, u32 *out_u, u32 *out_v, u32 *out_pov, u8 *out_buttons);
 u32  CAcknexApp_UpdateSystemCursor(void);
-void CAcknexApp_ApplyColorKeyMask(s32 mip_level, K22D3dTexDesc *tex_desc);
+void CAcknexApp_ApplyColorKeyMask(s32 mip_level, InputDevicesCoreK22D3dTexDesc *tex_desc);
 u32  CAcknexApp_PollJoystick(K22JoystickDevice *joy);
 void CAcknexApp_RestoreAppFocus(void);
 void CAcknexApp_ShutdownDirectInputDevice(void);

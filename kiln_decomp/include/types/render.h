@@ -13,7 +13,7 @@
 
 /* Extended VIEW layout inside K22.exe: SDK VIEW (0x94) + portal scissor cache (+0x94..+0xA8) */
 typedef struct K22View {
-    VIEW base;
+    AcknexTypesVIEW base;
     s32  portal_left;
     s32  portal_top;
     s32  portal_right;
@@ -37,8 +37,8 @@ typedef struct WrsDirEntry {
 
 /* CParticlePoolMgr Singleton (VA 0x006C9B50) */
 typedef struct CParticlePoolMgr {
-    PARTICLE *free_list_head;
-    PARTICLE *active_list_head;
+    AcknexTypesPARTICLE *free_list_head;
+    AcknexTypesPARTICLE *active_list_head;
     void     *buffer_base;
     void     *buffer_end;
     s32       active_particle_count;
@@ -49,7 +49,7 @@ typedef struct CParticlePoolMgr {
 
 /* CRenderEngine Singleton (VA 0x006C8CB0) */
 typedef struct CRenderEngine {
-    ENTITY              *entity_list_head;
+    AcknexTypesENTITY              *entity_list_head;
     u8                   pad_0x0004[0x1FC];
     K22IDirect3DDevice9 *d3d_device;
     u8                   pad_0x0204[0x154];

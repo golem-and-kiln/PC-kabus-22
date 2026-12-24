@@ -47,16 +47,16 @@ u32 CCScriptVM_NoOpStub(void)
 }
 
 /* Finds a MATERIAL entry in the material linked list by its link handle index. */
-MATERIAL *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle)
+AcknexTypesMATERIAL *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle)
 {
-    MATERIAL *material;
+    AcknexTypesMATERIAL *material;
 
     if (link_handle <= 0) {
         return NULL;
     }
-    for (material = (MATERIAL *)(uintptr_t)g_ren_state_52;
+    for (material = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_52;
          material != NULL;
-         material = (MATERIAL *)material->link.next) {
+         material = (AcknexTypesMATERIAL *)material->link.next) {
         if (material->link.index == link_handle) {
             return material;
         }
@@ -65,7 +65,7 @@ MATERIAL *CCScriptVM_FindMaterialByLinkHandle(s32 link_handle)
 }
 
 /* Restores count saved parameter vectors into the global VM vector node list. */
-void CCScriptVM_PopulateNodeVectorList(VECTOR *vecs, s32 count)
+void CCScriptVM_PopulateNodeVectorList(AcknexTypesVECTOR *vecs, s32 count)
 {
     K22VmVecNode *node = (K22VmVecNode *)(uintptr_t)g_scr_state_177;
     s32 index;
@@ -303,9 +303,9 @@ void CCScriptVM_ResolveExternalFunction(K22VmScriptFunc *func)
 /* Destroys all dynamic entities, purges marked pool nodes, and resets VM ring-buffer state. */
 void CCScriptVM_PurgeAllEntities(void)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
-    for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+    for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
         if (entity->emask != 0) {
             CCScriptVM_DestroyEntity(entity, 0);
         }
@@ -401,14 +401,14 @@ void CCScriptVM_ParseSmoothedFloatToken(void)
 }
 
 /* Computes angular difference between entity's orientation and target_ang via AngAddImpl. */
-u32 CCScriptVM_ScriptAngDiff(ENTITY *entity, const VECTOR *target_ang, const VECTOR *unused_vec)
+u32 CCScriptVM_ScriptAngDiff(AcknexTypesENTITY *entity, const AcknexTypesVECTOR *target_ang, const AcknexTypesVECTOR *unused_vec)
 {
     (void)unused_vec;
     if (entity == NULL || target_ang == NULL) {
         *g_ack_result = K22_VAR_NEG_ONE;
         return (u32)K22_VAR_NEG_ONE;
     }
-    return Acknex_AngAddImpl((VECTOR *)&entity->pan, target_ang, 1);
+    return Acknex_AngAddImpl((AcknexTypesVECTOR *)&entity->pan, target_ang, 1);
 }
 
 /* Dispatches a WDL script thread, external plugin function, or legacy C callback. */
@@ -447,10 +447,10 @@ s32 CCScriptVM_DispatchFunctionCall(void *callback)
     } else {
         K22VmThread *cur_slot = (K22VmThread *)(uintptr_t)g_scr_state_112;
         u8 *pool_end = (u8 *)(uintptr_t)g_scr_state_117 + g_scr_state_125;
-        VECTOR *frame_vecs = (VECTOR *)&cur_slot->wait_ticks;
+        AcknexTypesVECTOR *frame_vecs = (AcknexTypesVECTOR *)&cur_slot->wait_ticks;
         K22VmThread *next_slot = (K22VmThread *)&frame_vecs[func->param_count];
 
-        if ((u8 *)cur_slot + (size_t)func->param_count * sizeof(VECTOR) >= pool_end) {
+        if ((u8 *)cur_slot + (size_t)func->param_count * sizeof(AcknexTypesVECTOR) >= pool_end) {
             return 0;
         }
 

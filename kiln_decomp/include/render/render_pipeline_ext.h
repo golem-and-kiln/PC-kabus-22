@@ -158,8 +158,8 @@ K22Mat4x4 *CRenderEngine_BuildWorldMatrixFromPosAnglesScale(
     const K22Vec3f *angles,
     const K22Vec3f *scale,
     s32 unused_flags);
-var        AcknexApi_Trace(const VECTOR *from_pos, const VECTOR *to_pos);
-var        Acknex_CTraceImpl(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mode);
+var        AcknexApi_Trace(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos);
+var        Acknex_CTraceImpl(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos, var trace_mode);
 
 /* Module functions (11) */
 void  CRenderEngine_FinishD3DScenePass(void);
@@ -170,7 +170,7 @@ void  CRenderEngine_RestoreDefaultRenderStates(void);
 f32   K22_FASTCALL CRenderEngine_ScreenToWorldPoint(f32 *out_u, f32 *out_v, f32 screen_x, f32 screen_y);
 void  CRenderEngine_ReleaseSharedIndexBuffer(void);
 void  CRenderEngine_ReleaseDynamicBuffers(void);
-var   K22_FASTCALL CRenderEngine_DispatchTraceRay(const VECTOR *from_pos, const VECTOR *to_pos, var trace_mode);
+var   K22_FASTCALL CRenderEngine_DispatchTraceRay(const AcknexTypesVECTOR *from_pos, const AcknexTypesVECTOR *to_pos, var trace_mode);
 void  CRenderEngine_InitLevelMemoryPool(s32 size_bytes);
 void *CRenderEngine_AllocLevelMemory(u32 size_bytes);
 

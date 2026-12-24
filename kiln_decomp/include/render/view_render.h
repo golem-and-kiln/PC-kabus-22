@@ -73,7 +73,7 @@ extern s32         g_stat_skin_tex_bytes;
 extern s32         g_tex_filter_flags;
 
 extern s32         g_mouse_pick_handle;
-extern ENTITY     *g_mouse_picked_entity;
+extern AcknexTypesENTITY     *g_mouse_picked_entity;
 extern s32         g_audio_devices_active;
 extern f64         g_sim_clock_seconds;
 extern K22Vec3f    g_listener_pos;
@@ -111,7 +111,7 @@ s32     Acknex_BeginRenderScenePass(void);
 void    Acknex_ClearFullScreenViewport(void);
 void    Acknex_NoOpPortalHook(f32 *clip_a, f32 *clip_b);
 u32     Acknex_PackFixedPointRgbColor(var *color_vec);
-void   *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(BMAP *bmap, s32 unused_flags);
+void   *K22_FASTCALL Acknex_BmapDispatch_BmapPreload(AcknexTypesBMAP *bmap, s32 unused_flags);
 s32     Acknex_DrawBeginImpl(void);
 void    Acknex_ExecuteSceneRenderPass(void);
 void    Acknex_SelectAndBindActiveHardwareLights(void);
@@ -126,7 +126,7 @@ void    CRenderEngine_CalculateViewViewportRect(K22View *view);
 void    CRenderEngine_ClearViewBuffers(u32 clear_flags);
 
 void    CWorldEntityMgr_SetActiveView(K22View *view);
-ENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
+AcknexTypesENTITY *CWorldEntityMgr_ResolveEntityHandle(s32 entity_handle);
 
 void    CMath_BuildTrigLookupTable(void);
 void    CMath_VecScale(const K22Vec3f *src, K22Vec3f *dst, f32 scale);

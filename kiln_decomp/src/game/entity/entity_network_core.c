@@ -22,7 +22,7 @@ static void net_ring_wrap_padding(K22VmRingBuffer *ring, s32 bytes_needed)
     }
 }
 
-static s32 net_encode_entity_id(const ENTITY *entity)
+static s32 net_encode_entity_id(const AcknexTypesENTITY *entity)
 {
     s32 masked_id = (s32)((u32)entity->link.index & K22_NET_HANDLE_INDEX_MASK);
 
@@ -189,7 +189,7 @@ u32 CWorldEntityMgr_ActivateNetPlayer(K22NetClientRecord *client_rec)
     }
 
     client_rec->flags |= K22_CLIENT_REC_ACTIVE;
-    Acknex_SetStringValue((STRING *)(uintptr_t)g_ent_state_27, client_rec->name);
+    Acknex_SetStringValue((AcknexTypesSTRING *)(uintptr_t)g_ent_state_27, client_rec->name);
     CCScriptVM_TriggerEntityEventCallback(
         (void *)(uintptr_t)g_ent_state_13,
         K22_NET_EVENT_CLIENT_JOIN,
@@ -330,7 +330,7 @@ void CWorldEntityMgr_InitNetworkSubsystem(void)
     g_ent_state_49 = (u32)(uintptr_t)sentinel_asset;
     sentinel_asset->flags = 0U;
     clocks->step_dt = K22_NET_CLOCK_INIT_STEP;
-    sentinel_asset->material = (MATERIAL *)(uintptr_t)g_ren_state_33;
+    sentinel_asset->material = (AcknexTypesMATERIAL *)(uintptr_t)g_ren_state_33;
 
     if ((g_render_freeze_flag & K22_NET_CLIENT_MODE_SV) != 0) {
         s32 max_clients = *g_ack_dplay_maxclients >> ACK_FIXED_SHIFT;
@@ -352,7 +352,7 @@ void CWorldEntityMgr_InitNetworkSubsystem(void)
 }
 
 /* Serializes changed entity visual, transform, animation, and lighting fields into the send buffer. */
-void CWorldEntityMgr_SerializeEntityDeltaPacket(ENTITY *entity)
+void CWorldEntityMgr_SerializeEntityDeltaPacket(AcknexTypesENTITY *entity)
 {
     K22NetEntityExt *ext = (K22NetEntityExt *)entity;
     u8 mask_a = *(const u8 *)&g_ent_state_67;
@@ -474,12 +474,12 @@ void CWorldEntityMgr_CheckFlushClientBuffer(u32 dpnid, u32 send_flags)
 }
 
 /* Resolves a replicated entity by ID or allocates a new replica (or sentinel when skipped). */
-ENTITY *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode)
+AcknexTypesENTITY *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode)
 {
     s32 ent_id = CCScriptVM_ReadInt16(&g_cscript_vm);
 
     if (g_bsp_state_14 != 0U) {
-        ENTITY *existing = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
+        AcknexTypesENTITY *existing = CWorldEntityMgr_ResolveEntityHandle(ent_id | (s32)K22_NET_HANDLE_LOCAL_TAG);
 
         if (existing != NULL) {
             return existing;
@@ -488,7 +488,7 @@ ENTITY *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode)
             s32 next_skip = (s32)g_ent_state_77 - 1;
             g_ent_state_77 = (next_skip < 0) ? 0U : (u32)next_skip;
         } else if (mode != K22_NET_REPLICA_EXISTS_ONLY) {
-            ENTITY *created = CCScriptVM_AllocateEntity(ent_id);
+            AcknexTypesENTITY *created = CCScriptVM_AllocateEntity(ent_id);
             K22NetEntityExt *ext = (K22NetEntityExt *)created;
 
             created->emask |= DYNAMIC;
@@ -497,11 +497,11 @@ ENTITY *CWorldEntityMgr_AllocNetReplicaEntity(s32 mode)
         }
     }
 
-    return (ENTITY *)(void *)&g_ent_state_48;
+    return (AcknexTypesENTITY *)(void *)&g_ent_state_48;
 }
 
 /* Loads model_name and updates the entity asset, physics collider, bounding box, and BSP tree. */
-void CWorldEntityMgr_UpdateEntityNetworkModel(ENTITY *entity, const char *model_name)
+void CWorldEntityMgr_UpdateEntityNetworkModel(AcknexTypesENTITY *entity, const char *model_name)
 {
     K22NetEntityExt *ext = (K22NetEntityExt *)entity;
     K22NetEntityAsset *loaded = (K22NetEntityAsset *)CWorldEntityMgr_LoadModelAssetWithLODs(model_name, 0);
@@ -531,14 +531,14 @@ void CWorldEntityMgr_UpdateEntityNetworkModel(ENTITY *entity, const char *model_
 /* Runs per-frame entity events/delta sync and broadcasts changed entities from the server. */
 void CWorldEntityMgr_TickEntityEventsAndServerSend(void)
 {
-    ENTITY *entity;
+    AcknexTypesENTITY *entity;
 
     if (g_bsp_state_14 == 0U) {
         return;
     }
 
     CWorldEntityMgr_PurgeMarkedEntities(&g_render_engine);
-    for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+    for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
         if (entity->emask != 0) {
             if ((entity->emask & ENABLE_FRAME) != 0) {
                 CCScriptVM_TriggerEntityEventWithContext(
@@ -563,7 +563,7 @@ void CWorldEntityMgr_TickEntityEventsAndServerSend(void)
         s32 sent_any = 0;
         u32 tx_mask = 0U;
 
-        for (entity = g_pEntityListHead; entity != NULL; entity = (ENTITY *)entity->link.next) {
+        for (entity = g_pEntityListHead; entity != NULL; entity = (AcknexTypesENTITY *)entity->link.next) {
             if (entity->emask != 0 &&
                 (entity->eflags & K22_NET_EFLAG_LOCAL_REMOVE) == 0 &&
                 (entity->smask & NOSEND) == 0 &&

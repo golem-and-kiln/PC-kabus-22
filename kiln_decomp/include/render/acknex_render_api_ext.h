@@ -21,7 +21,7 @@
 #pragma pack(push, 4)
 
 typedef struct K22RenderStringEx {
-    STRING base;
+    AcknexTypesSTRING base;
     s32    line_count;
     s32    cursor_pos;
 } K22RenderStringEx;
@@ -43,12 +43,12 @@ extern u32 g_ent_state_18;
 extern u32 g_ent_state_19;
 extern u32 g_ent_state_20;
 
-MATERIAL *Acknex_MtlCreateImpl(const char *name);
+AcknexTypesMATERIAL *Acknex_MtlCreateImpl(const char *name);
 
 /* Module functions (render/acknex_render_api_ext) */
 void Acknex_RenderStringWithCursor(
     K22Font *font,
-    STRING *str_obj,
+    AcknexTypesSTRING *str_obj,
     s32 pos_x,
     s32 pos_y,
     u32 flags,
